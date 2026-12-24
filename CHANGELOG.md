@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.0.18](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.0.17...v2.0.18) - 2026-12-24
+
+- upgrade go version to 1.27 & upgrade GitHub Actions by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/244
+
 ## [v2.0.17](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.0.16...v2.0.17) - 2024-08-03
 - Update module entgo.io/ent to v0.14.0 by @renovate in https://github.com/AgricolaDevJP/agricoladb-server/pull/213
 
