@@ -7,12 +7,12 @@ jobs:
   e2e-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.22
       - name: install runn
-        uses: k1LoW/gh-setup@v1
+        uses: k1LoW/gh-setup@7c431c416c693b3c11df139e073e3f2e5fe2f5e0 # v1.12.0
         with:
           repo: k1LoW/runn
       - name: install dependencies
@@ -23,7 +23,7 @@ jobs:
         run: go run cmd/server/main.go &
         shell: bash
       - name: server health check
-        uses: jtalk/url-health-check-action@v4
+        uses: jtalk/url-health-check-action@e7d5ebdc9027fbf494d2d034f3e8fc78f8b7a2b9 # v5
         with:
           url: http://localhost:8000
           max-attempts: 5
