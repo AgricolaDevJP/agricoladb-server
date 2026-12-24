@@ -26,705 +26,705 @@ type CardUpdate struct {
 }
 
 // Where appends a list predicates to the CardUpdate builder.
-func (cu *CardUpdate) Where(ps ...predicate.Card) *CardUpdate {
-	cu.mutation.Where(ps...)
-	return cu
+func (_u *CardUpdate) Where(ps ...predicate.Card) *CardUpdate {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // SetPrintedID sets the "printed_id" field.
-func (cu *CardUpdate) SetPrintedID(s string) *CardUpdate {
-	cu.mutation.SetPrintedID(s)
-	return cu
+func (_u *CardUpdate) SetPrintedID(v string) *CardUpdate {
+	_u.mutation.SetPrintedID(v)
+	return _u
 }
 
 // SetNillablePrintedID sets the "printed_id" field if the given value is not nil.
-func (cu *CardUpdate) SetNillablePrintedID(s *string) *CardUpdate {
-	if s != nil {
-		cu.SetPrintedID(*s)
+func (_u *CardUpdate) SetNillablePrintedID(v *string) *CardUpdate {
+	if v != nil {
+		_u.SetPrintedID(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearPrintedID clears the value of the "printed_id" field.
-func (cu *CardUpdate) ClearPrintedID() *CardUpdate {
-	cu.mutation.ClearPrintedID()
-	return cu
+func (_u *CardUpdate) ClearPrintedID() *CardUpdate {
+	_u.mutation.ClearPrintedID()
+	return _u
 }
 
 // SetPlayAgricolaCardID sets the "play_agricola_card_id" field.
-func (cu *CardUpdate) SetPlayAgricolaCardID(s string) *CardUpdate {
-	cu.mutation.SetPlayAgricolaCardID(s)
-	return cu
+func (_u *CardUpdate) SetPlayAgricolaCardID(v string) *CardUpdate {
+	_u.mutation.SetPlayAgricolaCardID(v)
+	return _u
 }
 
 // SetNillablePlayAgricolaCardID sets the "play_agricola_card_id" field if the given value is not nil.
-func (cu *CardUpdate) SetNillablePlayAgricolaCardID(s *string) *CardUpdate {
-	if s != nil {
-		cu.SetPlayAgricolaCardID(*s)
+func (_u *CardUpdate) SetNillablePlayAgricolaCardID(v *string) *CardUpdate {
+	if v != nil {
+		_u.SetPlayAgricolaCardID(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearPlayAgricolaCardID clears the value of the "play_agricola_card_id" field.
-func (cu *CardUpdate) ClearPlayAgricolaCardID() *CardUpdate {
-	cu.mutation.ClearPlayAgricolaCardID()
-	return cu
+func (_u *CardUpdate) ClearPlayAgricolaCardID() *CardUpdate {
+	_u.mutation.ClearPlayAgricolaCardID()
+	return _u
 }
 
 // SetDeckID sets the "deck_id" field.
-func (cu *CardUpdate) SetDeckID(i int) *CardUpdate {
-	cu.mutation.SetDeckID(i)
-	return cu
+func (_u *CardUpdate) SetDeckID(v int) *CardUpdate {
+	_u.mutation.SetDeckID(v)
+	return _u
 }
 
 // SetNillableDeckID sets the "deck_id" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableDeckID(i *int) *CardUpdate {
-	if i != nil {
-		cu.SetDeckID(*i)
+func (_u *CardUpdate) SetNillableDeckID(v *int) *CardUpdate {
+	if v != nil {
+		_u.SetDeckID(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearDeckID clears the value of the "deck_id" field.
-func (cu *CardUpdate) ClearDeckID() *CardUpdate {
-	cu.mutation.ClearDeckID()
-	return cu
+func (_u *CardUpdate) ClearDeckID() *CardUpdate {
+	_u.mutation.ClearDeckID()
+	return _u
 }
 
 // SetCardTypeID sets the "card_type_id" field.
-func (cu *CardUpdate) SetCardTypeID(i int) *CardUpdate {
-	cu.mutation.SetCardTypeID(i)
-	return cu
+func (_u *CardUpdate) SetCardTypeID(v int) *CardUpdate {
+	_u.mutation.SetCardTypeID(v)
+	return _u
 }
 
 // SetNillableCardTypeID sets the "card_type_id" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableCardTypeID(i *int) *CardUpdate {
-	if i != nil {
-		cu.SetCardTypeID(*i)
+func (_u *CardUpdate) SetNillableCardTypeID(v *int) *CardUpdate {
+	if v != nil {
+		_u.SetCardTypeID(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetCardSpecialColorID sets the "card_special_color_id" field.
-func (cu *CardUpdate) SetCardSpecialColorID(i int) *CardUpdate {
-	cu.mutation.SetCardSpecialColorID(i)
-	return cu
+func (_u *CardUpdate) SetCardSpecialColorID(v int) *CardUpdate {
+	_u.mutation.SetCardSpecialColorID(v)
+	return _u
 }
 
 // SetNillableCardSpecialColorID sets the "card_special_color_id" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableCardSpecialColorID(i *int) *CardUpdate {
-	if i != nil {
-		cu.SetCardSpecialColorID(*i)
+func (_u *CardUpdate) SetNillableCardSpecialColorID(v *int) *CardUpdate {
+	if v != nil {
+		_u.SetCardSpecialColorID(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearCardSpecialColorID clears the value of the "card_special_color_id" field.
-func (cu *CardUpdate) ClearCardSpecialColorID() *CardUpdate {
-	cu.mutation.ClearCardSpecialColorID()
-	return cu
+func (_u *CardUpdate) ClearCardSpecialColorID() *CardUpdate {
+	_u.mutation.ClearCardSpecialColorID()
+	return _u
 }
 
 // SetNameJa sets the "name_ja" field.
-func (cu *CardUpdate) SetNameJa(s string) *CardUpdate {
-	cu.mutation.SetNameJa(s)
-	return cu
+func (_u *CardUpdate) SetNameJa(v string) *CardUpdate {
+	_u.mutation.SetNameJa(v)
+	return _u
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableNameJa(s *string) *CardUpdate {
-	if s != nil {
-		cu.SetNameJa(*s)
+func (_u *CardUpdate) SetNillableNameJa(v *string) *CardUpdate {
+	if v != nil {
+		_u.SetNameJa(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearNameJa clears the value of the "name_ja" field.
-func (cu *CardUpdate) ClearNameJa() *CardUpdate {
-	cu.mutation.ClearNameJa()
-	return cu
+func (_u *CardUpdate) ClearNameJa() *CardUpdate {
+	_u.mutation.ClearNameJa()
+	return _u
 }
 
 // SetNameEn sets the "name_en" field.
-func (cu *CardUpdate) SetNameEn(s string) *CardUpdate {
-	cu.mutation.SetNameEn(s)
-	return cu
+func (_u *CardUpdate) SetNameEn(v string) *CardUpdate {
+	_u.mutation.SetNameEn(v)
+	return _u
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableNameEn(s *string) *CardUpdate {
-	if s != nil {
-		cu.SetNameEn(*s)
+func (_u *CardUpdate) SetNillableNameEn(v *string) *CardUpdate {
+	if v != nil {
+		_u.SetNameEn(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearNameEn clears the value of the "name_en" field.
-func (cu *CardUpdate) ClearNameEn() *CardUpdate {
-	cu.mutation.ClearNameEn()
-	return cu
+func (_u *CardUpdate) ClearNameEn() *CardUpdate {
+	_u.mutation.ClearNameEn()
+	return _u
 }
 
 // SetMinPlayersNumber sets the "min_players_number" field.
-func (cu *CardUpdate) SetMinPlayersNumber(i int) *CardUpdate {
-	cu.mutation.ResetMinPlayersNumber()
-	cu.mutation.SetMinPlayersNumber(i)
-	return cu
+func (_u *CardUpdate) SetMinPlayersNumber(v int) *CardUpdate {
+	_u.mutation.ResetMinPlayersNumber()
+	_u.mutation.SetMinPlayersNumber(v)
+	return _u
 }
 
 // SetNillableMinPlayersNumber sets the "min_players_number" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableMinPlayersNumber(i *int) *CardUpdate {
-	if i != nil {
-		cu.SetMinPlayersNumber(*i)
+func (_u *CardUpdate) SetNillableMinPlayersNumber(v *int) *CardUpdate {
+	if v != nil {
+		_u.SetMinPlayersNumber(*v)
 	}
-	return cu
+	return _u
 }
 
-// AddMinPlayersNumber adds i to the "min_players_number" field.
-func (cu *CardUpdate) AddMinPlayersNumber(i int) *CardUpdate {
-	cu.mutation.AddMinPlayersNumber(i)
-	return cu
+// AddMinPlayersNumber adds value to the "min_players_number" field.
+func (_u *CardUpdate) AddMinPlayersNumber(v int) *CardUpdate {
+	_u.mutation.AddMinPlayersNumber(v)
+	return _u
 }
 
 // ClearMinPlayersNumber clears the value of the "min_players_number" field.
-func (cu *CardUpdate) ClearMinPlayersNumber() *CardUpdate {
-	cu.mutation.ClearMinPlayersNumber()
-	return cu
+func (_u *CardUpdate) ClearMinPlayersNumber() *CardUpdate {
+	_u.mutation.ClearMinPlayersNumber()
+	return _u
 }
 
 // SetPrerequisite sets the "prerequisite" field.
-func (cu *CardUpdate) SetPrerequisite(s string) *CardUpdate {
-	cu.mutation.SetPrerequisite(s)
-	return cu
+func (_u *CardUpdate) SetPrerequisite(v string) *CardUpdate {
+	_u.mutation.SetPrerequisite(v)
+	return _u
 }
 
 // SetNillablePrerequisite sets the "prerequisite" field if the given value is not nil.
-func (cu *CardUpdate) SetNillablePrerequisite(s *string) *CardUpdate {
-	if s != nil {
-		cu.SetPrerequisite(*s)
+func (_u *CardUpdate) SetNillablePrerequisite(v *string) *CardUpdate {
+	if v != nil {
+		_u.SetPrerequisite(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearPrerequisite clears the value of the "prerequisite" field.
-func (cu *CardUpdate) ClearPrerequisite() *CardUpdate {
-	cu.mutation.ClearPrerequisite()
-	return cu
+func (_u *CardUpdate) ClearPrerequisite() *CardUpdate {
+	_u.mutation.ClearPrerequisite()
+	return _u
 }
 
 // SetCost sets the "cost" field.
-func (cu *CardUpdate) SetCost(s string) *CardUpdate {
-	cu.mutation.SetCost(s)
-	return cu
+func (_u *CardUpdate) SetCost(v string) *CardUpdate {
+	_u.mutation.SetCost(v)
+	return _u
 }
 
 // SetNillableCost sets the "cost" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableCost(s *string) *CardUpdate {
-	if s != nil {
-		cu.SetCost(*s)
+func (_u *CardUpdate) SetNillableCost(v *string) *CardUpdate {
+	if v != nil {
+		_u.SetCost(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearCost clears the value of the "cost" field.
-func (cu *CardUpdate) ClearCost() *CardUpdate {
-	cu.mutation.ClearCost()
-	return cu
+func (_u *CardUpdate) ClearCost() *CardUpdate {
+	_u.mutation.ClearCost()
+	return _u
 }
 
 // SetDescription sets the "description" field.
-func (cu *CardUpdate) SetDescription(s string) *CardUpdate {
-	cu.mutation.SetDescription(s)
-	return cu
+func (_u *CardUpdate) SetDescription(v string) *CardUpdate {
+	_u.mutation.SetDescription(v)
+	return _u
 }
 
 // SetNillableDescription sets the "description" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableDescription(s *string) *CardUpdate {
-	if s != nil {
-		cu.SetDescription(*s)
+func (_u *CardUpdate) SetNillableDescription(v *string) *CardUpdate {
+	if v != nil {
+		_u.SetDescription(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearDescription clears the value of the "description" field.
-func (cu *CardUpdate) ClearDescription() *CardUpdate {
-	cu.mutation.ClearDescription()
-	return cu
+func (_u *CardUpdate) ClearDescription() *CardUpdate {
+	_u.mutation.ClearDescription()
+	return _u
 }
 
 // SetNote sets the "note" field.
-func (cu *CardUpdate) SetNote(s string) *CardUpdate {
-	cu.mutation.SetNote(s)
-	return cu
+func (_u *CardUpdate) SetNote(v string) *CardUpdate {
+	_u.mutation.SetNote(v)
+	return _u
 }
 
 // SetNillableNote sets the "note" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableNote(s *string) *CardUpdate {
-	if s != nil {
-		cu.SetNote(*s)
+func (_u *CardUpdate) SetNillableNote(v *string) *CardUpdate {
+	if v != nil {
+		_u.SetNote(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearNote clears the value of the "note" field.
-func (cu *CardUpdate) ClearNote() *CardUpdate {
-	cu.mutation.ClearNote()
-	return cu
+func (_u *CardUpdate) ClearNote() *CardUpdate {
+	_u.mutation.ClearNote()
+	return _u
 }
 
 // SetIsOfficialJa sets the "is_official_ja" field.
-func (cu *CardUpdate) SetIsOfficialJa(b bool) *CardUpdate {
-	cu.mutation.SetIsOfficialJa(b)
-	return cu
+func (_u *CardUpdate) SetIsOfficialJa(v bool) *CardUpdate {
+	_u.mutation.SetIsOfficialJa(v)
+	return _u
 }
 
 // SetNillableIsOfficialJa sets the "is_official_ja" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableIsOfficialJa(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetIsOfficialJa(*b)
+func (_u *CardUpdate) SetNillableIsOfficialJa(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetIsOfficialJa(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetVictoryPoint sets the "victory_point" field.
-func (cu *CardUpdate) SetVictoryPoint(i int) *CardUpdate {
-	cu.mutation.ResetVictoryPoint()
-	cu.mutation.SetVictoryPoint(i)
-	return cu
+func (_u *CardUpdate) SetVictoryPoint(v int) *CardUpdate {
+	_u.mutation.ResetVictoryPoint()
+	_u.mutation.SetVictoryPoint(v)
+	return _u
 }
 
 // SetNillableVictoryPoint sets the "victory_point" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableVictoryPoint(i *int) *CardUpdate {
-	if i != nil {
-		cu.SetVictoryPoint(*i)
+func (_u *CardUpdate) SetNillableVictoryPoint(v *int) *CardUpdate {
+	if v != nil {
+		_u.SetVictoryPoint(*v)
 	}
-	return cu
+	return _u
 }
 
-// AddVictoryPoint adds i to the "victory_point" field.
-func (cu *CardUpdate) AddVictoryPoint(i int) *CardUpdate {
-	cu.mutation.AddVictoryPoint(i)
-	return cu
+// AddVictoryPoint adds value to the "victory_point" field.
+func (_u *CardUpdate) AddVictoryPoint(v int) *CardUpdate {
+	_u.mutation.AddVictoryPoint(v)
+	return _u
 }
 
 // ClearVictoryPoint clears the value of the "victory_point" field.
-func (cu *CardUpdate) ClearVictoryPoint() *CardUpdate {
-	cu.mutation.ClearVictoryPoint()
-	return cu
+func (_u *CardUpdate) ClearVictoryPoint() *CardUpdate {
+	_u.mutation.ClearVictoryPoint()
+	return _u
 }
 
 // SetSpecialVictoryPoint sets the "special_victory_point" field.
-func (cu *CardUpdate) SetSpecialVictoryPoint(s string) *CardUpdate {
-	cu.mutation.SetSpecialVictoryPoint(s)
-	return cu
+func (_u *CardUpdate) SetSpecialVictoryPoint(v string) *CardUpdate {
+	_u.mutation.SetSpecialVictoryPoint(v)
+	return _u
 }
 
 // SetNillableSpecialVictoryPoint sets the "special_victory_point" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableSpecialVictoryPoint(s *string) *CardUpdate {
-	if s != nil {
-		cu.SetSpecialVictoryPoint(*s)
+func (_u *CardUpdate) SetNillableSpecialVictoryPoint(v *string) *CardUpdate {
+	if v != nil {
+		_u.SetSpecialVictoryPoint(*v)
 	}
-	return cu
+	return _u
 }
 
 // ClearSpecialVictoryPoint clears the value of the "special_victory_point" field.
-func (cu *CardUpdate) ClearSpecialVictoryPoint() *CardUpdate {
-	cu.mutation.ClearSpecialVictoryPoint()
-	return cu
+func (_u *CardUpdate) ClearSpecialVictoryPoint() *CardUpdate {
+	_u.mutation.ClearSpecialVictoryPoint()
+	return _u
 }
 
 // SetHasArrow sets the "has_arrow" field.
-func (cu *CardUpdate) SetHasArrow(b bool) *CardUpdate {
-	cu.mutation.SetHasArrow(b)
-	return cu
+func (_u *CardUpdate) SetHasArrow(v bool) *CardUpdate {
+	_u.mutation.SetHasArrow(v)
+	return _u
 }
 
 // SetNillableHasArrow sets the "has_arrow" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasArrow(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasArrow(*b)
+func (_u *CardUpdate) SetNillableHasArrow(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasArrow(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasBonusPointIcon sets the "has_bonus_point_icon" field.
-func (cu *CardUpdate) SetHasBonusPointIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasBonusPointIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasBonusPointIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasBonusPointIcon(v)
+	return _u
 }
 
 // SetNillableHasBonusPointIcon sets the "has_bonus_point_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasBonusPointIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasBonusPointIcon(*b)
+func (_u *CardUpdate) SetNillableHasBonusPointIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasBonusPointIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasNegativeBonusPointIcon sets the "has_negative_bonus_point_icon" field.
-func (cu *CardUpdate) SetHasNegativeBonusPointIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasNegativeBonusPointIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasNegativeBonusPointIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasNegativeBonusPointIcon(v)
+	return _u
 }
 
 // SetNillableHasNegativeBonusPointIcon sets the "has_negative_bonus_point_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasNegativeBonusPointIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasNegativeBonusPointIcon(*b)
+func (_u *CardUpdate) SetNillableHasNegativeBonusPointIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasNegativeBonusPointIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasPanIcon sets the "has_pan_icon" field.
-func (cu *CardUpdate) SetHasPanIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasPanIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasPanIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasPanIcon(v)
+	return _u
 }
 
 // SetNillableHasPanIcon sets the "has_pan_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasPanIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasPanIcon(*b)
+func (_u *CardUpdate) SetNillableHasPanIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasPanIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasBreadIcon sets the "has_bread_icon" field.
-func (cu *CardUpdate) SetHasBreadIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasBreadIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasBreadIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasBreadIcon(v)
+	return _u
 }
 
 // SetNillableHasBreadIcon sets the "has_bread_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasBreadIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasBreadIcon(*b)
+func (_u *CardUpdate) SetNillableHasBreadIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasBreadIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasFarmPlannerIcon sets the "has_farm_planner_icon" field.
-func (cu *CardUpdate) SetHasFarmPlannerIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasFarmPlannerIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasFarmPlannerIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasFarmPlannerIcon(v)
+	return _u
 }
 
 // SetNillableHasFarmPlannerIcon sets the "has_farm_planner_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasFarmPlannerIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasFarmPlannerIcon(*b)
+func (_u *CardUpdate) SetNillableHasFarmPlannerIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasFarmPlannerIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasActionsBoosterIcon sets the "has_actions_booster_icon" field.
-func (cu *CardUpdate) SetHasActionsBoosterIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasActionsBoosterIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasActionsBoosterIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasActionsBoosterIcon(v)
+	return _u
 }
 
 // SetNillableHasActionsBoosterIcon sets the "has_actions_booster_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasActionsBoosterIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasActionsBoosterIcon(*b)
+func (_u *CardUpdate) SetNillableHasActionsBoosterIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasActionsBoosterIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasPointsProviderIcon sets the "has_points_provider_icon" field.
-func (cu *CardUpdate) SetHasPointsProviderIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasPointsProviderIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasPointsProviderIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasPointsProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasPointsProviderIcon sets the "has_points_provider_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasPointsProviderIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasPointsProviderIcon(*b)
+func (_u *CardUpdate) SetNillableHasPointsProviderIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasPointsProviderIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasGoodsProviderIcon sets the "has_goods_provider_icon" field.
-func (cu *CardUpdate) SetHasGoodsProviderIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasGoodsProviderIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasGoodsProviderIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasGoodsProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasGoodsProviderIcon sets the "has_goods_provider_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasGoodsProviderIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasGoodsProviderIcon(*b)
+func (_u *CardUpdate) SetNillableHasGoodsProviderIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasGoodsProviderIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasFoodProviderIcon sets the "has_food_provider_icon" field.
-func (cu *CardUpdate) SetHasFoodProviderIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasFoodProviderIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasFoodProviderIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasFoodProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasFoodProviderIcon sets the "has_food_provider_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasFoodProviderIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasFoodProviderIcon(*b)
+func (_u *CardUpdate) SetNillableHasFoodProviderIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasFoodProviderIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasCropProviderIcon sets the "has_crop_provider_icon" field.
-func (cu *CardUpdate) SetHasCropProviderIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasCropProviderIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasCropProviderIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasCropProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasCropProviderIcon sets the "has_crop_provider_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasCropProviderIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasCropProviderIcon(*b)
+func (_u *CardUpdate) SetNillableHasCropProviderIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasCropProviderIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasBuildingResourceProviderIcon sets the "has_building_resource_provider_icon" field.
-func (cu *CardUpdate) SetHasBuildingResourceProviderIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasBuildingResourceProviderIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasBuildingResourceProviderIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasBuildingResourceProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasBuildingResourceProviderIcon sets the "has_building_resource_provider_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasBuildingResourceProviderIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasBuildingResourceProviderIcon(*b)
+func (_u *CardUpdate) SetNillableHasBuildingResourceProviderIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasBuildingResourceProviderIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasLivestockProviderIcon sets the "has_livestock_provider_icon" field.
-func (cu *CardUpdate) SetHasLivestockProviderIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasLivestockProviderIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasLivestockProviderIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasLivestockProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasLivestockProviderIcon sets the "has_livestock_provider_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasLivestockProviderIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasLivestockProviderIcon(*b)
+func (_u *CardUpdate) SetNillableHasLivestockProviderIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasLivestockProviderIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasCutPeatIcon sets the "has_cut_peat_icon" field.
-func (cu *CardUpdate) SetHasCutPeatIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasCutPeatIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasCutPeatIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasCutPeatIcon(v)
+	return _u
 }
 
 // SetNillableHasCutPeatIcon sets the "has_cut_peat_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasCutPeatIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasCutPeatIcon(*b)
+func (_u *CardUpdate) SetNillableHasCutPeatIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasCutPeatIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasFellTreesIcon sets the "has_fell_trees_icon" field.
-func (cu *CardUpdate) SetHasFellTreesIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasFellTreesIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasFellTreesIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasFellTreesIcon(v)
+	return _u
 }
 
 // SetNillableHasFellTreesIcon sets the "has_fell_trees_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasFellTreesIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasFellTreesIcon(*b)
+func (_u *CardUpdate) SetNillableHasFellTreesIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasFellTreesIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasSlashAndBurnIcon sets the "has_slash_and_burn_icon" field.
-func (cu *CardUpdate) SetHasSlashAndBurnIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasSlashAndBurnIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasSlashAndBurnIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasSlashAndBurnIcon(v)
+	return _u
 }
 
 // SetNillableHasSlashAndBurnIcon sets the "has_slash_and_burn_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasSlashAndBurnIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasSlashAndBurnIcon(*b)
+func (_u *CardUpdate) SetNillableHasSlashAndBurnIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasSlashAndBurnIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // SetHasHiringFareIcon sets the "has_hiring_fare_icon" field.
-func (cu *CardUpdate) SetHasHiringFareIcon(b bool) *CardUpdate {
-	cu.mutation.SetHasHiringFareIcon(b)
-	return cu
+func (_u *CardUpdate) SetHasHiringFareIcon(v bool) *CardUpdate {
+	_u.mutation.SetHasHiringFareIcon(v)
+	return _u
 }
 
 // SetNillableHasHiringFareIcon sets the "has_hiring_fare_icon" field if the given value is not nil.
-func (cu *CardUpdate) SetNillableHasHiringFareIcon(b *bool) *CardUpdate {
-	if b != nil {
-		cu.SetHasHiringFareIcon(*b)
+func (_u *CardUpdate) SetNillableHasHiringFareIcon(v *bool) *CardUpdate {
+	if v != nil {
+		_u.SetHasHiringFareIcon(*v)
 	}
-	return cu
+	return _u
 }
 
 // AddProductIDs adds the "products" edge to the Product entity by IDs.
-func (cu *CardUpdate) AddProductIDs(ids ...int) *CardUpdate {
-	cu.mutation.AddProductIDs(ids...)
-	return cu
+func (_u *CardUpdate) AddProductIDs(ids ...int) *CardUpdate {
+	_u.mutation.AddProductIDs(ids...)
+	return _u
 }
 
 // AddProducts adds the "products" edges to the Product entity.
-func (cu *CardUpdate) AddProducts(p ...*Product) *CardUpdate {
-	ids := make([]int, len(p))
-	for i := range p {
-		ids[i] = p[i].ID
+func (_u *CardUpdate) AddProducts(v ...*Product) *CardUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cu.AddProductIDs(ids...)
+	return _u.AddProductIDs(ids...)
 }
 
 // SetDeck sets the "deck" edge to the Deck entity.
-func (cu *CardUpdate) SetDeck(d *Deck) *CardUpdate {
-	return cu.SetDeckID(d.ID)
+func (_u *CardUpdate) SetDeck(v *Deck) *CardUpdate {
+	return _u.SetDeckID(v.ID)
 }
 
 // SetCardType sets the "card_type" edge to the CardType entity.
-func (cu *CardUpdate) SetCardType(c *CardType) *CardUpdate {
-	return cu.SetCardTypeID(c.ID)
+func (_u *CardUpdate) SetCardType(v *CardType) *CardUpdate {
+	return _u.SetCardTypeID(v.ID)
 }
 
 // SetCardSpecialColor sets the "card_special_color" edge to the CardSpecialColor entity.
-func (cu *CardUpdate) SetCardSpecialColor(c *CardSpecialColor) *CardUpdate {
-	return cu.SetCardSpecialColorID(c.ID)
+func (_u *CardUpdate) SetCardSpecialColor(v *CardSpecialColor) *CardUpdate {
+	return _u.SetCardSpecialColorID(v.ID)
 }
 
 // AddChildIDs adds the "children" edge to the Card entity by IDs.
-func (cu *CardUpdate) AddChildIDs(ids ...int) *CardUpdate {
-	cu.mutation.AddChildIDs(ids...)
-	return cu
+func (_u *CardUpdate) AddChildIDs(ids ...int) *CardUpdate {
+	_u.mutation.AddChildIDs(ids...)
+	return _u
 }
 
 // AddChildren adds the "children" edges to the Card entity.
-func (cu *CardUpdate) AddChildren(c ...*Card) *CardUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardUpdate) AddChildren(v ...*Card) *CardUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cu.AddChildIDs(ids...)
+	return _u.AddChildIDs(ids...)
 }
 
 // AddAncestorIDs adds the "ancestors" edge to the Card entity by IDs.
-func (cu *CardUpdate) AddAncestorIDs(ids ...int) *CardUpdate {
-	cu.mutation.AddAncestorIDs(ids...)
-	return cu
+func (_u *CardUpdate) AddAncestorIDs(ids ...int) *CardUpdate {
+	_u.mutation.AddAncestorIDs(ids...)
+	return _u
 }
 
 // AddAncestors adds the "ancestors" edges to the Card entity.
-func (cu *CardUpdate) AddAncestors(c ...*Card) *CardUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardUpdate) AddAncestors(v ...*Card) *CardUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cu.AddAncestorIDs(ids...)
+	return _u.AddAncestorIDs(ids...)
 }
 
 // Mutation returns the CardMutation object of the builder.
-func (cu *CardUpdate) Mutation() *CardMutation {
-	return cu.mutation
+func (_u *CardUpdate) Mutation() *CardMutation {
+	return _u.mutation
 }
 
 // ClearProducts clears all "products" edges to the Product entity.
-func (cu *CardUpdate) ClearProducts() *CardUpdate {
-	cu.mutation.ClearProducts()
-	return cu
+func (_u *CardUpdate) ClearProducts() *CardUpdate {
+	_u.mutation.ClearProducts()
+	return _u
 }
 
 // RemoveProductIDs removes the "products" edge to Product entities by IDs.
-func (cu *CardUpdate) RemoveProductIDs(ids ...int) *CardUpdate {
-	cu.mutation.RemoveProductIDs(ids...)
-	return cu
+func (_u *CardUpdate) RemoveProductIDs(ids ...int) *CardUpdate {
+	_u.mutation.RemoveProductIDs(ids...)
+	return _u
 }
 
 // RemoveProducts removes "products" edges to Product entities.
-func (cu *CardUpdate) RemoveProducts(p ...*Product) *CardUpdate {
-	ids := make([]int, len(p))
-	for i := range p {
-		ids[i] = p[i].ID
+func (_u *CardUpdate) RemoveProducts(v ...*Product) *CardUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cu.RemoveProductIDs(ids...)
+	return _u.RemoveProductIDs(ids...)
 }
 
 // ClearDeck clears the "deck" edge to the Deck entity.
-func (cu *CardUpdate) ClearDeck() *CardUpdate {
-	cu.mutation.ClearDeck()
-	return cu
+func (_u *CardUpdate) ClearDeck() *CardUpdate {
+	_u.mutation.ClearDeck()
+	return _u
 }
 
 // ClearCardType clears the "card_type" edge to the CardType entity.
-func (cu *CardUpdate) ClearCardType() *CardUpdate {
-	cu.mutation.ClearCardType()
-	return cu
+func (_u *CardUpdate) ClearCardType() *CardUpdate {
+	_u.mutation.ClearCardType()
+	return _u
 }
 
 // ClearCardSpecialColor clears the "card_special_color" edge to the CardSpecialColor entity.
-func (cu *CardUpdate) ClearCardSpecialColor() *CardUpdate {
-	cu.mutation.ClearCardSpecialColor()
-	return cu
+func (_u *CardUpdate) ClearCardSpecialColor() *CardUpdate {
+	_u.mutation.ClearCardSpecialColor()
+	return _u
 }
 
 // ClearChildren clears all "children" edges to the Card entity.
-func (cu *CardUpdate) ClearChildren() *CardUpdate {
-	cu.mutation.ClearChildren()
-	return cu
+func (_u *CardUpdate) ClearChildren() *CardUpdate {
+	_u.mutation.ClearChildren()
+	return _u
 }
 
 // RemoveChildIDs removes the "children" edge to Card entities by IDs.
-func (cu *CardUpdate) RemoveChildIDs(ids ...int) *CardUpdate {
-	cu.mutation.RemoveChildIDs(ids...)
-	return cu
+func (_u *CardUpdate) RemoveChildIDs(ids ...int) *CardUpdate {
+	_u.mutation.RemoveChildIDs(ids...)
+	return _u
 }
 
 // RemoveChildren removes "children" edges to Card entities.
-func (cu *CardUpdate) RemoveChildren(c ...*Card) *CardUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardUpdate) RemoveChildren(v ...*Card) *CardUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cu.RemoveChildIDs(ids...)
+	return _u.RemoveChildIDs(ids...)
 }
 
 // ClearAncestors clears all "ancestors" edges to the Card entity.
-func (cu *CardUpdate) ClearAncestors() *CardUpdate {
-	cu.mutation.ClearAncestors()
-	return cu
+func (_u *CardUpdate) ClearAncestors() *CardUpdate {
+	_u.mutation.ClearAncestors()
+	return _u
 }
 
 // RemoveAncestorIDs removes the "ancestors" edge to Card entities by IDs.
-func (cu *CardUpdate) RemoveAncestorIDs(ids ...int) *CardUpdate {
-	cu.mutation.RemoveAncestorIDs(ids...)
-	return cu
+func (_u *CardUpdate) RemoveAncestorIDs(ids ...int) *CardUpdate {
+	_u.mutation.RemoveAncestorIDs(ids...)
+	return _u
 }
 
 // RemoveAncestors removes "ancestors" edges to Card entities.
-func (cu *CardUpdate) RemoveAncestors(c ...*Card) *CardUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardUpdate) RemoveAncestors(v ...*Card) *CardUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cu.RemoveAncestorIDs(ids...)
+	return _u.RemoveAncestorIDs(ids...)
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
-func (cu *CardUpdate) Save(ctx context.Context) (int, error) {
-	return withHooks(ctx, cu.sqlSave, cu.mutation, cu.hooks)
+func (_u *CardUpdate) Save(ctx context.Context) (int, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (cu *CardUpdate) SaveX(ctx context.Context) int {
-	affected, err := cu.Save(ctx)
+func (_u *CardUpdate) SaveX(ctx context.Context) int {
+	affected, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -732,168 +732,168 @@ func (cu *CardUpdate) SaveX(ctx context.Context) int {
 }
 
 // Exec executes the query.
-func (cu *CardUpdate) Exec(ctx context.Context) error {
-	_, err := cu.Save(ctx)
+func (_u *CardUpdate) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cu *CardUpdate) ExecX(ctx context.Context) {
-	if err := cu.Exec(ctx); err != nil {
+func (_u *CardUpdate) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (cu *CardUpdate) check() error {
-	if cu.mutation.RevisionCleared() && len(cu.mutation.RevisionIDs()) > 0 {
+func (_u *CardUpdate) check() error {
+	if _u.mutation.RevisionCleared() && len(_u.mutation.RevisionIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "Card.revision"`)
 	}
-	if cu.mutation.CardTypeCleared() && len(cu.mutation.CardTypeIDs()) > 0 {
+	if _u.mutation.CardTypeCleared() && len(_u.mutation.CardTypeIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "Card.card_type"`)
 	}
 	return nil
 }
 
-func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
-	if err := cu.check(); err != nil {
-		return n, err
+func (_u *CardUpdate) sqlSave(ctx context.Context) (_node int, err error) {
+	if err := _u.check(); err != nil {
+		return _node, err
 	}
 	_spec := sqlgraph.NewUpdateSpec(card.Table, card.Columns, sqlgraph.NewFieldSpec(card.FieldID, field.TypeInt))
-	if ps := cu.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := cu.mutation.PrintedID(); ok {
+	if value, ok := _u.mutation.PrintedID(); ok {
 		_spec.SetField(card.FieldPrintedID, field.TypeString, value)
 	}
-	if cu.mutation.PrintedIDCleared() {
+	if _u.mutation.PrintedIDCleared() {
 		_spec.ClearField(card.FieldPrintedID, field.TypeString)
 	}
-	if value, ok := cu.mutation.PlayAgricolaCardID(); ok {
+	if value, ok := _u.mutation.PlayAgricolaCardID(); ok {
 		_spec.SetField(card.FieldPlayAgricolaCardID, field.TypeString, value)
 	}
-	if cu.mutation.PlayAgricolaCardIDCleared() {
+	if _u.mutation.PlayAgricolaCardIDCleared() {
 		_spec.ClearField(card.FieldPlayAgricolaCardID, field.TypeString)
 	}
-	if value, ok := cu.mutation.NameJa(); ok {
+	if value, ok := _u.mutation.NameJa(); ok {
 		_spec.SetField(card.FieldNameJa, field.TypeString, value)
 	}
-	if cu.mutation.NameJaCleared() {
+	if _u.mutation.NameJaCleared() {
 		_spec.ClearField(card.FieldNameJa, field.TypeString)
 	}
-	if value, ok := cu.mutation.NameEn(); ok {
+	if value, ok := _u.mutation.NameEn(); ok {
 		_spec.SetField(card.FieldNameEn, field.TypeString, value)
 	}
-	if cu.mutation.NameEnCleared() {
+	if _u.mutation.NameEnCleared() {
 		_spec.ClearField(card.FieldNameEn, field.TypeString)
 	}
-	if value, ok := cu.mutation.MinPlayersNumber(); ok {
+	if value, ok := _u.mutation.MinPlayersNumber(); ok {
 		_spec.SetField(card.FieldMinPlayersNumber, field.TypeInt, value)
 	}
-	if value, ok := cu.mutation.AddedMinPlayersNumber(); ok {
+	if value, ok := _u.mutation.AddedMinPlayersNumber(); ok {
 		_spec.AddField(card.FieldMinPlayersNumber, field.TypeInt, value)
 	}
-	if cu.mutation.MinPlayersNumberCleared() {
+	if _u.mutation.MinPlayersNumberCleared() {
 		_spec.ClearField(card.FieldMinPlayersNumber, field.TypeInt)
 	}
-	if value, ok := cu.mutation.Prerequisite(); ok {
+	if value, ok := _u.mutation.Prerequisite(); ok {
 		_spec.SetField(card.FieldPrerequisite, field.TypeString, value)
 	}
-	if cu.mutation.PrerequisiteCleared() {
+	if _u.mutation.PrerequisiteCleared() {
 		_spec.ClearField(card.FieldPrerequisite, field.TypeString)
 	}
-	if value, ok := cu.mutation.Cost(); ok {
+	if value, ok := _u.mutation.Cost(); ok {
 		_spec.SetField(card.FieldCost, field.TypeString, value)
 	}
-	if cu.mutation.CostCleared() {
+	if _u.mutation.CostCleared() {
 		_spec.ClearField(card.FieldCost, field.TypeString)
 	}
-	if value, ok := cu.mutation.Description(); ok {
+	if value, ok := _u.mutation.Description(); ok {
 		_spec.SetField(card.FieldDescription, field.TypeString, value)
 	}
-	if cu.mutation.DescriptionCleared() {
+	if _u.mutation.DescriptionCleared() {
 		_spec.ClearField(card.FieldDescription, field.TypeString)
 	}
-	if value, ok := cu.mutation.Note(); ok {
+	if value, ok := _u.mutation.Note(); ok {
 		_spec.SetField(card.FieldNote, field.TypeString, value)
 	}
-	if cu.mutation.NoteCleared() {
+	if _u.mutation.NoteCleared() {
 		_spec.ClearField(card.FieldNote, field.TypeString)
 	}
-	if value, ok := cu.mutation.IsOfficialJa(); ok {
+	if value, ok := _u.mutation.IsOfficialJa(); ok {
 		_spec.SetField(card.FieldIsOfficialJa, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.VictoryPoint(); ok {
+	if value, ok := _u.mutation.VictoryPoint(); ok {
 		_spec.SetField(card.FieldVictoryPoint, field.TypeInt, value)
 	}
-	if value, ok := cu.mutation.AddedVictoryPoint(); ok {
+	if value, ok := _u.mutation.AddedVictoryPoint(); ok {
 		_spec.AddField(card.FieldVictoryPoint, field.TypeInt, value)
 	}
-	if cu.mutation.VictoryPointCleared() {
+	if _u.mutation.VictoryPointCleared() {
 		_spec.ClearField(card.FieldVictoryPoint, field.TypeInt)
 	}
-	if value, ok := cu.mutation.SpecialVictoryPoint(); ok {
+	if value, ok := _u.mutation.SpecialVictoryPoint(); ok {
 		_spec.SetField(card.FieldSpecialVictoryPoint, field.TypeString, value)
 	}
-	if cu.mutation.SpecialVictoryPointCleared() {
+	if _u.mutation.SpecialVictoryPointCleared() {
 		_spec.ClearField(card.FieldSpecialVictoryPoint, field.TypeString)
 	}
-	if value, ok := cu.mutation.HasArrow(); ok {
+	if value, ok := _u.mutation.HasArrow(); ok {
 		_spec.SetField(card.FieldHasArrow, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasBonusPointIcon(); ok {
+	if value, ok := _u.mutation.HasBonusPointIcon(); ok {
 		_spec.SetField(card.FieldHasBonusPointIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasNegativeBonusPointIcon(); ok {
+	if value, ok := _u.mutation.HasNegativeBonusPointIcon(); ok {
 		_spec.SetField(card.FieldHasNegativeBonusPointIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasPanIcon(); ok {
+	if value, ok := _u.mutation.HasPanIcon(); ok {
 		_spec.SetField(card.FieldHasPanIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasBreadIcon(); ok {
+	if value, ok := _u.mutation.HasBreadIcon(); ok {
 		_spec.SetField(card.FieldHasBreadIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasFarmPlannerIcon(); ok {
+	if value, ok := _u.mutation.HasFarmPlannerIcon(); ok {
 		_spec.SetField(card.FieldHasFarmPlannerIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasActionsBoosterIcon(); ok {
+	if value, ok := _u.mutation.HasActionsBoosterIcon(); ok {
 		_spec.SetField(card.FieldHasActionsBoosterIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasPointsProviderIcon(); ok {
+	if value, ok := _u.mutation.HasPointsProviderIcon(); ok {
 		_spec.SetField(card.FieldHasPointsProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasGoodsProviderIcon(); ok {
+	if value, ok := _u.mutation.HasGoodsProviderIcon(); ok {
 		_spec.SetField(card.FieldHasGoodsProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasFoodProviderIcon(); ok {
+	if value, ok := _u.mutation.HasFoodProviderIcon(); ok {
 		_spec.SetField(card.FieldHasFoodProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasCropProviderIcon(); ok {
+	if value, ok := _u.mutation.HasCropProviderIcon(); ok {
 		_spec.SetField(card.FieldHasCropProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasBuildingResourceProviderIcon(); ok {
+	if value, ok := _u.mutation.HasBuildingResourceProviderIcon(); ok {
 		_spec.SetField(card.FieldHasBuildingResourceProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasLivestockProviderIcon(); ok {
+	if value, ok := _u.mutation.HasLivestockProviderIcon(); ok {
 		_spec.SetField(card.FieldHasLivestockProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasCutPeatIcon(); ok {
+	if value, ok := _u.mutation.HasCutPeatIcon(); ok {
 		_spec.SetField(card.FieldHasCutPeatIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasFellTreesIcon(); ok {
+	if value, ok := _u.mutation.HasFellTreesIcon(); ok {
 		_spec.SetField(card.FieldHasFellTreesIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasSlashAndBurnIcon(); ok {
+	if value, ok := _u.mutation.HasSlashAndBurnIcon(); ok {
 		_spec.SetField(card.FieldHasSlashAndBurnIcon, field.TypeBool, value)
 	}
-	if value, ok := cu.mutation.HasHiringFareIcon(); ok {
+	if value, ok := _u.mutation.HasHiringFareIcon(); ok {
 		_spec.SetField(card.FieldHasHiringFareIcon, field.TypeBool, value)
 	}
-	if cu.mutation.ProductsCleared() {
+	if _u.mutation.ProductsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -906,7 +906,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.RemovedProductsIDs(); len(nodes) > 0 && !cu.mutation.ProductsCleared() {
+	if nodes := _u.mutation.RemovedProductsIDs(); len(nodes) > 0 && !_u.mutation.ProductsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -922,7 +922,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.ProductsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.ProductsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -938,7 +938,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if cu.mutation.DeckCleared() {
+	if _u.mutation.DeckCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -951,7 +951,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.DeckIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.DeckIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -967,7 +967,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if cu.mutation.CardTypeCleared() {
+	if _u.mutation.CardTypeCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -980,7 +980,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.CardTypeIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardTypeIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -996,7 +996,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if cu.mutation.CardSpecialColorCleared() {
+	if _u.mutation.CardSpecialColorCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -1009,7 +1009,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.CardSpecialColorIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardSpecialColorIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -1025,7 +1025,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if cu.mutation.ChildrenCleared() {
+	if _u.mutation.ChildrenCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -1038,7 +1038,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.RemovedChildrenIDs(); len(nodes) > 0 && !cu.mutation.ChildrenCleared() {
+	if nodes := _u.mutation.RemovedChildrenIDs(); len(nodes) > 0 && !_u.mutation.ChildrenCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -1054,7 +1054,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.ChildrenIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.ChildrenIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -1070,7 +1070,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if cu.mutation.AncestorsCleared() {
+	if _u.mutation.AncestorsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -1083,7 +1083,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.RemovedAncestorsIDs(); len(nodes) > 0 && !cu.mutation.AncestorsCleared() {
+	if nodes := _u.mutation.RemovedAncestorsIDs(); len(nodes) > 0 && !_u.mutation.AncestorsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -1099,7 +1099,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cu.mutation.AncestorsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.AncestorsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -1115,7 +1115,7 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if n, err = sqlgraph.UpdateNodes(ctx, cu.driver, _spec); err != nil {
+	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{card.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -1123,8 +1123,8 @@ func (cu *CardUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		return 0, err
 	}
-	cu.mutation.done = true
-	return n, nil
+	_u.mutation.done = true
+	return _node, nil
 }
 
 // CardUpdateOne is the builder for updating a single Card entity.
@@ -1136,712 +1136,712 @@ type CardUpdateOne struct {
 }
 
 // SetPrintedID sets the "printed_id" field.
-func (cuo *CardUpdateOne) SetPrintedID(s string) *CardUpdateOne {
-	cuo.mutation.SetPrintedID(s)
-	return cuo
+func (_u *CardUpdateOne) SetPrintedID(v string) *CardUpdateOne {
+	_u.mutation.SetPrintedID(v)
+	return _u
 }
 
 // SetNillablePrintedID sets the "printed_id" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillablePrintedID(s *string) *CardUpdateOne {
-	if s != nil {
-		cuo.SetPrintedID(*s)
+func (_u *CardUpdateOne) SetNillablePrintedID(v *string) *CardUpdateOne {
+	if v != nil {
+		_u.SetPrintedID(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearPrintedID clears the value of the "printed_id" field.
-func (cuo *CardUpdateOne) ClearPrintedID() *CardUpdateOne {
-	cuo.mutation.ClearPrintedID()
-	return cuo
+func (_u *CardUpdateOne) ClearPrintedID() *CardUpdateOne {
+	_u.mutation.ClearPrintedID()
+	return _u
 }
 
 // SetPlayAgricolaCardID sets the "play_agricola_card_id" field.
-func (cuo *CardUpdateOne) SetPlayAgricolaCardID(s string) *CardUpdateOne {
-	cuo.mutation.SetPlayAgricolaCardID(s)
-	return cuo
+func (_u *CardUpdateOne) SetPlayAgricolaCardID(v string) *CardUpdateOne {
+	_u.mutation.SetPlayAgricolaCardID(v)
+	return _u
 }
 
 // SetNillablePlayAgricolaCardID sets the "play_agricola_card_id" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillablePlayAgricolaCardID(s *string) *CardUpdateOne {
-	if s != nil {
-		cuo.SetPlayAgricolaCardID(*s)
+func (_u *CardUpdateOne) SetNillablePlayAgricolaCardID(v *string) *CardUpdateOne {
+	if v != nil {
+		_u.SetPlayAgricolaCardID(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearPlayAgricolaCardID clears the value of the "play_agricola_card_id" field.
-func (cuo *CardUpdateOne) ClearPlayAgricolaCardID() *CardUpdateOne {
-	cuo.mutation.ClearPlayAgricolaCardID()
-	return cuo
+func (_u *CardUpdateOne) ClearPlayAgricolaCardID() *CardUpdateOne {
+	_u.mutation.ClearPlayAgricolaCardID()
+	return _u
 }
 
 // SetDeckID sets the "deck_id" field.
-func (cuo *CardUpdateOne) SetDeckID(i int) *CardUpdateOne {
-	cuo.mutation.SetDeckID(i)
-	return cuo
+func (_u *CardUpdateOne) SetDeckID(v int) *CardUpdateOne {
+	_u.mutation.SetDeckID(v)
+	return _u
 }
 
 // SetNillableDeckID sets the "deck_id" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableDeckID(i *int) *CardUpdateOne {
-	if i != nil {
-		cuo.SetDeckID(*i)
+func (_u *CardUpdateOne) SetNillableDeckID(v *int) *CardUpdateOne {
+	if v != nil {
+		_u.SetDeckID(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearDeckID clears the value of the "deck_id" field.
-func (cuo *CardUpdateOne) ClearDeckID() *CardUpdateOne {
-	cuo.mutation.ClearDeckID()
-	return cuo
+func (_u *CardUpdateOne) ClearDeckID() *CardUpdateOne {
+	_u.mutation.ClearDeckID()
+	return _u
 }
 
 // SetCardTypeID sets the "card_type_id" field.
-func (cuo *CardUpdateOne) SetCardTypeID(i int) *CardUpdateOne {
-	cuo.mutation.SetCardTypeID(i)
-	return cuo
+func (_u *CardUpdateOne) SetCardTypeID(v int) *CardUpdateOne {
+	_u.mutation.SetCardTypeID(v)
+	return _u
 }
 
 // SetNillableCardTypeID sets the "card_type_id" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableCardTypeID(i *int) *CardUpdateOne {
-	if i != nil {
-		cuo.SetCardTypeID(*i)
+func (_u *CardUpdateOne) SetNillableCardTypeID(v *int) *CardUpdateOne {
+	if v != nil {
+		_u.SetCardTypeID(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetCardSpecialColorID sets the "card_special_color_id" field.
-func (cuo *CardUpdateOne) SetCardSpecialColorID(i int) *CardUpdateOne {
-	cuo.mutation.SetCardSpecialColorID(i)
-	return cuo
+func (_u *CardUpdateOne) SetCardSpecialColorID(v int) *CardUpdateOne {
+	_u.mutation.SetCardSpecialColorID(v)
+	return _u
 }
 
 // SetNillableCardSpecialColorID sets the "card_special_color_id" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableCardSpecialColorID(i *int) *CardUpdateOne {
-	if i != nil {
-		cuo.SetCardSpecialColorID(*i)
+func (_u *CardUpdateOne) SetNillableCardSpecialColorID(v *int) *CardUpdateOne {
+	if v != nil {
+		_u.SetCardSpecialColorID(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearCardSpecialColorID clears the value of the "card_special_color_id" field.
-func (cuo *CardUpdateOne) ClearCardSpecialColorID() *CardUpdateOne {
-	cuo.mutation.ClearCardSpecialColorID()
-	return cuo
+func (_u *CardUpdateOne) ClearCardSpecialColorID() *CardUpdateOne {
+	_u.mutation.ClearCardSpecialColorID()
+	return _u
 }
 
 // SetNameJa sets the "name_ja" field.
-func (cuo *CardUpdateOne) SetNameJa(s string) *CardUpdateOne {
-	cuo.mutation.SetNameJa(s)
-	return cuo
+func (_u *CardUpdateOne) SetNameJa(v string) *CardUpdateOne {
+	_u.mutation.SetNameJa(v)
+	return _u
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableNameJa(s *string) *CardUpdateOne {
-	if s != nil {
-		cuo.SetNameJa(*s)
+func (_u *CardUpdateOne) SetNillableNameJa(v *string) *CardUpdateOne {
+	if v != nil {
+		_u.SetNameJa(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearNameJa clears the value of the "name_ja" field.
-func (cuo *CardUpdateOne) ClearNameJa() *CardUpdateOne {
-	cuo.mutation.ClearNameJa()
-	return cuo
+func (_u *CardUpdateOne) ClearNameJa() *CardUpdateOne {
+	_u.mutation.ClearNameJa()
+	return _u
 }
 
 // SetNameEn sets the "name_en" field.
-func (cuo *CardUpdateOne) SetNameEn(s string) *CardUpdateOne {
-	cuo.mutation.SetNameEn(s)
-	return cuo
+func (_u *CardUpdateOne) SetNameEn(v string) *CardUpdateOne {
+	_u.mutation.SetNameEn(v)
+	return _u
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableNameEn(s *string) *CardUpdateOne {
-	if s != nil {
-		cuo.SetNameEn(*s)
+func (_u *CardUpdateOne) SetNillableNameEn(v *string) *CardUpdateOne {
+	if v != nil {
+		_u.SetNameEn(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearNameEn clears the value of the "name_en" field.
-func (cuo *CardUpdateOne) ClearNameEn() *CardUpdateOne {
-	cuo.mutation.ClearNameEn()
-	return cuo
+func (_u *CardUpdateOne) ClearNameEn() *CardUpdateOne {
+	_u.mutation.ClearNameEn()
+	return _u
 }
 
 // SetMinPlayersNumber sets the "min_players_number" field.
-func (cuo *CardUpdateOne) SetMinPlayersNumber(i int) *CardUpdateOne {
-	cuo.mutation.ResetMinPlayersNumber()
-	cuo.mutation.SetMinPlayersNumber(i)
-	return cuo
+func (_u *CardUpdateOne) SetMinPlayersNumber(v int) *CardUpdateOne {
+	_u.mutation.ResetMinPlayersNumber()
+	_u.mutation.SetMinPlayersNumber(v)
+	return _u
 }
 
 // SetNillableMinPlayersNumber sets the "min_players_number" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableMinPlayersNumber(i *int) *CardUpdateOne {
-	if i != nil {
-		cuo.SetMinPlayersNumber(*i)
+func (_u *CardUpdateOne) SetNillableMinPlayersNumber(v *int) *CardUpdateOne {
+	if v != nil {
+		_u.SetMinPlayersNumber(*v)
 	}
-	return cuo
+	return _u
 }
 
-// AddMinPlayersNumber adds i to the "min_players_number" field.
-func (cuo *CardUpdateOne) AddMinPlayersNumber(i int) *CardUpdateOne {
-	cuo.mutation.AddMinPlayersNumber(i)
-	return cuo
+// AddMinPlayersNumber adds value to the "min_players_number" field.
+func (_u *CardUpdateOne) AddMinPlayersNumber(v int) *CardUpdateOne {
+	_u.mutation.AddMinPlayersNumber(v)
+	return _u
 }
 
 // ClearMinPlayersNumber clears the value of the "min_players_number" field.
-func (cuo *CardUpdateOne) ClearMinPlayersNumber() *CardUpdateOne {
-	cuo.mutation.ClearMinPlayersNumber()
-	return cuo
+func (_u *CardUpdateOne) ClearMinPlayersNumber() *CardUpdateOne {
+	_u.mutation.ClearMinPlayersNumber()
+	return _u
 }
 
 // SetPrerequisite sets the "prerequisite" field.
-func (cuo *CardUpdateOne) SetPrerequisite(s string) *CardUpdateOne {
-	cuo.mutation.SetPrerequisite(s)
-	return cuo
+func (_u *CardUpdateOne) SetPrerequisite(v string) *CardUpdateOne {
+	_u.mutation.SetPrerequisite(v)
+	return _u
 }
 
 // SetNillablePrerequisite sets the "prerequisite" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillablePrerequisite(s *string) *CardUpdateOne {
-	if s != nil {
-		cuo.SetPrerequisite(*s)
+func (_u *CardUpdateOne) SetNillablePrerequisite(v *string) *CardUpdateOne {
+	if v != nil {
+		_u.SetPrerequisite(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearPrerequisite clears the value of the "prerequisite" field.
-func (cuo *CardUpdateOne) ClearPrerequisite() *CardUpdateOne {
-	cuo.mutation.ClearPrerequisite()
-	return cuo
+func (_u *CardUpdateOne) ClearPrerequisite() *CardUpdateOne {
+	_u.mutation.ClearPrerequisite()
+	return _u
 }
 
 // SetCost sets the "cost" field.
-func (cuo *CardUpdateOne) SetCost(s string) *CardUpdateOne {
-	cuo.mutation.SetCost(s)
-	return cuo
+func (_u *CardUpdateOne) SetCost(v string) *CardUpdateOne {
+	_u.mutation.SetCost(v)
+	return _u
 }
 
 // SetNillableCost sets the "cost" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableCost(s *string) *CardUpdateOne {
-	if s != nil {
-		cuo.SetCost(*s)
+func (_u *CardUpdateOne) SetNillableCost(v *string) *CardUpdateOne {
+	if v != nil {
+		_u.SetCost(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearCost clears the value of the "cost" field.
-func (cuo *CardUpdateOne) ClearCost() *CardUpdateOne {
-	cuo.mutation.ClearCost()
-	return cuo
+func (_u *CardUpdateOne) ClearCost() *CardUpdateOne {
+	_u.mutation.ClearCost()
+	return _u
 }
 
 // SetDescription sets the "description" field.
-func (cuo *CardUpdateOne) SetDescription(s string) *CardUpdateOne {
-	cuo.mutation.SetDescription(s)
-	return cuo
+func (_u *CardUpdateOne) SetDescription(v string) *CardUpdateOne {
+	_u.mutation.SetDescription(v)
+	return _u
 }
 
 // SetNillableDescription sets the "description" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableDescription(s *string) *CardUpdateOne {
-	if s != nil {
-		cuo.SetDescription(*s)
+func (_u *CardUpdateOne) SetNillableDescription(v *string) *CardUpdateOne {
+	if v != nil {
+		_u.SetDescription(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearDescription clears the value of the "description" field.
-func (cuo *CardUpdateOne) ClearDescription() *CardUpdateOne {
-	cuo.mutation.ClearDescription()
-	return cuo
+func (_u *CardUpdateOne) ClearDescription() *CardUpdateOne {
+	_u.mutation.ClearDescription()
+	return _u
 }
 
 // SetNote sets the "note" field.
-func (cuo *CardUpdateOne) SetNote(s string) *CardUpdateOne {
-	cuo.mutation.SetNote(s)
-	return cuo
+func (_u *CardUpdateOne) SetNote(v string) *CardUpdateOne {
+	_u.mutation.SetNote(v)
+	return _u
 }
 
 // SetNillableNote sets the "note" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableNote(s *string) *CardUpdateOne {
-	if s != nil {
-		cuo.SetNote(*s)
+func (_u *CardUpdateOne) SetNillableNote(v *string) *CardUpdateOne {
+	if v != nil {
+		_u.SetNote(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearNote clears the value of the "note" field.
-func (cuo *CardUpdateOne) ClearNote() *CardUpdateOne {
-	cuo.mutation.ClearNote()
-	return cuo
+func (_u *CardUpdateOne) ClearNote() *CardUpdateOne {
+	_u.mutation.ClearNote()
+	return _u
 }
 
 // SetIsOfficialJa sets the "is_official_ja" field.
-func (cuo *CardUpdateOne) SetIsOfficialJa(b bool) *CardUpdateOne {
-	cuo.mutation.SetIsOfficialJa(b)
-	return cuo
+func (_u *CardUpdateOne) SetIsOfficialJa(v bool) *CardUpdateOne {
+	_u.mutation.SetIsOfficialJa(v)
+	return _u
 }
 
 // SetNillableIsOfficialJa sets the "is_official_ja" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableIsOfficialJa(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetIsOfficialJa(*b)
+func (_u *CardUpdateOne) SetNillableIsOfficialJa(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetIsOfficialJa(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetVictoryPoint sets the "victory_point" field.
-func (cuo *CardUpdateOne) SetVictoryPoint(i int) *CardUpdateOne {
-	cuo.mutation.ResetVictoryPoint()
-	cuo.mutation.SetVictoryPoint(i)
-	return cuo
+func (_u *CardUpdateOne) SetVictoryPoint(v int) *CardUpdateOne {
+	_u.mutation.ResetVictoryPoint()
+	_u.mutation.SetVictoryPoint(v)
+	return _u
 }
 
 // SetNillableVictoryPoint sets the "victory_point" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableVictoryPoint(i *int) *CardUpdateOne {
-	if i != nil {
-		cuo.SetVictoryPoint(*i)
+func (_u *CardUpdateOne) SetNillableVictoryPoint(v *int) *CardUpdateOne {
+	if v != nil {
+		_u.SetVictoryPoint(*v)
 	}
-	return cuo
+	return _u
 }
 
-// AddVictoryPoint adds i to the "victory_point" field.
-func (cuo *CardUpdateOne) AddVictoryPoint(i int) *CardUpdateOne {
-	cuo.mutation.AddVictoryPoint(i)
-	return cuo
+// AddVictoryPoint adds value to the "victory_point" field.
+func (_u *CardUpdateOne) AddVictoryPoint(v int) *CardUpdateOne {
+	_u.mutation.AddVictoryPoint(v)
+	return _u
 }
 
 // ClearVictoryPoint clears the value of the "victory_point" field.
-func (cuo *CardUpdateOne) ClearVictoryPoint() *CardUpdateOne {
-	cuo.mutation.ClearVictoryPoint()
-	return cuo
+func (_u *CardUpdateOne) ClearVictoryPoint() *CardUpdateOne {
+	_u.mutation.ClearVictoryPoint()
+	return _u
 }
 
 // SetSpecialVictoryPoint sets the "special_victory_point" field.
-func (cuo *CardUpdateOne) SetSpecialVictoryPoint(s string) *CardUpdateOne {
-	cuo.mutation.SetSpecialVictoryPoint(s)
-	return cuo
+func (_u *CardUpdateOne) SetSpecialVictoryPoint(v string) *CardUpdateOne {
+	_u.mutation.SetSpecialVictoryPoint(v)
+	return _u
 }
 
 // SetNillableSpecialVictoryPoint sets the "special_victory_point" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableSpecialVictoryPoint(s *string) *CardUpdateOne {
-	if s != nil {
-		cuo.SetSpecialVictoryPoint(*s)
+func (_u *CardUpdateOne) SetNillableSpecialVictoryPoint(v *string) *CardUpdateOne {
+	if v != nil {
+		_u.SetSpecialVictoryPoint(*v)
 	}
-	return cuo
+	return _u
 }
 
 // ClearSpecialVictoryPoint clears the value of the "special_victory_point" field.
-func (cuo *CardUpdateOne) ClearSpecialVictoryPoint() *CardUpdateOne {
-	cuo.mutation.ClearSpecialVictoryPoint()
-	return cuo
+func (_u *CardUpdateOne) ClearSpecialVictoryPoint() *CardUpdateOne {
+	_u.mutation.ClearSpecialVictoryPoint()
+	return _u
 }
 
 // SetHasArrow sets the "has_arrow" field.
-func (cuo *CardUpdateOne) SetHasArrow(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasArrow(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasArrow(v bool) *CardUpdateOne {
+	_u.mutation.SetHasArrow(v)
+	return _u
 }
 
 // SetNillableHasArrow sets the "has_arrow" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasArrow(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasArrow(*b)
+func (_u *CardUpdateOne) SetNillableHasArrow(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasArrow(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasBonusPointIcon sets the "has_bonus_point_icon" field.
-func (cuo *CardUpdateOne) SetHasBonusPointIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasBonusPointIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasBonusPointIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasBonusPointIcon(v)
+	return _u
 }
 
 // SetNillableHasBonusPointIcon sets the "has_bonus_point_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasBonusPointIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasBonusPointIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasBonusPointIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasBonusPointIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasNegativeBonusPointIcon sets the "has_negative_bonus_point_icon" field.
-func (cuo *CardUpdateOne) SetHasNegativeBonusPointIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasNegativeBonusPointIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasNegativeBonusPointIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasNegativeBonusPointIcon(v)
+	return _u
 }
 
 // SetNillableHasNegativeBonusPointIcon sets the "has_negative_bonus_point_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasNegativeBonusPointIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasNegativeBonusPointIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasNegativeBonusPointIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasNegativeBonusPointIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasPanIcon sets the "has_pan_icon" field.
-func (cuo *CardUpdateOne) SetHasPanIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasPanIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasPanIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasPanIcon(v)
+	return _u
 }
 
 // SetNillableHasPanIcon sets the "has_pan_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasPanIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasPanIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasPanIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasPanIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasBreadIcon sets the "has_bread_icon" field.
-func (cuo *CardUpdateOne) SetHasBreadIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasBreadIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasBreadIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasBreadIcon(v)
+	return _u
 }
 
 // SetNillableHasBreadIcon sets the "has_bread_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasBreadIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasBreadIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasBreadIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasBreadIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasFarmPlannerIcon sets the "has_farm_planner_icon" field.
-func (cuo *CardUpdateOne) SetHasFarmPlannerIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasFarmPlannerIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasFarmPlannerIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasFarmPlannerIcon(v)
+	return _u
 }
 
 // SetNillableHasFarmPlannerIcon sets the "has_farm_planner_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasFarmPlannerIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasFarmPlannerIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasFarmPlannerIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasFarmPlannerIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasActionsBoosterIcon sets the "has_actions_booster_icon" field.
-func (cuo *CardUpdateOne) SetHasActionsBoosterIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasActionsBoosterIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasActionsBoosterIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasActionsBoosterIcon(v)
+	return _u
 }
 
 // SetNillableHasActionsBoosterIcon sets the "has_actions_booster_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasActionsBoosterIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasActionsBoosterIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasActionsBoosterIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasActionsBoosterIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasPointsProviderIcon sets the "has_points_provider_icon" field.
-func (cuo *CardUpdateOne) SetHasPointsProviderIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasPointsProviderIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasPointsProviderIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasPointsProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasPointsProviderIcon sets the "has_points_provider_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasPointsProviderIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasPointsProviderIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasPointsProviderIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasPointsProviderIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasGoodsProviderIcon sets the "has_goods_provider_icon" field.
-func (cuo *CardUpdateOne) SetHasGoodsProviderIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasGoodsProviderIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasGoodsProviderIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasGoodsProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasGoodsProviderIcon sets the "has_goods_provider_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasGoodsProviderIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasGoodsProviderIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasGoodsProviderIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasGoodsProviderIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasFoodProviderIcon sets the "has_food_provider_icon" field.
-func (cuo *CardUpdateOne) SetHasFoodProviderIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasFoodProviderIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasFoodProviderIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasFoodProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasFoodProviderIcon sets the "has_food_provider_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasFoodProviderIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasFoodProviderIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasFoodProviderIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasFoodProviderIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasCropProviderIcon sets the "has_crop_provider_icon" field.
-func (cuo *CardUpdateOne) SetHasCropProviderIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasCropProviderIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasCropProviderIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasCropProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasCropProviderIcon sets the "has_crop_provider_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasCropProviderIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasCropProviderIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasCropProviderIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasCropProviderIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasBuildingResourceProviderIcon sets the "has_building_resource_provider_icon" field.
-func (cuo *CardUpdateOne) SetHasBuildingResourceProviderIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasBuildingResourceProviderIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasBuildingResourceProviderIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasBuildingResourceProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasBuildingResourceProviderIcon sets the "has_building_resource_provider_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasBuildingResourceProviderIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasBuildingResourceProviderIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasBuildingResourceProviderIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasBuildingResourceProviderIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasLivestockProviderIcon sets the "has_livestock_provider_icon" field.
-func (cuo *CardUpdateOne) SetHasLivestockProviderIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasLivestockProviderIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasLivestockProviderIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasLivestockProviderIcon(v)
+	return _u
 }
 
 // SetNillableHasLivestockProviderIcon sets the "has_livestock_provider_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasLivestockProviderIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasLivestockProviderIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasLivestockProviderIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasLivestockProviderIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasCutPeatIcon sets the "has_cut_peat_icon" field.
-func (cuo *CardUpdateOne) SetHasCutPeatIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasCutPeatIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasCutPeatIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasCutPeatIcon(v)
+	return _u
 }
 
 // SetNillableHasCutPeatIcon sets the "has_cut_peat_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasCutPeatIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasCutPeatIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasCutPeatIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasCutPeatIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasFellTreesIcon sets the "has_fell_trees_icon" field.
-func (cuo *CardUpdateOne) SetHasFellTreesIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasFellTreesIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasFellTreesIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasFellTreesIcon(v)
+	return _u
 }
 
 // SetNillableHasFellTreesIcon sets the "has_fell_trees_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasFellTreesIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasFellTreesIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasFellTreesIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasFellTreesIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasSlashAndBurnIcon sets the "has_slash_and_burn_icon" field.
-func (cuo *CardUpdateOne) SetHasSlashAndBurnIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasSlashAndBurnIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasSlashAndBurnIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasSlashAndBurnIcon(v)
+	return _u
 }
 
 // SetNillableHasSlashAndBurnIcon sets the "has_slash_and_burn_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasSlashAndBurnIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasSlashAndBurnIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasSlashAndBurnIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasSlashAndBurnIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // SetHasHiringFareIcon sets the "has_hiring_fare_icon" field.
-func (cuo *CardUpdateOne) SetHasHiringFareIcon(b bool) *CardUpdateOne {
-	cuo.mutation.SetHasHiringFareIcon(b)
-	return cuo
+func (_u *CardUpdateOne) SetHasHiringFareIcon(v bool) *CardUpdateOne {
+	_u.mutation.SetHasHiringFareIcon(v)
+	return _u
 }
 
 // SetNillableHasHiringFareIcon sets the "has_hiring_fare_icon" field if the given value is not nil.
-func (cuo *CardUpdateOne) SetNillableHasHiringFareIcon(b *bool) *CardUpdateOne {
-	if b != nil {
-		cuo.SetHasHiringFareIcon(*b)
+func (_u *CardUpdateOne) SetNillableHasHiringFareIcon(v *bool) *CardUpdateOne {
+	if v != nil {
+		_u.SetHasHiringFareIcon(*v)
 	}
-	return cuo
+	return _u
 }
 
 // AddProductIDs adds the "products" edge to the Product entity by IDs.
-func (cuo *CardUpdateOne) AddProductIDs(ids ...int) *CardUpdateOne {
-	cuo.mutation.AddProductIDs(ids...)
-	return cuo
+func (_u *CardUpdateOne) AddProductIDs(ids ...int) *CardUpdateOne {
+	_u.mutation.AddProductIDs(ids...)
+	return _u
 }
 
 // AddProducts adds the "products" edges to the Product entity.
-func (cuo *CardUpdateOne) AddProducts(p ...*Product) *CardUpdateOne {
-	ids := make([]int, len(p))
-	for i := range p {
-		ids[i] = p[i].ID
+func (_u *CardUpdateOne) AddProducts(v ...*Product) *CardUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cuo.AddProductIDs(ids...)
+	return _u.AddProductIDs(ids...)
 }
 
 // SetDeck sets the "deck" edge to the Deck entity.
-func (cuo *CardUpdateOne) SetDeck(d *Deck) *CardUpdateOne {
-	return cuo.SetDeckID(d.ID)
+func (_u *CardUpdateOne) SetDeck(v *Deck) *CardUpdateOne {
+	return _u.SetDeckID(v.ID)
 }
 
 // SetCardType sets the "card_type" edge to the CardType entity.
-func (cuo *CardUpdateOne) SetCardType(c *CardType) *CardUpdateOne {
-	return cuo.SetCardTypeID(c.ID)
+func (_u *CardUpdateOne) SetCardType(v *CardType) *CardUpdateOne {
+	return _u.SetCardTypeID(v.ID)
 }
 
 // SetCardSpecialColor sets the "card_special_color" edge to the CardSpecialColor entity.
-func (cuo *CardUpdateOne) SetCardSpecialColor(c *CardSpecialColor) *CardUpdateOne {
-	return cuo.SetCardSpecialColorID(c.ID)
+func (_u *CardUpdateOne) SetCardSpecialColor(v *CardSpecialColor) *CardUpdateOne {
+	return _u.SetCardSpecialColorID(v.ID)
 }
 
 // AddChildIDs adds the "children" edge to the Card entity by IDs.
-func (cuo *CardUpdateOne) AddChildIDs(ids ...int) *CardUpdateOne {
-	cuo.mutation.AddChildIDs(ids...)
-	return cuo
+func (_u *CardUpdateOne) AddChildIDs(ids ...int) *CardUpdateOne {
+	_u.mutation.AddChildIDs(ids...)
+	return _u
 }
 
 // AddChildren adds the "children" edges to the Card entity.
-func (cuo *CardUpdateOne) AddChildren(c ...*Card) *CardUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardUpdateOne) AddChildren(v ...*Card) *CardUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cuo.AddChildIDs(ids...)
+	return _u.AddChildIDs(ids...)
 }
 
 // AddAncestorIDs adds the "ancestors" edge to the Card entity by IDs.
-func (cuo *CardUpdateOne) AddAncestorIDs(ids ...int) *CardUpdateOne {
-	cuo.mutation.AddAncestorIDs(ids...)
-	return cuo
+func (_u *CardUpdateOne) AddAncestorIDs(ids ...int) *CardUpdateOne {
+	_u.mutation.AddAncestorIDs(ids...)
+	return _u
 }
 
 // AddAncestors adds the "ancestors" edges to the Card entity.
-func (cuo *CardUpdateOne) AddAncestors(c ...*Card) *CardUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardUpdateOne) AddAncestors(v ...*Card) *CardUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cuo.AddAncestorIDs(ids...)
+	return _u.AddAncestorIDs(ids...)
 }
 
 // Mutation returns the CardMutation object of the builder.
-func (cuo *CardUpdateOne) Mutation() *CardMutation {
-	return cuo.mutation
+func (_u *CardUpdateOne) Mutation() *CardMutation {
+	return _u.mutation
 }
 
 // ClearProducts clears all "products" edges to the Product entity.
-func (cuo *CardUpdateOne) ClearProducts() *CardUpdateOne {
-	cuo.mutation.ClearProducts()
-	return cuo
+func (_u *CardUpdateOne) ClearProducts() *CardUpdateOne {
+	_u.mutation.ClearProducts()
+	return _u
 }
 
 // RemoveProductIDs removes the "products" edge to Product entities by IDs.
-func (cuo *CardUpdateOne) RemoveProductIDs(ids ...int) *CardUpdateOne {
-	cuo.mutation.RemoveProductIDs(ids...)
-	return cuo
+func (_u *CardUpdateOne) RemoveProductIDs(ids ...int) *CardUpdateOne {
+	_u.mutation.RemoveProductIDs(ids...)
+	return _u
 }
 
 // RemoveProducts removes "products" edges to Product entities.
-func (cuo *CardUpdateOne) RemoveProducts(p ...*Product) *CardUpdateOne {
-	ids := make([]int, len(p))
-	for i := range p {
-		ids[i] = p[i].ID
+func (_u *CardUpdateOne) RemoveProducts(v ...*Product) *CardUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cuo.RemoveProductIDs(ids...)
+	return _u.RemoveProductIDs(ids...)
 }
 
 // ClearDeck clears the "deck" edge to the Deck entity.
-func (cuo *CardUpdateOne) ClearDeck() *CardUpdateOne {
-	cuo.mutation.ClearDeck()
-	return cuo
+func (_u *CardUpdateOne) ClearDeck() *CardUpdateOne {
+	_u.mutation.ClearDeck()
+	return _u
 }
 
 // ClearCardType clears the "card_type" edge to the CardType entity.
-func (cuo *CardUpdateOne) ClearCardType() *CardUpdateOne {
-	cuo.mutation.ClearCardType()
-	return cuo
+func (_u *CardUpdateOne) ClearCardType() *CardUpdateOne {
+	_u.mutation.ClearCardType()
+	return _u
 }
 
 // ClearCardSpecialColor clears the "card_special_color" edge to the CardSpecialColor entity.
-func (cuo *CardUpdateOne) ClearCardSpecialColor() *CardUpdateOne {
-	cuo.mutation.ClearCardSpecialColor()
-	return cuo
+func (_u *CardUpdateOne) ClearCardSpecialColor() *CardUpdateOne {
+	_u.mutation.ClearCardSpecialColor()
+	return _u
 }
 
 // ClearChildren clears all "children" edges to the Card entity.
-func (cuo *CardUpdateOne) ClearChildren() *CardUpdateOne {
-	cuo.mutation.ClearChildren()
-	return cuo
+func (_u *CardUpdateOne) ClearChildren() *CardUpdateOne {
+	_u.mutation.ClearChildren()
+	return _u
 }
 
 // RemoveChildIDs removes the "children" edge to Card entities by IDs.
-func (cuo *CardUpdateOne) RemoveChildIDs(ids ...int) *CardUpdateOne {
-	cuo.mutation.RemoveChildIDs(ids...)
-	return cuo
+func (_u *CardUpdateOne) RemoveChildIDs(ids ...int) *CardUpdateOne {
+	_u.mutation.RemoveChildIDs(ids...)
+	return _u
 }
 
 // RemoveChildren removes "children" edges to Card entities.
-func (cuo *CardUpdateOne) RemoveChildren(c ...*Card) *CardUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardUpdateOne) RemoveChildren(v ...*Card) *CardUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cuo.RemoveChildIDs(ids...)
+	return _u.RemoveChildIDs(ids...)
 }
 
 // ClearAncestors clears all "ancestors" edges to the Card entity.
-func (cuo *CardUpdateOne) ClearAncestors() *CardUpdateOne {
-	cuo.mutation.ClearAncestors()
-	return cuo
+func (_u *CardUpdateOne) ClearAncestors() *CardUpdateOne {
+	_u.mutation.ClearAncestors()
+	return _u
 }
 
 // RemoveAncestorIDs removes the "ancestors" edge to Card entities by IDs.
-func (cuo *CardUpdateOne) RemoveAncestorIDs(ids ...int) *CardUpdateOne {
-	cuo.mutation.RemoveAncestorIDs(ids...)
-	return cuo
+func (_u *CardUpdateOne) RemoveAncestorIDs(ids ...int) *CardUpdateOne {
+	_u.mutation.RemoveAncestorIDs(ids...)
+	return _u
 }
 
 // RemoveAncestors removes "ancestors" edges to Card entities.
-func (cuo *CardUpdateOne) RemoveAncestors(c ...*Card) *CardUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardUpdateOne) RemoveAncestors(v ...*Card) *CardUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cuo.RemoveAncestorIDs(ids...)
+	return _u.RemoveAncestorIDs(ids...)
 }
 
 // Where appends a list predicates to the CardUpdate builder.
-func (cuo *CardUpdateOne) Where(ps ...predicate.Card) *CardUpdateOne {
-	cuo.mutation.Where(ps...)
-	return cuo
+func (_u *CardUpdateOne) Where(ps ...predicate.Card) *CardUpdateOne {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // Select allows selecting one or more fields (columns) of the returned entity.
 // The default is selecting all fields defined in the entity schema.
-func (cuo *CardUpdateOne) Select(field string, fields ...string) *CardUpdateOne {
-	cuo.fields = append([]string{field}, fields...)
-	return cuo
+func (_u *CardUpdateOne) Select(field string, fields ...string) *CardUpdateOne {
+	_u.fields = append([]string{field}, fields...)
+	return _u
 }
 
 // Save executes the query and returns the updated Card entity.
-func (cuo *CardUpdateOne) Save(ctx context.Context) (*Card, error) {
-	return withHooks(ctx, cuo.sqlSave, cuo.mutation, cuo.hooks)
+func (_u *CardUpdateOne) Save(ctx context.Context) (*Card, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (cuo *CardUpdateOne) SaveX(ctx context.Context) *Card {
-	node, err := cuo.Save(ctx)
+func (_u *CardUpdateOne) SaveX(ctx context.Context) *Card {
+	node, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -1849,40 +1849,40 @@ func (cuo *CardUpdateOne) SaveX(ctx context.Context) *Card {
 }
 
 // Exec executes the query on the entity.
-func (cuo *CardUpdateOne) Exec(ctx context.Context) error {
-	_, err := cuo.Save(ctx)
+func (_u *CardUpdateOne) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cuo *CardUpdateOne) ExecX(ctx context.Context) {
-	if err := cuo.Exec(ctx); err != nil {
+func (_u *CardUpdateOne) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (cuo *CardUpdateOne) check() error {
-	if cuo.mutation.RevisionCleared() && len(cuo.mutation.RevisionIDs()) > 0 {
+func (_u *CardUpdateOne) check() error {
+	if _u.mutation.RevisionCleared() && len(_u.mutation.RevisionIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "Card.revision"`)
 	}
-	if cuo.mutation.CardTypeCleared() && len(cuo.mutation.CardTypeIDs()) > 0 {
+	if _u.mutation.CardTypeCleared() && len(_u.mutation.CardTypeIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "Card.card_type"`)
 	}
 	return nil
 }
 
-func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) {
-	if err := cuo.check(); err != nil {
+func (_u *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) {
+	if err := _u.check(); err != nil {
 		return _node, err
 	}
 	_spec := sqlgraph.NewUpdateSpec(card.Table, card.Columns, sqlgraph.NewFieldSpec(card.FieldID, field.TypeInt))
-	id, ok := cuo.mutation.ID()
+	id, ok := _u.mutation.ID()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Card.id" for update`)}
 	}
 	_spec.Node.ID.Value = id
-	if fields := cuo.fields; len(fields) > 0 {
+	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, card.FieldID)
 		for _, f := range fields {
@@ -1894,140 +1894,140 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 			}
 		}
 	}
-	if ps := cuo.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := cuo.mutation.PrintedID(); ok {
+	if value, ok := _u.mutation.PrintedID(); ok {
 		_spec.SetField(card.FieldPrintedID, field.TypeString, value)
 	}
-	if cuo.mutation.PrintedIDCleared() {
+	if _u.mutation.PrintedIDCleared() {
 		_spec.ClearField(card.FieldPrintedID, field.TypeString)
 	}
-	if value, ok := cuo.mutation.PlayAgricolaCardID(); ok {
+	if value, ok := _u.mutation.PlayAgricolaCardID(); ok {
 		_spec.SetField(card.FieldPlayAgricolaCardID, field.TypeString, value)
 	}
-	if cuo.mutation.PlayAgricolaCardIDCleared() {
+	if _u.mutation.PlayAgricolaCardIDCleared() {
 		_spec.ClearField(card.FieldPlayAgricolaCardID, field.TypeString)
 	}
-	if value, ok := cuo.mutation.NameJa(); ok {
+	if value, ok := _u.mutation.NameJa(); ok {
 		_spec.SetField(card.FieldNameJa, field.TypeString, value)
 	}
-	if cuo.mutation.NameJaCleared() {
+	if _u.mutation.NameJaCleared() {
 		_spec.ClearField(card.FieldNameJa, field.TypeString)
 	}
-	if value, ok := cuo.mutation.NameEn(); ok {
+	if value, ok := _u.mutation.NameEn(); ok {
 		_spec.SetField(card.FieldNameEn, field.TypeString, value)
 	}
-	if cuo.mutation.NameEnCleared() {
+	if _u.mutation.NameEnCleared() {
 		_spec.ClearField(card.FieldNameEn, field.TypeString)
 	}
-	if value, ok := cuo.mutation.MinPlayersNumber(); ok {
+	if value, ok := _u.mutation.MinPlayersNumber(); ok {
 		_spec.SetField(card.FieldMinPlayersNumber, field.TypeInt, value)
 	}
-	if value, ok := cuo.mutation.AddedMinPlayersNumber(); ok {
+	if value, ok := _u.mutation.AddedMinPlayersNumber(); ok {
 		_spec.AddField(card.FieldMinPlayersNumber, field.TypeInt, value)
 	}
-	if cuo.mutation.MinPlayersNumberCleared() {
+	if _u.mutation.MinPlayersNumberCleared() {
 		_spec.ClearField(card.FieldMinPlayersNumber, field.TypeInt)
 	}
-	if value, ok := cuo.mutation.Prerequisite(); ok {
+	if value, ok := _u.mutation.Prerequisite(); ok {
 		_spec.SetField(card.FieldPrerequisite, field.TypeString, value)
 	}
-	if cuo.mutation.PrerequisiteCleared() {
+	if _u.mutation.PrerequisiteCleared() {
 		_spec.ClearField(card.FieldPrerequisite, field.TypeString)
 	}
-	if value, ok := cuo.mutation.Cost(); ok {
+	if value, ok := _u.mutation.Cost(); ok {
 		_spec.SetField(card.FieldCost, field.TypeString, value)
 	}
-	if cuo.mutation.CostCleared() {
+	if _u.mutation.CostCleared() {
 		_spec.ClearField(card.FieldCost, field.TypeString)
 	}
-	if value, ok := cuo.mutation.Description(); ok {
+	if value, ok := _u.mutation.Description(); ok {
 		_spec.SetField(card.FieldDescription, field.TypeString, value)
 	}
-	if cuo.mutation.DescriptionCleared() {
+	if _u.mutation.DescriptionCleared() {
 		_spec.ClearField(card.FieldDescription, field.TypeString)
 	}
-	if value, ok := cuo.mutation.Note(); ok {
+	if value, ok := _u.mutation.Note(); ok {
 		_spec.SetField(card.FieldNote, field.TypeString, value)
 	}
-	if cuo.mutation.NoteCleared() {
+	if _u.mutation.NoteCleared() {
 		_spec.ClearField(card.FieldNote, field.TypeString)
 	}
-	if value, ok := cuo.mutation.IsOfficialJa(); ok {
+	if value, ok := _u.mutation.IsOfficialJa(); ok {
 		_spec.SetField(card.FieldIsOfficialJa, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.VictoryPoint(); ok {
+	if value, ok := _u.mutation.VictoryPoint(); ok {
 		_spec.SetField(card.FieldVictoryPoint, field.TypeInt, value)
 	}
-	if value, ok := cuo.mutation.AddedVictoryPoint(); ok {
+	if value, ok := _u.mutation.AddedVictoryPoint(); ok {
 		_spec.AddField(card.FieldVictoryPoint, field.TypeInt, value)
 	}
-	if cuo.mutation.VictoryPointCleared() {
+	if _u.mutation.VictoryPointCleared() {
 		_spec.ClearField(card.FieldVictoryPoint, field.TypeInt)
 	}
-	if value, ok := cuo.mutation.SpecialVictoryPoint(); ok {
+	if value, ok := _u.mutation.SpecialVictoryPoint(); ok {
 		_spec.SetField(card.FieldSpecialVictoryPoint, field.TypeString, value)
 	}
-	if cuo.mutation.SpecialVictoryPointCleared() {
+	if _u.mutation.SpecialVictoryPointCleared() {
 		_spec.ClearField(card.FieldSpecialVictoryPoint, field.TypeString)
 	}
-	if value, ok := cuo.mutation.HasArrow(); ok {
+	if value, ok := _u.mutation.HasArrow(); ok {
 		_spec.SetField(card.FieldHasArrow, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasBonusPointIcon(); ok {
+	if value, ok := _u.mutation.HasBonusPointIcon(); ok {
 		_spec.SetField(card.FieldHasBonusPointIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasNegativeBonusPointIcon(); ok {
+	if value, ok := _u.mutation.HasNegativeBonusPointIcon(); ok {
 		_spec.SetField(card.FieldHasNegativeBonusPointIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasPanIcon(); ok {
+	if value, ok := _u.mutation.HasPanIcon(); ok {
 		_spec.SetField(card.FieldHasPanIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasBreadIcon(); ok {
+	if value, ok := _u.mutation.HasBreadIcon(); ok {
 		_spec.SetField(card.FieldHasBreadIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasFarmPlannerIcon(); ok {
+	if value, ok := _u.mutation.HasFarmPlannerIcon(); ok {
 		_spec.SetField(card.FieldHasFarmPlannerIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasActionsBoosterIcon(); ok {
+	if value, ok := _u.mutation.HasActionsBoosterIcon(); ok {
 		_spec.SetField(card.FieldHasActionsBoosterIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasPointsProviderIcon(); ok {
+	if value, ok := _u.mutation.HasPointsProviderIcon(); ok {
 		_spec.SetField(card.FieldHasPointsProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasGoodsProviderIcon(); ok {
+	if value, ok := _u.mutation.HasGoodsProviderIcon(); ok {
 		_spec.SetField(card.FieldHasGoodsProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasFoodProviderIcon(); ok {
+	if value, ok := _u.mutation.HasFoodProviderIcon(); ok {
 		_spec.SetField(card.FieldHasFoodProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasCropProviderIcon(); ok {
+	if value, ok := _u.mutation.HasCropProviderIcon(); ok {
 		_spec.SetField(card.FieldHasCropProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasBuildingResourceProviderIcon(); ok {
+	if value, ok := _u.mutation.HasBuildingResourceProviderIcon(); ok {
 		_spec.SetField(card.FieldHasBuildingResourceProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasLivestockProviderIcon(); ok {
+	if value, ok := _u.mutation.HasLivestockProviderIcon(); ok {
 		_spec.SetField(card.FieldHasLivestockProviderIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasCutPeatIcon(); ok {
+	if value, ok := _u.mutation.HasCutPeatIcon(); ok {
 		_spec.SetField(card.FieldHasCutPeatIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasFellTreesIcon(); ok {
+	if value, ok := _u.mutation.HasFellTreesIcon(); ok {
 		_spec.SetField(card.FieldHasFellTreesIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasSlashAndBurnIcon(); ok {
+	if value, ok := _u.mutation.HasSlashAndBurnIcon(); ok {
 		_spec.SetField(card.FieldHasSlashAndBurnIcon, field.TypeBool, value)
 	}
-	if value, ok := cuo.mutation.HasHiringFareIcon(); ok {
+	if value, ok := _u.mutation.HasHiringFareIcon(); ok {
 		_spec.SetField(card.FieldHasHiringFareIcon, field.TypeBool, value)
 	}
-	if cuo.mutation.ProductsCleared() {
+	if _u.mutation.ProductsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -2040,7 +2040,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.RemovedProductsIDs(); len(nodes) > 0 && !cuo.mutation.ProductsCleared() {
+	if nodes := _u.mutation.RemovedProductsIDs(); len(nodes) > 0 && !_u.mutation.ProductsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -2056,7 +2056,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.ProductsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.ProductsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -2072,7 +2072,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if cuo.mutation.DeckCleared() {
+	if _u.mutation.DeckCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -2085,7 +2085,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.DeckIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.DeckIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -2101,7 +2101,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if cuo.mutation.CardTypeCleared() {
+	if _u.mutation.CardTypeCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -2114,7 +2114,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.CardTypeIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardTypeIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -2130,7 +2130,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if cuo.mutation.CardSpecialColorCleared() {
+	if _u.mutation.CardSpecialColorCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -2143,7 +2143,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.CardSpecialColorIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardSpecialColorIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -2159,7 +2159,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if cuo.mutation.ChildrenCleared() {
+	if _u.mutation.ChildrenCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -2172,7 +2172,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.RemovedChildrenIDs(); len(nodes) > 0 && !cuo.mutation.ChildrenCleared() {
+	if nodes := _u.mutation.RemovedChildrenIDs(); len(nodes) > 0 && !_u.mutation.ChildrenCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -2188,7 +2188,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.ChildrenIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.ChildrenIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -2204,7 +2204,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if cuo.mutation.AncestorsCleared() {
+	if _u.mutation.AncestorsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -2217,7 +2217,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.RemovedAncestorsIDs(); len(nodes) > 0 && !cuo.mutation.AncestorsCleared() {
+	if nodes := _u.mutation.RemovedAncestorsIDs(); len(nodes) > 0 && !_u.mutation.AncestorsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -2233,7 +2233,7 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cuo.mutation.AncestorsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.AncestorsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -2249,10 +2249,10 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	_node = &Card{config: cuo.config}
+	_node = &Card{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
-	if err = sqlgraph.UpdateNode(ctx, cuo.driver, _spec); err != nil {
+	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{card.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -2260,6 +2260,6 @@ func (cuo *CardUpdateOne) sqlSave(ctx context.Context) (_node *Card, err error) 
 		}
 		return nil, err
 	}
-	cuo.mutation.done = true
+	_u.mutation.done = true
 	return _node, nil
 }

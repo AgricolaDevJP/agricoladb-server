@@ -92,7 +92,7 @@ func (*Revision) scanValues(columns []string) ([]any, error) {
 
 // assignValues assigns the values that were returned from sql.Rows (after scanning)
 // to the Revision fields.
-func (r *Revision) assignValues(columns []string, values []any) error {
+func (_m *Revision) assignValues(columns []string, values []any) error {
 	if m, n := len(values), len(columns); m < n {
 		return fmt.Errorf("mismatch number of scan values: %d != %d", m, n)
 	}
@@ -103,27 +103,27 @@ func (r *Revision) assignValues(columns []string, values []any) error {
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
-			r.ID = int(value.Int64)
+			_m.ID = int(value.Int64)
 		case revision.FieldKey:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field key", values[i])
 			} else if value.Valid {
-				r.Key = value.String
+				_m.Key = value.String
 			}
 		case revision.FieldNameJa:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_ja", values[i])
 			} else if value.Valid {
-				r.NameJa = value.String
+				_m.NameJa = value.String
 			}
 		case revision.FieldNameEn:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_en", values[i])
 			} else if value.Valid {
-				r.NameEn = value.String
+				_m.NameEn = value.String
 			}
 		default:
-			r.selectValues.Set(columns[i], values[i])
+			_m.selectValues.Set(columns[i], values[i])
 		}
 	}
 	return nil
@@ -131,129 +131,129 @@ func (r *Revision) assignValues(columns []string, values []any) error {
 
 // Value returns the ent.Value that was dynamically selected and assigned to the Revision.
 // This includes values selected through modifiers, order, etc.
-func (r *Revision) Value(name string) (ent.Value, error) {
-	return r.selectValues.Get(name)
+func (_m *Revision) Value(name string) (ent.Value, error) {
+	return _m.selectValues.Get(name)
 }
 
 // QueryCards queries the "cards" edge of the Revision entity.
-func (r *Revision) QueryCards() *CardQuery {
-	return NewRevisionClient(r.config).QueryCards(r)
+func (_m *Revision) QueryCards() *CardQuery {
+	return NewRevisionClient(_m.config).QueryCards(_m)
 }
 
 // QueryProducts queries the "products" edge of the Revision entity.
-func (r *Revision) QueryProducts() *ProductQuery {
-	return NewRevisionClient(r.config).QueryProducts(r)
+func (_m *Revision) QueryProducts() *ProductQuery {
+	return NewRevisionClient(_m.config).QueryProducts(_m)
 }
 
 // QueryDecks queries the "decks" edge of the Revision entity.
-func (r *Revision) QueryDecks() *DeckQuery {
-	return NewRevisionClient(r.config).QueryDecks(r)
+func (_m *Revision) QueryDecks() *DeckQuery {
+	return NewRevisionClient(_m.config).QueryDecks(_m)
 }
 
 // Update returns a builder for updating this Revision.
 // Note that you need to call Revision.Unwrap() before calling this method if this Revision
 // was returned from a transaction, and the transaction was committed or rolled back.
-func (r *Revision) Update() *RevisionUpdateOne {
-	return NewRevisionClient(r.config).UpdateOne(r)
+func (_m *Revision) Update() *RevisionUpdateOne {
+	return NewRevisionClient(_m.config).UpdateOne(_m)
 }
 
 // Unwrap unwraps the Revision entity that was returned from a transaction after it was closed,
 // so that all future queries will be executed through the driver which created the transaction.
-func (r *Revision) Unwrap() *Revision {
-	_tx, ok := r.config.driver.(*txDriver)
+func (_m *Revision) Unwrap() *Revision {
+	_tx, ok := _m.config.driver.(*txDriver)
 	if !ok {
 		panic("ent: Revision is not a transactional entity")
 	}
-	r.config.driver = _tx.drv
-	return r
+	_m.config.driver = _tx.drv
+	return _m
 }
 
 // String implements the fmt.Stringer.
-func (r *Revision) String() string {
+func (_m *Revision) String() string {
 	var builder strings.Builder
 	builder.WriteString("Revision(")
-	builder.WriteString(fmt.Sprintf("id=%v, ", r.ID))
+	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("key=")
-	builder.WriteString(r.Key)
+	builder.WriteString(_m.Key)
 	builder.WriteString(", ")
 	builder.WriteString("name_ja=")
-	builder.WriteString(r.NameJa)
+	builder.WriteString(_m.NameJa)
 	builder.WriteString(", ")
 	builder.WriteString("name_en=")
-	builder.WriteString(r.NameEn)
+	builder.WriteString(_m.NameEn)
 	builder.WriteByte(')')
 	return builder.String()
 }
 
 // NamedCards returns the Cards named value or an error if the edge was not
 // loaded in eager-loading with this name.
-func (r *Revision) NamedCards(name string) ([]*Card, error) {
-	if r.Edges.namedCards == nil {
+func (_m *Revision) NamedCards(name string) ([]*Card, error) {
+	if _m.Edges.namedCards == nil {
 		return nil, &NotLoadedError{edge: name}
 	}
-	nodes, ok := r.Edges.namedCards[name]
+	nodes, ok := _m.Edges.namedCards[name]
 	if !ok {
 		return nil, &NotLoadedError{edge: name}
 	}
 	return nodes, nil
 }
 
-func (r *Revision) appendNamedCards(name string, edges ...*Card) {
-	if r.Edges.namedCards == nil {
-		r.Edges.namedCards = make(map[string][]*Card)
+func (_m *Revision) appendNamedCards(name string, edges ...*Card) {
+	if _m.Edges.namedCards == nil {
+		_m.Edges.namedCards = make(map[string][]*Card)
 	}
 	if len(edges) == 0 {
-		r.Edges.namedCards[name] = []*Card{}
+		_m.Edges.namedCards[name] = []*Card{}
 	} else {
-		r.Edges.namedCards[name] = append(r.Edges.namedCards[name], edges...)
+		_m.Edges.namedCards[name] = append(_m.Edges.namedCards[name], edges...)
 	}
 }
 
 // NamedProducts returns the Products named value or an error if the edge was not
 // loaded in eager-loading with this name.
-func (r *Revision) NamedProducts(name string) ([]*Product, error) {
-	if r.Edges.namedProducts == nil {
+func (_m *Revision) NamedProducts(name string) ([]*Product, error) {
+	if _m.Edges.namedProducts == nil {
 		return nil, &NotLoadedError{edge: name}
 	}
-	nodes, ok := r.Edges.namedProducts[name]
+	nodes, ok := _m.Edges.namedProducts[name]
 	if !ok {
 		return nil, &NotLoadedError{edge: name}
 	}
 	return nodes, nil
 }
 
-func (r *Revision) appendNamedProducts(name string, edges ...*Product) {
-	if r.Edges.namedProducts == nil {
-		r.Edges.namedProducts = make(map[string][]*Product)
+func (_m *Revision) appendNamedProducts(name string, edges ...*Product) {
+	if _m.Edges.namedProducts == nil {
+		_m.Edges.namedProducts = make(map[string][]*Product)
 	}
 	if len(edges) == 0 {
-		r.Edges.namedProducts[name] = []*Product{}
+		_m.Edges.namedProducts[name] = []*Product{}
 	} else {
-		r.Edges.namedProducts[name] = append(r.Edges.namedProducts[name], edges...)
+		_m.Edges.namedProducts[name] = append(_m.Edges.namedProducts[name], edges...)
 	}
 }
 
 // NamedDecks returns the Decks named value or an error if the edge was not
 // loaded in eager-loading with this name.
-func (r *Revision) NamedDecks(name string) ([]*Deck, error) {
-	if r.Edges.namedDecks == nil {
+func (_m *Revision) NamedDecks(name string) ([]*Deck, error) {
+	if _m.Edges.namedDecks == nil {
 		return nil, &NotLoadedError{edge: name}
 	}
-	nodes, ok := r.Edges.namedDecks[name]
+	nodes, ok := _m.Edges.namedDecks[name]
 	if !ok {
 		return nil, &NotLoadedError{edge: name}
 	}
 	return nodes, nil
 }
 
-func (r *Revision) appendNamedDecks(name string, edges ...*Deck) {
-	if r.Edges.namedDecks == nil {
-		r.Edges.namedDecks = make(map[string][]*Deck)
+func (_m *Revision) appendNamedDecks(name string, edges ...*Deck) {
+	if _m.Edges.namedDecks == nil {
+		_m.Edges.namedDecks = make(map[string][]*Deck)
 	}
 	if len(edges) == 0 {
-		r.Edges.namedDecks[name] = []*Deck{}
+		_m.Edges.namedDecks[name] = []*Deck{}
 	} else {
-		r.Edges.namedDecks[name] = append(r.Edges.namedDecks[name], edges...)
+		_m.Edges.namedDecks[name] = append(_m.Edges.namedDecks[name], edges...)
 	}
 }
 

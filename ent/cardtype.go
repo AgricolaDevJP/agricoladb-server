@@ -68,7 +68,7 @@ func (*CardType) scanValues(columns []string) ([]any, error) {
 
 // assignValues assigns the values that were returned from sql.Rows (after scanning)
 // to the CardType fields.
-func (ct *CardType) assignValues(columns []string, values []any) error {
+func (_m *CardType) assignValues(columns []string, values []any) error {
 	if m, n := len(values), len(columns); m < n {
 		return fmt.Errorf("mismatch number of scan values: %d != %d", m, n)
 	}
@@ -79,27 +79,27 @@ func (ct *CardType) assignValues(columns []string, values []any) error {
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
-			ct.ID = int(value.Int64)
+			_m.ID = int(value.Int64)
 		case cardtype.FieldKey:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field key", values[i])
 			} else if value.Valid {
-				ct.Key = value.String
+				_m.Key = value.String
 			}
 		case cardtype.FieldNameJa:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_ja", values[i])
 			} else if value.Valid {
-				ct.NameJa = value.String
+				_m.NameJa = value.String
 			}
 		case cardtype.FieldNameEn:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_en", values[i])
 			} else if value.Valid {
-				ct.NameEn = value.String
+				_m.NameEn = value.String
 			}
 		default:
-			ct.selectValues.Set(columns[i], values[i])
+			_m.selectValues.Set(columns[i], values[i])
 		}
 	}
 	return nil
@@ -107,71 +107,71 @@ func (ct *CardType) assignValues(columns []string, values []any) error {
 
 // Value returns the ent.Value that was dynamically selected and assigned to the CardType.
 // This includes values selected through modifiers, order, etc.
-func (ct *CardType) Value(name string) (ent.Value, error) {
-	return ct.selectValues.Get(name)
+func (_m *CardType) Value(name string) (ent.Value, error) {
+	return _m.selectValues.Get(name)
 }
 
 // QueryCards queries the "cards" edge of the CardType entity.
-func (ct *CardType) QueryCards() *CardQuery {
-	return NewCardTypeClient(ct.config).QueryCards(ct)
+func (_m *CardType) QueryCards() *CardQuery {
+	return NewCardTypeClient(_m.config).QueryCards(_m)
 }
 
 // Update returns a builder for updating this CardType.
 // Note that you need to call CardType.Unwrap() before calling this method if this CardType
 // was returned from a transaction, and the transaction was committed or rolled back.
-func (ct *CardType) Update() *CardTypeUpdateOne {
-	return NewCardTypeClient(ct.config).UpdateOne(ct)
+func (_m *CardType) Update() *CardTypeUpdateOne {
+	return NewCardTypeClient(_m.config).UpdateOne(_m)
 }
 
 // Unwrap unwraps the CardType entity that was returned from a transaction after it was closed,
 // so that all future queries will be executed through the driver which created the transaction.
-func (ct *CardType) Unwrap() *CardType {
-	_tx, ok := ct.config.driver.(*txDriver)
+func (_m *CardType) Unwrap() *CardType {
+	_tx, ok := _m.config.driver.(*txDriver)
 	if !ok {
 		panic("ent: CardType is not a transactional entity")
 	}
-	ct.config.driver = _tx.drv
-	return ct
+	_m.config.driver = _tx.drv
+	return _m
 }
 
 // String implements the fmt.Stringer.
-func (ct *CardType) String() string {
+func (_m *CardType) String() string {
 	var builder strings.Builder
 	builder.WriteString("CardType(")
-	builder.WriteString(fmt.Sprintf("id=%v, ", ct.ID))
+	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("key=")
-	builder.WriteString(ct.Key)
+	builder.WriteString(_m.Key)
 	builder.WriteString(", ")
 	builder.WriteString("name_ja=")
-	builder.WriteString(ct.NameJa)
+	builder.WriteString(_m.NameJa)
 	builder.WriteString(", ")
 	builder.WriteString("name_en=")
-	builder.WriteString(ct.NameEn)
+	builder.WriteString(_m.NameEn)
 	builder.WriteByte(')')
 	return builder.String()
 }
 
 // NamedCards returns the Cards named value or an error if the edge was not
 // loaded in eager-loading with this name.
-func (ct *CardType) NamedCards(name string) ([]*Card, error) {
-	if ct.Edges.namedCards == nil {
+func (_m *CardType) NamedCards(name string) ([]*Card, error) {
+	if _m.Edges.namedCards == nil {
 		return nil, &NotLoadedError{edge: name}
 	}
-	nodes, ok := ct.Edges.namedCards[name]
+	nodes, ok := _m.Edges.namedCards[name]
 	if !ok {
 		return nil, &NotLoadedError{edge: name}
 	}
 	return nodes, nil
 }
 
-func (ct *CardType) appendNamedCards(name string, edges ...*Card) {
-	if ct.Edges.namedCards == nil {
-		ct.Edges.namedCards = make(map[string][]*Card)
+func (_m *CardType) appendNamedCards(name string, edges ...*Card) {
+	if _m.Edges.namedCards == nil {
+		_m.Edges.namedCards = make(map[string][]*Card)
 	}
 	if len(edges) == 0 {
-		ct.Edges.namedCards[name] = []*Card{}
+		_m.Edges.namedCards[name] = []*Card{}
 	} else {
-		ct.Edges.namedCards[name] = append(ct.Edges.namedCards[name], edges...)
+		_m.Edges.namedCards[name] = append(_m.Edges.namedCards[name], edges...)
 	}
 }
 

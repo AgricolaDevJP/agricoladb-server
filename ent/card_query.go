@@ -46,44 +46,44 @@ type CardQuery struct {
 }
 
 // Where adds a new predicate for the CardQuery builder.
-func (cq *CardQuery) Where(ps ...predicate.Card) *CardQuery {
-	cq.predicates = append(cq.predicates, ps...)
-	return cq
+func (_q *CardQuery) Where(ps ...predicate.Card) *CardQuery {
+	_q.predicates = append(_q.predicates, ps...)
+	return _q
 }
 
 // Limit the number of records to be returned by this query.
-func (cq *CardQuery) Limit(limit int) *CardQuery {
-	cq.ctx.Limit = &limit
-	return cq
+func (_q *CardQuery) Limit(limit int) *CardQuery {
+	_q.ctx.Limit = &limit
+	return _q
 }
 
 // Offset to start from.
-func (cq *CardQuery) Offset(offset int) *CardQuery {
-	cq.ctx.Offset = &offset
-	return cq
+func (_q *CardQuery) Offset(offset int) *CardQuery {
+	_q.ctx.Offset = &offset
+	return _q
 }
 
 // Unique configures the query builder to filter duplicate records on query.
 // By default, unique is set to true, and can be disabled using this method.
-func (cq *CardQuery) Unique(unique bool) *CardQuery {
-	cq.ctx.Unique = &unique
-	return cq
+func (_q *CardQuery) Unique(unique bool) *CardQuery {
+	_q.ctx.Unique = &unique
+	return _q
 }
 
 // Order specifies how the records should be ordered.
-func (cq *CardQuery) Order(o ...card.OrderOption) *CardQuery {
-	cq.order = append(cq.order, o...)
-	return cq
+func (_q *CardQuery) Order(o ...card.OrderOption) *CardQuery {
+	_q.order = append(_q.order, o...)
+	return _q
 }
 
 // QueryRevision chains the current query on the "revision" edge.
-func (cq *CardQuery) QueryRevision() *RevisionQuery {
-	query := (&RevisionClient{config: cq.config}).Query()
+func (_q *CardQuery) QueryRevision() *RevisionQuery {
+	query := (&RevisionClient{config: _q.config}).Query()
 	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := cq.prepareQuery(ctx); err != nil {
+		if err := _q.prepareQuery(ctx); err != nil {
 			return nil, err
 		}
-		selector := cq.sqlQuery(ctx)
+		selector := _q.sqlQuery(ctx)
 		if err := selector.Err(); err != nil {
 			return nil, err
 		}
@@ -92,20 +92,20 @@ func (cq *CardQuery) QueryRevision() *RevisionQuery {
 			sqlgraph.To(revision.Table, revision.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, card.RevisionTable, card.RevisionColumn),
 		)
-		fromU = sqlgraph.SetNeighbors(cq.driver.Dialect(), step)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
 	}
 	return query
 }
 
 // QueryProducts chains the current query on the "products" edge.
-func (cq *CardQuery) QueryProducts() *ProductQuery {
-	query := (&ProductClient{config: cq.config}).Query()
+func (_q *CardQuery) QueryProducts() *ProductQuery {
+	query := (&ProductClient{config: _q.config}).Query()
 	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := cq.prepareQuery(ctx); err != nil {
+		if err := _q.prepareQuery(ctx); err != nil {
 			return nil, err
 		}
-		selector := cq.sqlQuery(ctx)
+		selector := _q.sqlQuery(ctx)
 		if err := selector.Err(); err != nil {
 			return nil, err
 		}
@@ -114,20 +114,20 @@ func (cq *CardQuery) QueryProducts() *ProductQuery {
 			sqlgraph.To(product.Table, product.FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, true, card.ProductsTable, card.ProductsPrimaryKey...),
 		)
-		fromU = sqlgraph.SetNeighbors(cq.driver.Dialect(), step)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
 	}
 	return query
 }
 
 // QueryDeck chains the current query on the "deck" edge.
-func (cq *CardQuery) QueryDeck() *DeckQuery {
-	query := (&DeckClient{config: cq.config}).Query()
+func (_q *CardQuery) QueryDeck() *DeckQuery {
+	query := (&DeckClient{config: _q.config}).Query()
 	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := cq.prepareQuery(ctx); err != nil {
+		if err := _q.prepareQuery(ctx); err != nil {
 			return nil, err
 		}
-		selector := cq.sqlQuery(ctx)
+		selector := _q.sqlQuery(ctx)
 		if err := selector.Err(); err != nil {
 			return nil, err
 		}
@@ -136,20 +136,20 @@ func (cq *CardQuery) QueryDeck() *DeckQuery {
 			sqlgraph.To(deck.Table, deck.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, card.DeckTable, card.DeckColumn),
 		)
-		fromU = sqlgraph.SetNeighbors(cq.driver.Dialect(), step)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
 	}
 	return query
 }
 
 // QueryCardType chains the current query on the "card_type" edge.
-func (cq *CardQuery) QueryCardType() *CardTypeQuery {
-	query := (&CardTypeClient{config: cq.config}).Query()
+func (_q *CardQuery) QueryCardType() *CardTypeQuery {
+	query := (&CardTypeClient{config: _q.config}).Query()
 	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := cq.prepareQuery(ctx); err != nil {
+		if err := _q.prepareQuery(ctx); err != nil {
 			return nil, err
 		}
-		selector := cq.sqlQuery(ctx)
+		selector := _q.sqlQuery(ctx)
 		if err := selector.Err(); err != nil {
 			return nil, err
 		}
@@ -158,20 +158,20 @@ func (cq *CardQuery) QueryCardType() *CardTypeQuery {
 			sqlgraph.To(cardtype.Table, cardtype.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, card.CardTypeTable, card.CardTypeColumn),
 		)
-		fromU = sqlgraph.SetNeighbors(cq.driver.Dialect(), step)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
 	}
 	return query
 }
 
 // QueryCardSpecialColor chains the current query on the "card_special_color" edge.
-func (cq *CardQuery) QueryCardSpecialColor() *CardSpecialColorQuery {
-	query := (&CardSpecialColorClient{config: cq.config}).Query()
+func (_q *CardQuery) QueryCardSpecialColor() *CardSpecialColorQuery {
+	query := (&CardSpecialColorClient{config: _q.config}).Query()
 	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := cq.prepareQuery(ctx); err != nil {
+		if err := _q.prepareQuery(ctx); err != nil {
 			return nil, err
 		}
-		selector := cq.sqlQuery(ctx)
+		selector := _q.sqlQuery(ctx)
 		if err := selector.Err(); err != nil {
 			return nil, err
 		}
@@ -180,20 +180,20 @@ func (cq *CardQuery) QueryCardSpecialColor() *CardSpecialColorQuery {
 			sqlgraph.To(cardspecialcolor.Table, cardspecialcolor.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, card.CardSpecialColorTable, card.CardSpecialColorColumn),
 		)
-		fromU = sqlgraph.SetNeighbors(cq.driver.Dialect(), step)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
 	}
 	return query
 }
 
 // QueryChildren chains the current query on the "children" edge.
-func (cq *CardQuery) QueryChildren() *CardQuery {
-	query := (&CardClient{config: cq.config}).Query()
+func (_q *CardQuery) QueryChildren() *CardQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := cq.prepareQuery(ctx); err != nil {
+		if err := _q.prepareQuery(ctx); err != nil {
 			return nil, err
 		}
-		selector := cq.sqlQuery(ctx)
+		selector := _q.sqlQuery(ctx)
 		if err := selector.Err(); err != nil {
 			return nil, err
 		}
@@ -202,20 +202,20 @@ func (cq *CardQuery) QueryChildren() *CardQuery {
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, true, card.ChildrenTable, card.ChildrenPrimaryKey...),
 		)
-		fromU = sqlgraph.SetNeighbors(cq.driver.Dialect(), step)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
 	}
 	return query
 }
 
 // QueryAncestors chains the current query on the "ancestors" edge.
-func (cq *CardQuery) QueryAncestors() *CardQuery {
-	query := (&CardClient{config: cq.config}).Query()
+func (_q *CardQuery) QueryAncestors() *CardQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := cq.prepareQuery(ctx); err != nil {
+		if err := _q.prepareQuery(ctx); err != nil {
 			return nil, err
 		}
-		selector := cq.sqlQuery(ctx)
+		selector := _q.sqlQuery(ctx)
 		if err := selector.Err(); err != nil {
 			return nil, err
 		}
@@ -224,7 +224,7 @@ func (cq *CardQuery) QueryAncestors() *CardQuery {
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, false, card.AncestorsTable, card.AncestorsPrimaryKey...),
 		)
-		fromU = sqlgraph.SetNeighbors(cq.driver.Dialect(), step)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
 	}
 	return query
@@ -232,8 +232,8 @@ func (cq *CardQuery) QueryAncestors() *CardQuery {
 
 // First returns the first Card entity from the query.
 // Returns a *NotFoundError when no Card was found.
-func (cq *CardQuery) First(ctx context.Context) (*Card, error) {
-	nodes, err := cq.Limit(1).All(setContextOp(ctx, cq.ctx, ent.OpQueryFirst))
+func (_q *CardQuery) First(ctx context.Context) (*Card, error) {
+	nodes, err := _q.Limit(1).All(setContextOp(ctx, _q.ctx, ent.OpQueryFirst))
 	if err != nil {
 		return nil, err
 	}
@@ -244,8 +244,8 @@ func (cq *CardQuery) First(ctx context.Context) (*Card, error) {
 }
 
 // FirstX is like First, but panics if an error occurs.
-func (cq *CardQuery) FirstX(ctx context.Context) *Card {
-	node, err := cq.First(ctx)
+func (_q *CardQuery) FirstX(ctx context.Context) *Card {
+	node, err := _q.First(ctx)
 	if err != nil && !IsNotFound(err) {
 		panic(err)
 	}
@@ -254,9 +254,9 @@ func (cq *CardQuery) FirstX(ctx context.Context) *Card {
 
 // FirstID returns the first Card ID from the query.
 // Returns a *NotFoundError when no Card ID was found.
-func (cq *CardQuery) FirstID(ctx context.Context) (id int, err error) {
+func (_q *CardQuery) FirstID(ctx context.Context) (id int, err error) {
 	var ids []int
-	if ids, err = cq.Limit(1).IDs(setContextOp(ctx, cq.ctx, ent.OpQueryFirstID)); err != nil {
+	if ids, err = _q.Limit(1).IDs(setContextOp(ctx, _q.ctx, ent.OpQueryFirstID)); err != nil {
 		return
 	}
 	if len(ids) == 0 {
@@ -267,8 +267,8 @@ func (cq *CardQuery) FirstID(ctx context.Context) (id int, err error) {
 }
 
 // FirstIDX is like FirstID, but panics if an error occurs.
-func (cq *CardQuery) FirstIDX(ctx context.Context) int {
-	id, err := cq.FirstID(ctx)
+func (_q *CardQuery) FirstIDX(ctx context.Context) int {
+	id, err := _q.FirstID(ctx)
 	if err != nil && !IsNotFound(err) {
 		panic(err)
 	}
@@ -278,8 +278,8 @@ func (cq *CardQuery) FirstIDX(ctx context.Context) int {
 // Only returns a single Card entity found by the query, ensuring it only returns one.
 // Returns a *NotSingularError when more than one Card entity is found.
 // Returns a *NotFoundError when no Card entities are found.
-func (cq *CardQuery) Only(ctx context.Context) (*Card, error) {
-	nodes, err := cq.Limit(2).All(setContextOp(ctx, cq.ctx, ent.OpQueryOnly))
+func (_q *CardQuery) Only(ctx context.Context) (*Card, error) {
+	nodes, err := _q.Limit(2).All(setContextOp(ctx, _q.ctx, ent.OpQueryOnly))
 	if err != nil {
 		return nil, err
 	}
@@ -294,8 +294,8 @@ func (cq *CardQuery) Only(ctx context.Context) (*Card, error) {
 }
 
 // OnlyX is like Only, but panics if an error occurs.
-func (cq *CardQuery) OnlyX(ctx context.Context) *Card {
-	node, err := cq.Only(ctx)
+func (_q *CardQuery) OnlyX(ctx context.Context) *Card {
+	node, err := _q.Only(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -305,9 +305,9 @@ func (cq *CardQuery) OnlyX(ctx context.Context) *Card {
 // OnlyID is like Only, but returns the only Card ID in the query.
 // Returns a *NotSingularError when more than one Card ID is found.
 // Returns a *NotFoundError when no entities are found.
-func (cq *CardQuery) OnlyID(ctx context.Context) (id int, err error) {
+func (_q *CardQuery) OnlyID(ctx context.Context) (id int, err error) {
 	var ids []int
-	if ids, err = cq.Limit(2).IDs(setContextOp(ctx, cq.ctx, ent.OpQueryOnlyID)); err != nil {
+	if ids, err = _q.Limit(2).IDs(setContextOp(ctx, _q.ctx, ent.OpQueryOnlyID)); err != nil {
 		return
 	}
 	switch len(ids) {
@@ -322,8 +322,8 @@ func (cq *CardQuery) OnlyID(ctx context.Context) (id int, err error) {
 }
 
 // OnlyIDX is like OnlyID, but panics if an error occurs.
-func (cq *CardQuery) OnlyIDX(ctx context.Context) int {
-	id, err := cq.OnlyID(ctx)
+func (_q *CardQuery) OnlyIDX(ctx context.Context) int {
+	id, err := _q.OnlyID(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -331,18 +331,18 @@ func (cq *CardQuery) OnlyIDX(ctx context.Context) int {
 }
 
 // All executes the query and returns a list of Cards.
-func (cq *CardQuery) All(ctx context.Context) ([]*Card, error) {
-	ctx = setContextOp(ctx, cq.ctx, ent.OpQueryAll)
-	if err := cq.prepareQuery(ctx); err != nil {
+func (_q *CardQuery) All(ctx context.Context) ([]*Card, error) {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryAll)
+	if err := _q.prepareQuery(ctx); err != nil {
 		return nil, err
 	}
 	qr := querierAll[[]*Card, *CardQuery]()
-	return withInterceptors[[]*Card](ctx, cq, qr, cq.inters)
+	return withInterceptors[[]*Card](ctx, _q, qr, _q.inters)
 }
 
 // AllX is like All, but panics if an error occurs.
-func (cq *CardQuery) AllX(ctx context.Context) []*Card {
-	nodes, err := cq.All(ctx)
+func (_q *CardQuery) AllX(ctx context.Context) []*Card {
+	nodes, err := _q.All(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -350,20 +350,20 @@ func (cq *CardQuery) AllX(ctx context.Context) []*Card {
 }
 
 // IDs executes the query and returns a list of Card IDs.
-func (cq *CardQuery) IDs(ctx context.Context) (ids []int, err error) {
-	if cq.ctx.Unique == nil && cq.path != nil {
-		cq.Unique(true)
+func (_q *CardQuery) IDs(ctx context.Context) (ids []int, err error) {
+	if _q.ctx.Unique == nil && _q.path != nil {
+		_q.Unique(true)
 	}
-	ctx = setContextOp(ctx, cq.ctx, ent.OpQueryIDs)
-	if err = cq.Select(card.FieldID).Scan(ctx, &ids); err != nil {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIDs)
+	if err = _q.Select(card.FieldID).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
 }
 
 // IDsX is like IDs, but panics if an error occurs.
-func (cq *CardQuery) IDsX(ctx context.Context) []int {
-	ids, err := cq.IDs(ctx)
+func (_q *CardQuery) IDsX(ctx context.Context) []int {
+	ids, err := _q.IDs(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -371,17 +371,17 @@ func (cq *CardQuery) IDsX(ctx context.Context) []int {
 }
 
 // Count returns the count of the given query.
-func (cq *CardQuery) Count(ctx context.Context) (int, error) {
-	ctx = setContextOp(ctx, cq.ctx, ent.OpQueryCount)
-	if err := cq.prepareQuery(ctx); err != nil {
+func (_q *CardQuery) Count(ctx context.Context) (int, error) {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryCount)
+	if err := _q.prepareQuery(ctx); err != nil {
 		return 0, err
 	}
-	return withInterceptors[int](ctx, cq, querierCount[*CardQuery](), cq.inters)
+	return withInterceptors[int](ctx, _q, querierCount[*CardQuery](), _q.inters)
 }
 
 // CountX is like Count, but panics if an error occurs.
-func (cq *CardQuery) CountX(ctx context.Context) int {
-	count, err := cq.Count(ctx)
+func (_q *CardQuery) CountX(ctx context.Context) int {
+	count, err := _q.Count(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -389,9 +389,9 @@ func (cq *CardQuery) CountX(ctx context.Context) int {
 }
 
 // Exist returns true if the query has elements in the graph.
-func (cq *CardQuery) Exist(ctx context.Context) (bool, error) {
-	ctx = setContextOp(ctx, cq.ctx, ent.OpQueryExist)
-	switch _, err := cq.FirstID(ctx); {
+func (_q *CardQuery) Exist(ctx context.Context) (bool, error) {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryExist)
+	switch _, err := _q.FirstID(ctx); {
 	case IsNotFound(err):
 		return false, nil
 	case err != nil:
@@ -402,8 +402,8 @@ func (cq *CardQuery) Exist(ctx context.Context) (bool, error) {
 }
 
 // ExistX is like Exist, but panics if an error occurs.
-func (cq *CardQuery) ExistX(ctx context.Context) bool {
-	exist, err := cq.Exist(ctx)
+func (_q *CardQuery) ExistX(ctx context.Context) bool {
+	exist, err := _q.Exist(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -412,104 +412,104 @@ func (cq *CardQuery) ExistX(ctx context.Context) bool {
 
 // Clone returns a duplicate of the CardQuery builder, including all associated steps. It can be
 // used to prepare common query builders and use them differently after the clone is made.
-func (cq *CardQuery) Clone() *CardQuery {
-	if cq == nil {
+func (_q *CardQuery) Clone() *CardQuery {
+	if _q == nil {
 		return nil
 	}
 	return &CardQuery{
-		config:               cq.config,
-		ctx:                  cq.ctx.Clone(),
-		order:                append([]card.OrderOption{}, cq.order...),
-		inters:               append([]Interceptor{}, cq.inters...),
-		predicates:           append([]predicate.Card{}, cq.predicates...),
-		withRevision:         cq.withRevision.Clone(),
-		withProducts:         cq.withProducts.Clone(),
-		withDeck:             cq.withDeck.Clone(),
-		withCardType:         cq.withCardType.Clone(),
-		withCardSpecialColor: cq.withCardSpecialColor.Clone(),
-		withChildren:         cq.withChildren.Clone(),
-		withAncestors:        cq.withAncestors.Clone(),
+		config:               _q.config,
+		ctx:                  _q.ctx.Clone(),
+		order:                append([]card.OrderOption{}, _q.order...),
+		inters:               append([]Interceptor{}, _q.inters...),
+		predicates:           append([]predicate.Card{}, _q.predicates...),
+		withRevision:         _q.withRevision.Clone(),
+		withProducts:         _q.withProducts.Clone(),
+		withDeck:             _q.withDeck.Clone(),
+		withCardType:         _q.withCardType.Clone(),
+		withCardSpecialColor: _q.withCardSpecialColor.Clone(),
+		withChildren:         _q.withChildren.Clone(),
+		withAncestors:        _q.withAncestors.Clone(),
 		// clone intermediate query.
-		sql:  cq.sql.Clone(),
-		path: cq.path,
+		sql:  _q.sql.Clone(),
+		path: _q.path,
 	}
 }
 
 // WithRevision tells the query-builder to eager-load the nodes that are connected to
 // the "revision" edge. The optional arguments are used to configure the query builder of the edge.
-func (cq *CardQuery) WithRevision(opts ...func(*RevisionQuery)) *CardQuery {
-	query := (&RevisionClient{config: cq.config}).Query()
+func (_q *CardQuery) WithRevision(opts ...func(*RevisionQuery)) *CardQuery {
+	query := (&RevisionClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	cq.withRevision = query
-	return cq
+	_q.withRevision = query
+	return _q
 }
 
 // WithProducts tells the query-builder to eager-load the nodes that are connected to
 // the "products" edge. The optional arguments are used to configure the query builder of the edge.
-func (cq *CardQuery) WithProducts(opts ...func(*ProductQuery)) *CardQuery {
-	query := (&ProductClient{config: cq.config}).Query()
+func (_q *CardQuery) WithProducts(opts ...func(*ProductQuery)) *CardQuery {
+	query := (&ProductClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	cq.withProducts = query
-	return cq
+	_q.withProducts = query
+	return _q
 }
 
 // WithDeck tells the query-builder to eager-load the nodes that are connected to
 // the "deck" edge. The optional arguments are used to configure the query builder of the edge.
-func (cq *CardQuery) WithDeck(opts ...func(*DeckQuery)) *CardQuery {
-	query := (&DeckClient{config: cq.config}).Query()
+func (_q *CardQuery) WithDeck(opts ...func(*DeckQuery)) *CardQuery {
+	query := (&DeckClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	cq.withDeck = query
-	return cq
+	_q.withDeck = query
+	return _q
 }
 
 // WithCardType tells the query-builder to eager-load the nodes that are connected to
 // the "card_type" edge. The optional arguments are used to configure the query builder of the edge.
-func (cq *CardQuery) WithCardType(opts ...func(*CardTypeQuery)) *CardQuery {
-	query := (&CardTypeClient{config: cq.config}).Query()
+func (_q *CardQuery) WithCardType(opts ...func(*CardTypeQuery)) *CardQuery {
+	query := (&CardTypeClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	cq.withCardType = query
-	return cq
+	_q.withCardType = query
+	return _q
 }
 
 // WithCardSpecialColor tells the query-builder to eager-load the nodes that are connected to
 // the "card_special_color" edge. The optional arguments are used to configure the query builder of the edge.
-func (cq *CardQuery) WithCardSpecialColor(opts ...func(*CardSpecialColorQuery)) *CardQuery {
-	query := (&CardSpecialColorClient{config: cq.config}).Query()
+func (_q *CardQuery) WithCardSpecialColor(opts ...func(*CardSpecialColorQuery)) *CardQuery {
+	query := (&CardSpecialColorClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	cq.withCardSpecialColor = query
-	return cq
+	_q.withCardSpecialColor = query
+	return _q
 }
 
 // WithChildren tells the query-builder to eager-load the nodes that are connected to
 // the "children" edge. The optional arguments are used to configure the query builder of the edge.
-func (cq *CardQuery) WithChildren(opts ...func(*CardQuery)) *CardQuery {
-	query := (&CardClient{config: cq.config}).Query()
+func (_q *CardQuery) WithChildren(opts ...func(*CardQuery)) *CardQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	cq.withChildren = query
-	return cq
+	_q.withChildren = query
+	return _q
 }
 
 // WithAncestors tells the query-builder to eager-load the nodes that are connected to
 // the "ancestors" edge. The optional arguments are used to configure the query builder of the edge.
-func (cq *CardQuery) WithAncestors(opts ...func(*CardQuery)) *CardQuery {
-	query := (&CardClient{config: cq.config}).Query()
+func (_q *CardQuery) WithAncestors(opts ...func(*CardQuery)) *CardQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	cq.withAncestors = query
-	return cq
+	_q.withAncestors = query
+	return _q
 }
 
 // GroupBy is used to group vertices by one or more fields/columns.
@@ -526,10 +526,10 @@ func (cq *CardQuery) WithAncestors(opts ...func(*CardQuery)) *CardQuery {
 //		GroupBy(card.FieldLiteralID).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
-func (cq *CardQuery) GroupBy(field string, fields ...string) *CardGroupBy {
-	cq.ctx.Fields = append([]string{field}, fields...)
-	grbuild := &CardGroupBy{build: cq}
-	grbuild.flds = &cq.ctx.Fields
+func (_q *CardQuery) GroupBy(field string, fields ...string) *CardGroupBy {
+	_q.ctx.Fields = append([]string{field}, fields...)
+	grbuild := &CardGroupBy{build: _q}
+	grbuild.flds = &_q.ctx.Fields
 	grbuild.label = card.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
@@ -547,155 +547,155 @@ func (cq *CardQuery) GroupBy(field string, fields ...string) *CardGroupBy {
 //	client.Card.Query().
 //		Select(card.FieldLiteralID).
 //		Scan(ctx, &v)
-func (cq *CardQuery) Select(fields ...string) *CardSelect {
-	cq.ctx.Fields = append(cq.ctx.Fields, fields...)
-	sbuild := &CardSelect{CardQuery: cq}
+func (_q *CardQuery) Select(fields ...string) *CardSelect {
+	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
+	sbuild := &CardSelect{CardQuery: _q}
 	sbuild.label = card.Label
-	sbuild.flds, sbuild.scan = &cq.ctx.Fields, sbuild.Scan
+	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
 
 // Aggregate returns a CardSelect configured with the given aggregations.
-func (cq *CardQuery) Aggregate(fns ...AggregateFunc) *CardSelect {
-	return cq.Select().Aggregate(fns...)
+func (_q *CardQuery) Aggregate(fns ...AggregateFunc) *CardSelect {
+	return _q.Select().Aggregate(fns...)
 }
 
-func (cq *CardQuery) prepareQuery(ctx context.Context) error {
-	for _, inter := range cq.inters {
+func (_q *CardQuery) prepareQuery(ctx context.Context) error {
+	for _, inter := range _q.inters {
 		if inter == nil {
 			return fmt.Errorf("ent: uninitialized interceptor (forgotten import ent/runtime?)")
 		}
 		if trv, ok := inter.(Traverser); ok {
-			if err := trv.Traverse(ctx, cq); err != nil {
+			if err := trv.Traverse(ctx, _q); err != nil {
 				return err
 			}
 		}
 	}
-	for _, f := range cq.ctx.Fields {
+	for _, f := range _q.ctx.Fields {
 		if !card.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
-	if cq.path != nil {
-		prev, err := cq.path(ctx)
+	if _q.path != nil {
+		prev, err := _q.path(ctx)
 		if err != nil {
 			return err
 		}
-		cq.sql = prev
+		_q.sql = prev
 	}
 	return nil
 }
 
-func (cq *CardQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Card, error) {
+func (_q *CardQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Card, error) {
 	var (
 		nodes       = []*Card{}
-		_spec       = cq.querySpec()
+		_spec       = _q.querySpec()
 		loadedTypes = [7]bool{
-			cq.withRevision != nil,
-			cq.withProducts != nil,
-			cq.withDeck != nil,
-			cq.withCardType != nil,
-			cq.withCardSpecialColor != nil,
-			cq.withChildren != nil,
-			cq.withAncestors != nil,
+			_q.withRevision != nil,
+			_q.withProducts != nil,
+			_q.withDeck != nil,
+			_q.withCardType != nil,
+			_q.withCardSpecialColor != nil,
+			_q.withChildren != nil,
+			_q.withAncestors != nil,
 		}
 	)
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*Card).scanValues(nil, columns)
 	}
 	_spec.Assign = func(columns []string, values []any) error {
-		node := &Card{config: cq.config}
+		node := &Card{config: _q.config}
 		nodes = append(nodes, node)
 		node.Edges.loadedTypes = loadedTypes
 		return node.assignValues(columns, values)
 	}
-	if len(cq.modifiers) > 0 {
-		_spec.Modifiers = cq.modifiers
+	if len(_q.modifiers) > 0 {
+		_spec.Modifiers = _q.modifiers
 	}
 	for i := range hooks {
 		hooks[i](ctx, _spec)
 	}
-	if err := sqlgraph.QueryNodes(ctx, cq.driver, _spec); err != nil {
+	if err := sqlgraph.QueryNodes(ctx, _q.driver, _spec); err != nil {
 		return nil, err
 	}
 	if len(nodes) == 0 {
 		return nodes, nil
 	}
-	if query := cq.withRevision; query != nil {
-		if err := cq.loadRevision(ctx, query, nodes, nil,
+	if query := _q.withRevision; query != nil {
+		if err := _q.loadRevision(ctx, query, nodes, nil,
 			func(n *Card, e *Revision) { n.Edges.Revision = e }); err != nil {
 			return nil, err
 		}
 	}
-	if query := cq.withProducts; query != nil {
-		if err := cq.loadProducts(ctx, query, nodes,
+	if query := _q.withProducts; query != nil {
+		if err := _q.loadProducts(ctx, query, nodes,
 			func(n *Card) { n.Edges.Products = []*Product{} },
 			func(n *Card, e *Product) { n.Edges.Products = append(n.Edges.Products, e) }); err != nil {
 			return nil, err
 		}
 	}
-	if query := cq.withDeck; query != nil {
-		if err := cq.loadDeck(ctx, query, nodes, nil,
+	if query := _q.withDeck; query != nil {
+		if err := _q.loadDeck(ctx, query, nodes, nil,
 			func(n *Card, e *Deck) { n.Edges.Deck = e }); err != nil {
 			return nil, err
 		}
 	}
-	if query := cq.withCardType; query != nil {
-		if err := cq.loadCardType(ctx, query, nodes, nil,
+	if query := _q.withCardType; query != nil {
+		if err := _q.loadCardType(ctx, query, nodes, nil,
 			func(n *Card, e *CardType) { n.Edges.CardType = e }); err != nil {
 			return nil, err
 		}
 	}
-	if query := cq.withCardSpecialColor; query != nil {
-		if err := cq.loadCardSpecialColor(ctx, query, nodes, nil,
+	if query := _q.withCardSpecialColor; query != nil {
+		if err := _q.loadCardSpecialColor(ctx, query, nodes, nil,
 			func(n *Card, e *CardSpecialColor) { n.Edges.CardSpecialColor = e }); err != nil {
 			return nil, err
 		}
 	}
-	if query := cq.withChildren; query != nil {
-		if err := cq.loadChildren(ctx, query, nodes,
+	if query := _q.withChildren; query != nil {
+		if err := _q.loadChildren(ctx, query, nodes,
 			func(n *Card) { n.Edges.Children = []*Card{} },
 			func(n *Card, e *Card) { n.Edges.Children = append(n.Edges.Children, e) }); err != nil {
 			return nil, err
 		}
 	}
-	if query := cq.withAncestors; query != nil {
-		if err := cq.loadAncestors(ctx, query, nodes,
+	if query := _q.withAncestors; query != nil {
+		if err := _q.loadAncestors(ctx, query, nodes,
 			func(n *Card) { n.Edges.Ancestors = []*Card{} },
 			func(n *Card, e *Card) { n.Edges.Ancestors = append(n.Edges.Ancestors, e) }); err != nil {
 			return nil, err
 		}
 	}
-	for name, query := range cq.withNamedProducts {
-		if err := cq.loadProducts(ctx, query, nodes,
+	for name, query := range _q.withNamedProducts {
+		if err := _q.loadProducts(ctx, query, nodes,
 			func(n *Card) { n.appendNamedProducts(name) },
 			func(n *Card, e *Product) { n.appendNamedProducts(name, e) }); err != nil {
 			return nil, err
 		}
 	}
-	for name, query := range cq.withNamedChildren {
-		if err := cq.loadChildren(ctx, query, nodes,
+	for name, query := range _q.withNamedChildren {
+		if err := _q.loadChildren(ctx, query, nodes,
 			func(n *Card) { n.appendNamedChildren(name) },
 			func(n *Card, e *Card) { n.appendNamedChildren(name, e) }); err != nil {
 			return nil, err
 		}
 	}
-	for name, query := range cq.withNamedAncestors {
-		if err := cq.loadAncestors(ctx, query, nodes,
+	for name, query := range _q.withNamedAncestors {
+		if err := _q.loadAncestors(ctx, query, nodes,
 			func(n *Card) { n.appendNamedAncestors(name) },
 			func(n *Card, e *Card) { n.appendNamedAncestors(name, e) }); err != nil {
 			return nil, err
 		}
 	}
-	for i := range cq.loadTotal {
-		if err := cq.loadTotal[i](ctx, nodes); err != nil {
+	for i := range _q.loadTotal {
+		if err := _q.loadTotal[i](ctx, nodes); err != nil {
 			return nil, err
 		}
 	}
 	return nodes, nil
 }
 
-func (cq *CardQuery) loadRevision(ctx context.Context, query *RevisionQuery, nodes []*Card, init func(*Card), assign func(*Card, *Revision)) error {
+func (_q *CardQuery) loadRevision(ctx context.Context, query *RevisionQuery, nodes []*Card, init func(*Card), assign func(*Card, *Revision)) error {
 	ids := make([]int, 0, len(nodes))
 	nodeids := make(map[int][]*Card)
 	for i := range nodes {
@@ -724,7 +724,7 @@ func (cq *CardQuery) loadRevision(ctx context.Context, query *RevisionQuery, nod
 	}
 	return nil
 }
-func (cq *CardQuery) loadProducts(ctx context.Context, query *ProductQuery, nodes []*Card, init func(*Card), assign func(*Card, *Product)) error {
+func (_q *CardQuery) loadProducts(ctx context.Context, query *ProductQuery, nodes []*Card, init func(*Card), assign func(*Card, *Product)) error {
 	edgeIDs := make([]driver.Value, len(nodes))
 	byID := make(map[int]*Card)
 	nids := make(map[int]map[*Card]struct{})
@@ -785,7 +785,7 @@ func (cq *CardQuery) loadProducts(ctx context.Context, query *ProductQuery, node
 	}
 	return nil
 }
-func (cq *CardQuery) loadDeck(ctx context.Context, query *DeckQuery, nodes []*Card, init func(*Card), assign func(*Card, *Deck)) error {
+func (_q *CardQuery) loadDeck(ctx context.Context, query *DeckQuery, nodes []*Card, init func(*Card), assign func(*Card, *Deck)) error {
 	ids := make([]int, 0, len(nodes))
 	nodeids := make(map[int][]*Card)
 	for i := range nodes {
@@ -814,7 +814,7 @@ func (cq *CardQuery) loadDeck(ctx context.Context, query *DeckQuery, nodes []*Ca
 	}
 	return nil
 }
-func (cq *CardQuery) loadCardType(ctx context.Context, query *CardTypeQuery, nodes []*Card, init func(*Card), assign func(*Card, *CardType)) error {
+func (_q *CardQuery) loadCardType(ctx context.Context, query *CardTypeQuery, nodes []*Card, init func(*Card), assign func(*Card, *CardType)) error {
 	ids := make([]int, 0, len(nodes))
 	nodeids := make(map[int][]*Card)
 	for i := range nodes {
@@ -843,7 +843,7 @@ func (cq *CardQuery) loadCardType(ctx context.Context, query *CardTypeQuery, nod
 	}
 	return nil
 }
-func (cq *CardQuery) loadCardSpecialColor(ctx context.Context, query *CardSpecialColorQuery, nodes []*Card, init func(*Card), assign func(*Card, *CardSpecialColor)) error {
+func (_q *CardQuery) loadCardSpecialColor(ctx context.Context, query *CardSpecialColorQuery, nodes []*Card, init func(*Card), assign func(*Card, *CardSpecialColor)) error {
 	ids := make([]int, 0, len(nodes))
 	nodeids := make(map[int][]*Card)
 	for i := range nodes {
@@ -872,7 +872,7 @@ func (cq *CardQuery) loadCardSpecialColor(ctx context.Context, query *CardSpecia
 	}
 	return nil
 }
-func (cq *CardQuery) loadChildren(ctx context.Context, query *CardQuery, nodes []*Card, init func(*Card), assign func(*Card, *Card)) error {
+func (_q *CardQuery) loadChildren(ctx context.Context, query *CardQuery, nodes []*Card, init func(*Card), assign func(*Card, *Card)) error {
 	edgeIDs := make([]driver.Value, len(nodes))
 	byID := make(map[int]*Card)
 	nids := make(map[int]map[*Card]struct{})
@@ -933,7 +933,7 @@ func (cq *CardQuery) loadChildren(ctx context.Context, query *CardQuery, nodes [
 	}
 	return nil
 }
-func (cq *CardQuery) loadAncestors(ctx context.Context, query *CardQuery, nodes []*Card, init func(*Card), assign func(*Card, *Card)) error {
+func (_q *CardQuery) loadAncestors(ctx context.Context, query *CardQuery, nodes []*Card, init func(*Card), assign func(*Card, *Card)) error {
 	edgeIDs := make([]driver.Value, len(nodes))
 	byID := make(map[int]*Card)
 	nids := make(map[int]map[*Card]struct{})
@@ -995,27 +995,27 @@ func (cq *CardQuery) loadAncestors(ctx context.Context, query *CardQuery, nodes 
 	return nil
 }
 
-func (cq *CardQuery) sqlCount(ctx context.Context) (int, error) {
-	_spec := cq.querySpec()
-	if len(cq.modifiers) > 0 {
-		_spec.Modifiers = cq.modifiers
+func (_q *CardQuery) sqlCount(ctx context.Context) (int, error) {
+	_spec := _q.querySpec()
+	if len(_q.modifiers) > 0 {
+		_spec.Modifiers = _q.modifiers
 	}
-	_spec.Node.Columns = cq.ctx.Fields
-	if len(cq.ctx.Fields) > 0 {
-		_spec.Unique = cq.ctx.Unique != nil && *cq.ctx.Unique
+	_spec.Node.Columns = _q.ctx.Fields
+	if len(_q.ctx.Fields) > 0 {
+		_spec.Unique = _q.ctx.Unique != nil && *_q.ctx.Unique
 	}
-	return sqlgraph.CountNodes(ctx, cq.driver, _spec)
+	return sqlgraph.CountNodes(ctx, _q.driver, _spec)
 }
 
-func (cq *CardQuery) querySpec() *sqlgraph.QuerySpec {
+func (_q *CardQuery) querySpec() *sqlgraph.QuerySpec {
 	_spec := sqlgraph.NewQuerySpec(card.Table, card.Columns, sqlgraph.NewFieldSpec(card.FieldID, field.TypeInt))
-	_spec.From = cq.sql
-	if unique := cq.ctx.Unique; unique != nil {
+	_spec.From = _q.sql
+	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
-	} else if cq.path != nil {
+	} else if _q.path != nil {
 		_spec.Unique = true
 	}
-	if fields := cq.ctx.Fields; len(fields) > 0 {
+	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, card.FieldID)
 		for i := range fields {
@@ -1023,33 +1023,33 @@ func (cq *CardQuery) querySpec() *sqlgraph.QuerySpec {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
-		if cq.withRevision != nil {
+		if _q.withRevision != nil {
 			_spec.Node.AddColumnOnce(card.FieldRevisionID)
 		}
-		if cq.withDeck != nil {
+		if _q.withDeck != nil {
 			_spec.Node.AddColumnOnce(card.FieldDeckID)
 		}
-		if cq.withCardType != nil {
+		if _q.withCardType != nil {
 			_spec.Node.AddColumnOnce(card.FieldCardTypeID)
 		}
-		if cq.withCardSpecialColor != nil {
+		if _q.withCardSpecialColor != nil {
 			_spec.Node.AddColumnOnce(card.FieldCardSpecialColorID)
 		}
 	}
-	if ps := cq.predicates; len(ps) > 0 {
+	if ps := _q.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if limit := cq.ctx.Limit; limit != nil {
+	if limit := _q.ctx.Limit; limit != nil {
 		_spec.Limit = *limit
 	}
-	if offset := cq.ctx.Offset; offset != nil {
+	if offset := _q.ctx.Offset; offset != nil {
 		_spec.Offset = *offset
 	}
-	if ps := cq.order; len(ps) > 0 {
+	if ps := _q.order; len(ps) > 0 {
 		_spec.Order = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
@@ -1059,33 +1059,33 @@ func (cq *CardQuery) querySpec() *sqlgraph.QuerySpec {
 	return _spec
 }
 
-func (cq *CardQuery) sqlQuery(ctx context.Context) *sql.Selector {
-	builder := sql.Dialect(cq.driver.Dialect())
+func (_q *CardQuery) sqlQuery(ctx context.Context) *sql.Selector {
+	builder := sql.Dialect(_q.driver.Dialect())
 	t1 := builder.Table(card.Table)
-	columns := cq.ctx.Fields
+	columns := _q.ctx.Fields
 	if len(columns) == 0 {
 		columns = card.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
-	if cq.sql != nil {
-		selector = cq.sql
+	if _q.sql != nil {
+		selector = _q.sql
 		selector.Select(selector.Columns(columns...)...)
 	}
-	if cq.ctx.Unique != nil && *cq.ctx.Unique {
+	if _q.ctx.Unique != nil && *_q.ctx.Unique {
 		selector.Distinct()
 	}
-	for _, p := range cq.predicates {
+	for _, p := range _q.predicates {
 		p(selector)
 	}
-	for _, p := range cq.order {
+	for _, p := range _q.order {
 		p(selector)
 	}
-	if offset := cq.ctx.Offset; offset != nil {
+	if offset := _q.ctx.Offset; offset != nil {
 		// limit is mandatory for offset clause. We start
 		// with default value, and override it below if needed.
 		selector.Offset(*offset).Limit(math.MaxInt32)
 	}
-	if limit := cq.ctx.Limit; limit != nil {
+	if limit := _q.ctx.Limit; limit != nil {
 		selector.Limit(*limit)
 	}
 	return selector
@@ -1093,44 +1093,44 @@ func (cq *CardQuery) sqlQuery(ctx context.Context) *sql.Selector {
 
 // WithNamedProducts tells the query-builder to eager-load the nodes that are connected to the "products"
 // edge with the given name. The optional arguments are used to configure the query builder of the edge.
-func (cq *CardQuery) WithNamedProducts(name string, opts ...func(*ProductQuery)) *CardQuery {
-	query := (&ProductClient{config: cq.config}).Query()
+func (_q *CardQuery) WithNamedProducts(name string, opts ...func(*ProductQuery)) *CardQuery {
+	query := (&ProductClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	if cq.withNamedProducts == nil {
-		cq.withNamedProducts = make(map[string]*ProductQuery)
+	if _q.withNamedProducts == nil {
+		_q.withNamedProducts = make(map[string]*ProductQuery)
 	}
-	cq.withNamedProducts[name] = query
-	return cq
+	_q.withNamedProducts[name] = query
+	return _q
 }
 
 // WithNamedChildren tells the query-builder to eager-load the nodes that are connected to the "children"
 // edge with the given name. The optional arguments are used to configure the query builder of the edge.
-func (cq *CardQuery) WithNamedChildren(name string, opts ...func(*CardQuery)) *CardQuery {
-	query := (&CardClient{config: cq.config}).Query()
+func (_q *CardQuery) WithNamedChildren(name string, opts ...func(*CardQuery)) *CardQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	if cq.withNamedChildren == nil {
-		cq.withNamedChildren = make(map[string]*CardQuery)
+	if _q.withNamedChildren == nil {
+		_q.withNamedChildren = make(map[string]*CardQuery)
 	}
-	cq.withNamedChildren[name] = query
-	return cq
+	_q.withNamedChildren[name] = query
+	return _q
 }
 
 // WithNamedAncestors tells the query-builder to eager-load the nodes that are connected to the "ancestors"
 // edge with the given name. The optional arguments are used to configure the query builder of the edge.
-func (cq *CardQuery) WithNamedAncestors(name string, opts ...func(*CardQuery)) *CardQuery {
-	query := (&CardClient{config: cq.config}).Query()
+func (_q *CardQuery) WithNamedAncestors(name string, opts ...func(*CardQuery)) *CardQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	if cq.withNamedAncestors == nil {
-		cq.withNamedAncestors = make(map[string]*CardQuery)
+	if _q.withNamedAncestors == nil {
+		_q.withNamedAncestors = make(map[string]*CardQuery)
 	}
-	cq.withNamedAncestors[name] = query
-	return cq
+	_q.withNamedAncestors[name] = query
+	return _q
 }
 
 // CardGroupBy is the group-by builder for Card entities.
@@ -1140,41 +1140,41 @@ type CardGroupBy struct {
 }
 
 // Aggregate adds the given aggregation functions to the group-by query.
-func (cgb *CardGroupBy) Aggregate(fns ...AggregateFunc) *CardGroupBy {
-	cgb.fns = append(cgb.fns, fns...)
-	return cgb
+func (_g *CardGroupBy) Aggregate(fns ...AggregateFunc) *CardGroupBy {
+	_g.fns = append(_g.fns, fns...)
+	return _g
 }
 
 // Scan applies the selector query and scans the result into the given value.
-func (cgb *CardGroupBy) Scan(ctx context.Context, v any) error {
-	ctx = setContextOp(ctx, cgb.build.ctx, ent.OpQueryGroupBy)
-	if err := cgb.build.prepareQuery(ctx); err != nil {
+func (_g *CardGroupBy) Scan(ctx context.Context, v any) error {
+	ctx = setContextOp(ctx, _g.build.ctx, ent.OpQueryGroupBy)
+	if err := _g.build.prepareQuery(ctx); err != nil {
 		return err
 	}
-	return scanWithInterceptors[*CardQuery, *CardGroupBy](ctx, cgb.build, cgb, cgb.build.inters, v)
+	return scanWithInterceptors[*CardQuery, *CardGroupBy](ctx, _g.build, _g, _g.build.inters, v)
 }
 
-func (cgb *CardGroupBy) sqlScan(ctx context.Context, root *CardQuery, v any) error {
+func (_g *CardGroupBy) sqlScan(ctx context.Context, root *CardQuery, v any) error {
 	selector := root.sqlQuery(ctx).Select()
-	aggregation := make([]string, 0, len(cgb.fns))
-	for _, fn := range cgb.fns {
+	aggregation := make([]string, 0, len(_g.fns))
+	for _, fn := range _g.fns {
 		aggregation = append(aggregation, fn(selector))
 	}
 	if len(selector.SelectedColumns()) == 0 {
-		columns := make([]string, 0, len(*cgb.flds)+len(cgb.fns))
-		for _, f := range *cgb.flds {
+		columns := make([]string, 0, len(*_g.flds)+len(_g.fns))
+		for _, f := range *_g.flds {
 			columns = append(columns, selector.C(f))
 		}
 		columns = append(columns, aggregation...)
 		selector.Select(columns...)
 	}
-	selector.GroupBy(selector.Columns(*cgb.flds...)...)
+	selector.GroupBy(selector.Columns(*_g.flds...)...)
 	if err := selector.Err(); err != nil {
 		return err
 	}
 	rows := &sql.Rows{}
 	query, args := selector.Query()
-	if err := cgb.build.driver.Query(ctx, query, args, rows); err != nil {
+	if err := _g.build.driver.Query(ctx, query, args, rows); err != nil {
 		return err
 	}
 	defer rows.Close()
@@ -1188,27 +1188,27 @@ type CardSelect struct {
 }
 
 // Aggregate adds the given aggregation functions to the selector query.
-func (cs *CardSelect) Aggregate(fns ...AggregateFunc) *CardSelect {
-	cs.fns = append(cs.fns, fns...)
-	return cs
+func (_s *CardSelect) Aggregate(fns ...AggregateFunc) *CardSelect {
+	_s.fns = append(_s.fns, fns...)
+	return _s
 }
 
 // Scan applies the selector query and scans the result into the given value.
-func (cs *CardSelect) Scan(ctx context.Context, v any) error {
-	ctx = setContextOp(ctx, cs.ctx, ent.OpQuerySelect)
-	if err := cs.prepareQuery(ctx); err != nil {
+func (_s *CardSelect) Scan(ctx context.Context, v any) error {
+	ctx = setContextOp(ctx, _s.ctx, ent.OpQuerySelect)
+	if err := _s.prepareQuery(ctx); err != nil {
 		return err
 	}
-	return scanWithInterceptors[*CardQuery, *CardSelect](ctx, cs.CardQuery, cs, cs.inters, v)
+	return scanWithInterceptors[*CardQuery, *CardSelect](ctx, _s.CardQuery, _s, _s.inters, v)
 }
 
-func (cs *CardSelect) sqlScan(ctx context.Context, root *CardQuery, v any) error {
+func (_s *CardSelect) sqlScan(ctx context.Context, root *CardQuery, v any) error {
 	selector := root.sqlQuery(ctx)
-	aggregation := make([]string, 0, len(cs.fns))
-	for _, fn := range cs.fns {
+	aggregation := make([]string, 0, len(_s.fns))
+	for _, fn := range _s.fns {
 		aggregation = append(aggregation, fn(selector))
 	}
-	switch n := len(*cs.selector.flds); {
+	switch n := len(*_s.selector.flds); {
 	case n == 0 && len(aggregation) > 0:
 		selector.Select(aggregation...)
 	case n != 0 && len(aggregation) > 0:
@@ -1216,7 +1216,7 @@ func (cs *CardSelect) sqlScan(ctx context.Context, root *CardQuery, v any) error
 	}
 	rows := &sql.Rows{}
 	query, args := selector.Query()
-	if err := cs.driver.Query(ctx, query, args, rows); err != nil {
+	if err := _s.driver.Query(ctx, query, args, rows); err != nil {
 		return err
 	}
 	defer rows.Close()

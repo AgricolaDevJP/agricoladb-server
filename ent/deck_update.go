@@ -23,100 +23,100 @@ type DeckUpdate struct {
 }
 
 // Where appends a list predicates to the DeckUpdate builder.
-func (du *DeckUpdate) Where(ps ...predicate.Deck) *DeckUpdate {
-	du.mutation.Where(ps...)
-	return du
+func (_u *DeckUpdate) Where(ps ...predicate.Deck) *DeckUpdate {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // SetNameJa sets the "name_ja" field.
-func (du *DeckUpdate) SetNameJa(s string) *DeckUpdate {
-	du.mutation.SetNameJa(s)
-	return du
+func (_u *DeckUpdate) SetNameJa(v string) *DeckUpdate {
+	_u.mutation.SetNameJa(v)
+	return _u
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (du *DeckUpdate) SetNillableNameJa(s *string) *DeckUpdate {
-	if s != nil {
-		du.SetNameJa(*s)
+func (_u *DeckUpdate) SetNillableNameJa(v *string) *DeckUpdate {
+	if v != nil {
+		_u.SetNameJa(*v)
 	}
-	return du
+	return _u
 }
 
 // ClearNameJa clears the value of the "name_ja" field.
-func (du *DeckUpdate) ClearNameJa() *DeckUpdate {
-	du.mutation.ClearNameJa()
-	return du
+func (_u *DeckUpdate) ClearNameJa() *DeckUpdate {
+	_u.mutation.ClearNameJa()
+	return _u
 }
 
 // SetNameEn sets the "name_en" field.
-func (du *DeckUpdate) SetNameEn(s string) *DeckUpdate {
-	du.mutation.SetNameEn(s)
-	return du
+func (_u *DeckUpdate) SetNameEn(v string) *DeckUpdate {
+	_u.mutation.SetNameEn(v)
+	return _u
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (du *DeckUpdate) SetNillableNameEn(s *string) *DeckUpdate {
-	if s != nil {
-		du.SetNameEn(*s)
+func (_u *DeckUpdate) SetNillableNameEn(v *string) *DeckUpdate {
+	if v != nil {
+		_u.SetNameEn(*v)
 	}
-	return du
+	return _u
 }
 
 // ClearNameEn clears the value of the "name_en" field.
-func (du *DeckUpdate) ClearNameEn() *DeckUpdate {
-	du.mutation.ClearNameEn()
-	return du
+func (_u *DeckUpdate) ClearNameEn() *DeckUpdate {
+	_u.mutation.ClearNameEn()
+	return _u
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (du *DeckUpdate) AddCardIDs(ids ...int) *DeckUpdate {
-	du.mutation.AddCardIDs(ids...)
-	return du
+func (_u *DeckUpdate) AddCardIDs(ids ...int) *DeckUpdate {
+	_u.mutation.AddCardIDs(ids...)
+	return _u
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (du *DeckUpdate) AddCards(c ...*Card) *DeckUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *DeckUpdate) AddCards(v ...*Card) *DeckUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return du.AddCardIDs(ids...)
+	return _u.AddCardIDs(ids...)
 }
 
 // Mutation returns the DeckMutation object of the builder.
-func (du *DeckUpdate) Mutation() *DeckMutation {
-	return du.mutation
+func (_u *DeckUpdate) Mutation() *DeckMutation {
+	return _u.mutation
 }
 
 // ClearCards clears all "cards" edges to the Card entity.
-func (du *DeckUpdate) ClearCards() *DeckUpdate {
-	du.mutation.ClearCards()
-	return du
+func (_u *DeckUpdate) ClearCards() *DeckUpdate {
+	_u.mutation.ClearCards()
+	return _u
 }
 
 // RemoveCardIDs removes the "cards" edge to Card entities by IDs.
-func (du *DeckUpdate) RemoveCardIDs(ids ...int) *DeckUpdate {
-	du.mutation.RemoveCardIDs(ids...)
-	return du
+func (_u *DeckUpdate) RemoveCardIDs(ids ...int) *DeckUpdate {
+	_u.mutation.RemoveCardIDs(ids...)
+	return _u
 }
 
 // RemoveCards removes "cards" edges to Card entities.
-func (du *DeckUpdate) RemoveCards(c ...*Card) *DeckUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *DeckUpdate) RemoveCards(v ...*Card) *DeckUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return du.RemoveCardIDs(ids...)
+	return _u.RemoveCardIDs(ids...)
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
-func (du *DeckUpdate) Save(ctx context.Context) (int, error) {
-	return withHooks(ctx, du.sqlSave, du.mutation, du.hooks)
+func (_u *DeckUpdate) Save(ctx context.Context) (int, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (du *DeckUpdate) SaveX(ctx context.Context) int {
-	affected, err := du.Save(ctx)
+func (_u *DeckUpdate) SaveX(ctx context.Context) int {
+	affected, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -124,51 +124,51 @@ func (du *DeckUpdate) SaveX(ctx context.Context) int {
 }
 
 // Exec executes the query.
-func (du *DeckUpdate) Exec(ctx context.Context) error {
-	_, err := du.Save(ctx)
+func (_u *DeckUpdate) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (du *DeckUpdate) ExecX(ctx context.Context) {
-	if err := du.Exec(ctx); err != nil {
+func (_u *DeckUpdate) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (du *DeckUpdate) check() error {
-	if du.mutation.RevisionCleared() && len(du.mutation.RevisionIDs()) > 0 {
+func (_u *DeckUpdate) check() error {
+	if _u.mutation.RevisionCleared() && len(_u.mutation.RevisionIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "Deck.revision"`)
 	}
 	return nil
 }
 
-func (du *DeckUpdate) sqlSave(ctx context.Context) (n int, err error) {
-	if err := du.check(); err != nil {
-		return n, err
+func (_u *DeckUpdate) sqlSave(ctx context.Context) (_node int, err error) {
+	if err := _u.check(); err != nil {
+		return _node, err
 	}
 	_spec := sqlgraph.NewUpdateSpec(deck.Table, deck.Columns, sqlgraph.NewFieldSpec(deck.FieldID, field.TypeInt))
-	if ps := du.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := du.mutation.NameJa(); ok {
+	if value, ok := _u.mutation.NameJa(); ok {
 		_spec.SetField(deck.FieldNameJa, field.TypeString, value)
 	}
-	if du.mutation.NameJaCleared() {
+	if _u.mutation.NameJaCleared() {
 		_spec.ClearField(deck.FieldNameJa, field.TypeString)
 	}
-	if value, ok := du.mutation.NameEn(); ok {
+	if value, ok := _u.mutation.NameEn(); ok {
 		_spec.SetField(deck.FieldNameEn, field.TypeString, value)
 	}
-	if du.mutation.NameEnCleared() {
+	if _u.mutation.NameEnCleared() {
 		_spec.ClearField(deck.FieldNameEn, field.TypeString)
 	}
-	if du.mutation.CardsCleared() {
+	if _u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -181,7 +181,7 @@ func (du *DeckUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := du.mutation.RemovedCardsIDs(); len(nodes) > 0 && !du.mutation.CardsCleared() {
+	if nodes := _u.mutation.RemovedCardsIDs(); len(nodes) > 0 && !_u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -197,7 +197,7 @@ func (du *DeckUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := du.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -213,7 +213,7 @@ func (du *DeckUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if n, err = sqlgraph.UpdateNodes(ctx, du.driver, _spec); err != nil {
+	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{deck.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -221,8 +221,8 @@ func (du *DeckUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		return 0, err
 	}
-	du.mutation.done = true
-	return n, nil
+	_u.mutation.done = true
+	return _node, nil
 }
 
 // DeckUpdateOne is the builder for updating a single Deck entity.
@@ -234,107 +234,107 @@ type DeckUpdateOne struct {
 }
 
 // SetNameJa sets the "name_ja" field.
-func (duo *DeckUpdateOne) SetNameJa(s string) *DeckUpdateOne {
-	duo.mutation.SetNameJa(s)
-	return duo
+func (_u *DeckUpdateOne) SetNameJa(v string) *DeckUpdateOne {
+	_u.mutation.SetNameJa(v)
+	return _u
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (duo *DeckUpdateOne) SetNillableNameJa(s *string) *DeckUpdateOne {
-	if s != nil {
-		duo.SetNameJa(*s)
+func (_u *DeckUpdateOne) SetNillableNameJa(v *string) *DeckUpdateOne {
+	if v != nil {
+		_u.SetNameJa(*v)
 	}
-	return duo
+	return _u
 }
 
 // ClearNameJa clears the value of the "name_ja" field.
-func (duo *DeckUpdateOne) ClearNameJa() *DeckUpdateOne {
-	duo.mutation.ClearNameJa()
-	return duo
+func (_u *DeckUpdateOne) ClearNameJa() *DeckUpdateOne {
+	_u.mutation.ClearNameJa()
+	return _u
 }
 
 // SetNameEn sets the "name_en" field.
-func (duo *DeckUpdateOne) SetNameEn(s string) *DeckUpdateOne {
-	duo.mutation.SetNameEn(s)
-	return duo
+func (_u *DeckUpdateOne) SetNameEn(v string) *DeckUpdateOne {
+	_u.mutation.SetNameEn(v)
+	return _u
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (duo *DeckUpdateOne) SetNillableNameEn(s *string) *DeckUpdateOne {
-	if s != nil {
-		duo.SetNameEn(*s)
+func (_u *DeckUpdateOne) SetNillableNameEn(v *string) *DeckUpdateOne {
+	if v != nil {
+		_u.SetNameEn(*v)
 	}
-	return duo
+	return _u
 }
 
 // ClearNameEn clears the value of the "name_en" field.
-func (duo *DeckUpdateOne) ClearNameEn() *DeckUpdateOne {
-	duo.mutation.ClearNameEn()
-	return duo
+func (_u *DeckUpdateOne) ClearNameEn() *DeckUpdateOne {
+	_u.mutation.ClearNameEn()
+	return _u
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (duo *DeckUpdateOne) AddCardIDs(ids ...int) *DeckUpdateOne {
-	duo.mutation.AddCardIDs(ids...)
-	return duo
+func (_u *DeckUpdateOne) AddCardIDs(ids ...int) *DeckUpdateOne {
+	_u.mutation.AddCardIDs(ids...)
+	return _u
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (duo *DeckUpdateOne) AddCards(c ...*Card) *DeckUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *DeckUpdateOne) AddCards(v ...*Card) *DeckUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return duo.AddCardIDs(ids...)
+	return _u.AddCardIDs(ids...)
 }
 
 // Mutation returns the DeckMutation object of the builder.
-func (duo *DeckUpdateOne) Mutation() *DeckMutation {
-	return duo.mutation
+func (_u *DeckUpdateOne) Mutation() *DeckMutation {
+	return _u.mutation
 }
 
 // ClearCards clears all "cards" edges to the Card entity.
-func (duo *DeckUpdateOne) ClearCards() *DeckUpdateOne {
-	duo.mutation.ClearCards()
-	return duo
+func (_u *DeckUpdateOne) ClearCards() *DeckUpdateOne {
+	_u.mutation.ClearCards()
+	return _u
 }
 
 // RemoveCardIDs removes the "cards" edge to Card entities by IDs.
-func (duo *DeckUpdateOne) RemoveCardIDs(ids ...int) *DeckUpdateOne {
-	duo.mutation.RemoveCardIDs(ids...)
-	return duo
+func (_u *DeckUpdateOne) RemoveCardIDs(ids ...int) *DeckUpdateOne {
+	_u.mutation.RemoveCardIDs(ids...)
+	return _u
 }
 
 // RemoveCards removes "cards" edges to Card entities.
-func (duo *DeckUpdateOne) RemoveCards(c ...*Card) *DeckUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *DeckUpdateOne) RemoveCards(v ...*Card) *DeckUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return duo.RemoveCardIDs(ids...)
+	return _u.RemoveCardIDs(ids...)
 }
 
 // Where appends a list predicates to the DeckUpdate builder.
-func (duo *DeckUpdateOne) Where(ps ...predicate.Deck) *DeckUpdateOne {
-	duo.mutation.Where(ps...)
-	return duo
+func (_u *DeckUpdateOne) Where(ps ...predicate.Deck) *DeckUpdateOne {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // Select allows selecting one or more fields (columns) of the returned entity.
 // The default is selecting all fields defined in the entity schema.
-func (duo *DeckUpdateOne) Select(field string, fields ...string) *DeckUpdateOne {
-	duo.fields = append([]string{field}, fields...)
-	return duo
+func (_u *DeckUpdateOne) Select(field string, fields ...string) *DeckUpdateOne {
+	_u.fields = append([]string{field}, fields...)
+	return _u
 }
 
 // Save executes the query and returns the updated Deck entity.
-func (duo *DeckUpdateOne) Save(ctx context.Context) (*Deck, error) {
-	return withHooks(ctx, duo.sqlSave, duo.mutation, duo.hooks)
+func (_u *DeckUpdateOne) Save(ctx context.Context) (*Deck, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (duo *DeckUpdateOne) SaveX(ctx context.Context) *Deck {
-	node, err := duo.Save(ctx)
+func (_u *DeckUpdateOne) SaveX(ctx context.Context) *Deck {
+	node, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -342,37 +342,37 @@ func (duo *DeckUpdateOne) SaveX(ctx context.Context) *Deck {
 }
 
 // Exec executes the query on the entity.
-func (duo *DeckUpdateOne) Exec(ctx context.Context) error {
-	_, err := duo.Save(ctx)
+func (_u *DeckUpdateOne) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (duo *DeckUpdateOne) ExecX(ctx context.Context) {
-	if err := duo.Exec(ctx); err != nil {
+func (_u *DeckUpdateOne) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (duo *DeckUpdateOne) check() error {
-	if duo.mutation.RevisionCleared() && len(duo.mutation.RevisionIDs()) > 0 {
+func (_u *DeckUpdateOne) check() error {
+	if _u.mutation.RevisionCleared() && len(_u.mutation.RevisionIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "Deck.revision"`)
 	}
 	return nil
 }
 
-func (duo *DeckUpdateOne) sqlSave(ctx context.Context) (_node *Deck, err error) {
-	if err := duo.check(); err != nil {
+func (_u *DeckUpdateOne) sqlSave(ctx context.Context) (_node *Deck, err error) {
+	if err := _u.check(); err != nil {
 		return _node, err
 	}
 	_spec := sqlgraph.NewUpdateSpec(deck.Table, deck.Columns, sqlgraph.NewFieldSpec(deck.FieldID, field.TypeInt))
-	id, ok := duo.mutation.ID()
+	id, ok := _u.mutation.ID()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Deck.id" for update`)}
 	}
 	_spec.Node.ID.Value = id
-	if fields := duo.fields; len(fields) > 0 {
+	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, deck.FieldID)
 		for _, f := range fields {
@@ -384,26 +384,26 @@ func (duo *DeckUpdateOne) sqlSave(ctx context.Context) (_node *Deck, err error) 
 			}
 		}
 	}
-	if ps := duo.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := duo.mutation.NameJa(); ok {
+	if value, ok := _u.mutation.NameJa(); ok {
 		_spec.SetField(deck.FieldNameJa, field.TypeString, value)
 	}
-	if duo.mutation.NameJaCleared() {
+	if _u.mutation.NameJaCleared() {
 		_spec.ClearField(deck.FieldNameJa, field.TypeString)
 	}
-	if value, ok := duo.mutation.NameEn(); ok {
+	if value, ok := _u.mutation.NameEn(); ok {
 		_spec.SetField(deck.FieldNameEn, field.TypeString, value)
 	}
-	if duo.mutation.NameEnCleared() {
+	if _u.mutation.NameEnCleared() {
 		_spec.ClearField(deck.FieldNameEn, field.TypeString)
 	}
-	if duo.mutation.CardsCleared() {
+	if _u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -416,7 +416,7 @@ func (duo *DeckUpdateOne) sqlSave(ctx context.Context) (_node *Deck, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := duo.mutation.RemovedCardsIDs(); len(nodes) > 0 && !duo.mutation.CardsCleared() {
+	if nodes := _u.mutation.RemovedCardsIDs(); len(nodes) > 0 && !_u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -432,7 +432,7 @@ func (duo *DeckUpdateOne) sqlSave(ctx context.Context) (_node *Deck, err error) 
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := duo.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -448,10 +448,10 @@ func (duo *DeckUpdateOne) sqlSave(ctx context.Context) (_node *Deck, err error) 
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	_node = &Deck{config: duo.config}
+	_node = &Deck{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
-	if err = sqlgraph.UpdateNode(ctx, duo.driver, _spec); err != nil {
+	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{deck.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -459,6 +459,6 @@ func (duo *DeckUpdateOne) sqlSave(ctx context.Context) (_node *Deck, err error) 
 		}
 		return nil, err
 	}
-	duo.mutation.done = true
+	_u.mutation.done = true
 	return _node, nil
 }

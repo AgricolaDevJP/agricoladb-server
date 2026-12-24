@@ -304,8 +304,8 @@ func (c *CardClient) Update() *CardUpdate {
 }
 
 // UpdateOne returns an update builder for the given entity.
-func (c *CardClient) UpdateOne(ca *Card) *CardUpdateOne {
-	mutation := newCardMutation(c.config, OpUpdateOne, withCard(ca))
+func (c *CardClient) UpdateOne(_m *Card) *CardUpdateOne {
+	mutation := newCardMutation(c.config, OpUpdateOne, withCard(_m))
 	return &CardUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
@@ -322,8 +322,8 @@ func (c *CardClient) Delete() *CardDelete {
 }
 
 // DeleteOne returns a builder for deleting the given entity.
-func (c *CardClient) DeleteOne(ca *Card) *CardDeleteOne {
-	return c.DeleteOneID(ca.ID)
+func (c *CardClient) DeleteOne(_m *Card) *CardDeleteOne {
+	return c.DeleteOneID(_m.ID)
 }
 
 // DeleteOneID returns a builder for deleting the given entity by its id.
@@ -358,112 +358,112 @@ func (c *CardClient) GetX(ctx context.Context, id int) *Card {
 }
 
 // QueryRevision queries the revision edge of a Card.
-func (c *CardClient) QueryRevision(ca *Card) *RevisionQuery {
+func (c *CardClient) QueryRevision(_m *Card) *RevisionQuery {
 	query := (&RevisionClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := ca.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, id),
 			sqlgraph.To(revision.Table, revision.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, card.RevisionTable, card.RevisionColumn),
 		)
-		fromV = sqlgraph.Neighbors(ca.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryProducts queries the products edge of a Card.
-func (c *CardClient) QueryProducts(ca *Card) *ProductQuery {
+func (c *CardClient) QueryProducts(_m *Card) *ProductQuery {
 	query := (&ProductClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := ca.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, id),
 			sqlgraph.To(product.Table, product.FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, true, card.ProductsTable, card.ProductsPrimaryKey...),
 		)
-		fromV = sqlgraph.Neighbors(ca.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryDeck queries the deck edge of a Card.
-func (c *CardClient) QueryDeck(ca *Card) *DeckQuery {
+func (c *CardClient) QueryDeck(_m *Card) *DeckQuery {
 	query := (&DeckClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := ca.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, id),
 			sqlgraph.To(deck.Table, deck.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, card.DeckTable, card.DeckColumn),
 		)
-		fromV = sqlgraph.Neighbors(ca.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryCardType queries the card_type edge of a Card.
-func (c *CardClient) QueryCardType(ca *Card) *CardTypeQuery {
+func (c *CardClient) QueryCardType(_m *Card) *CardTypeQuery {
 	query := (&CardTypeClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := ca.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, id),
 			sqlgraph.To(cardtype.Table, cardtype.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, card.CardTypeTable, card.CardTypeColumn),
 		)
-		fromV = sqlgraph.Neighbors(ca.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryCardSpecialColor queries the card_special_color edge of a Card.
-func (c *CardClient) QueryCardSpecialColor(ca *Card) *CardSpecialColorQuery {
+func (c *CardClient) QueryCardSpecialColor(_m *Card) *CardSpecialColorQuery {
 	query := (&CardSpecialColorClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := ca.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, id),
 			sqlgraph.To(cardspecialcolor.Table, cardspecialcolor.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, card.CardSpecialColorTable, card.CardSpecialColorColumn),
 		)
-		fromV = sqlgraph.Neighbors(ca.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryChildren queries the children edge of a Card.
-func (c *CardClient) QueryChildren(ca *Card) *CardQuery {
+func (c *CardClient) QueryChildren(_m *Card) *CardQuery {
 	query := (&CardClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := ca.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, id),
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, true, card.ChildrenTable, card.ChildrenPrimaryKey...),
 		)
-		fromV = sqlgraph.Neighbors(ca.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryAncestors queries the ancestors edge of a Card.
-func (c *CardClient) QueryAncestors(ca *Card) *CardQuery {
+func (c *CardClient) QueryAncestors(_m *Card) *CardQuery {
 	query := (&CardClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := ca.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, id),
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, false, card.AncestorsTable, card.AncestorsPrimaryKey...),
 		)
-		fromV = sqlgraph.Neighbors(ca.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
@@ -549,8 +549,8 @@ func (c *CardSpecialColorClient) Update() *CardSpecialColorUpdate {
 }
 
 // UpdateOne returns an update builder for the given entity.
-func (c *CardSpecialColorClient) UpdateOne(csc *CardSpecialColor) *CardSpecialColorUpdateOne {
-	mutation := newCardSpecialColorMutation(c.config, OpUpdateOne, withCardSpecialColor(csc))
+func (c *CardSpecialColorClient) UpdateOne(_m *CardSpecialColor) *CardSpecialColorUpdateOne {
+	mutation := newCardSpecialColorMutation(c.config, OpUpdateOne, withCardSpecialColor(_m))
 	return &CardSpecialColorUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
@@ -567,8 +567,8 @@ func (c *CardSpecialColorClient) Delete() *CardSpecialColorDelete {
 }
 
 // DeleteOne returns a builder for deleting the given entity.
-func (c *CardSpecialColorClient) DeleteOne(csc *CardSpecialColor) *CardSpecialColorDeleteOne {
-	return c.DeleteOneID(csc.ID)
+func (c *CardSpecialColorClient) DeleteOne(_m *CardSpecialColor) *CardSpecialColorDeleteOne {
+	return c.DeleteOneID(_m.ID)
 }
 
 // DeleteOneID returns a builder for deleting the given entity by its id.
@@ -603,16 +603,16 @@ func (c *CardSpecialColorClient) GetX(ctx context.Context, id int) *CardSpecialC
 }
 
 // QueryCards queries the cards edge of a CardSpecialColor.
-func (c *CardSpecialColorClient) QueryCards(csc *CardSpecialColor) *CardQuery {
+func (c *CardSpecialColorClient) QueryCards(_m *CardSpecialColor) *CardQuery {
 	query := (&CardClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := csc.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(cardspecialcolor.Table, cardspecialcolor.FieldID, id),
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, cardspecialcolor.CardsTable, cardspecialcolor.CardsColumn),
 		)
-		fromV = sqlgraph.Neighbors(csc.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
@@ -698,8 +698,8 @@ func (c *CardTypeClient) Update() *CardTypeUpdate {
 }
 
 // UpdateOne returns an update builder for the given entity.
-func (c *CardTypeClient) UpdateOne(ct *CardType) *CardTypeUpdateOne {
-	mutation := newCardTypeMutation(c.config, OpUpdateOne, withCardType(ct))
+func (c *CardTypeClient) UpdateOne(_m *CardType) *CardTypeUpdateOne {
+	mutation := newCardTypeMutation(c.config, OpUpdateOne, withCardType(_m))
 	return &CardTypeUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
@@ -716,8 +716,8 @@ func (c *CardTypeClient) Delete() *CardTypeDelete {
 }
 
 // DeleteOne returns a builder for deleting the given entity.
-func (c *CardTypeClient) DeleteOne(ct *CardType) *CardTypeDeleteOne {
-	return c.DeleteOneID(ct.ID)
+func (c *CardTypeClient) DeleteOne(_m *CardType) *CardTypeDeleteOne {
+	return c.DeleteOneID(_m.ID)
 }
 
 // DeleteOneID returns a builder for deleting the given entity by its id.
@@ -752,16 +752,16 @@ func (c *CardTypeClient) GetX(ctx context.Context, id int) *CardType {
 }
 
 // QueryCards queries the cards edge of a CardType.
-func (c *CardTypeClient) QueryCards(ct *CardType) *CardQuery {
+func (c *CardTypeClient) QueryCards(_m *CardType) *CardQuery {
 	query := (&CardClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := ct.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(cardtype.Table, cardtype.FieldID, id),
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, cardtype.CardsTable, cardtype.CardsColumn),
 		)
-		fromV = sqlgraph.Neighbors(ct.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
@@ -847,8 +847,8 @@ func (c *DeckClient) Update() *DeckUpdate {
 }
 
 // UpdateOne returns an update builder for the given entity.
-func (c *DeckClient) UpdateOne(d *Deck) *DeckUpdateOne {
-	mutation := newDeckMutation(c.config, OpUpdateOne, withDeck(d))
+func (c *DeckClient) UpdateOne(_m *Deck) *DeckUpdateOne {
+	mutation := newDeckMutation(c.config, OpUpdateOne, withDeck(_m))
 	return &DeckUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
@@ -865,8 +865,8 @@ func (c *DeckClient) Delete() *DeckDelete {
 }
 
 // DeleteOne returns a builder for deleting the given entity.
-func (c *DeckClient) DeleteOne(d *Deck) *DeckDeleteOne {
-	return c.DeleteOneID(d.ID)
+func (c *DeckClient) DeleteOne(_m *Deck) *DeckDeleteOne {
+	return c.DeleteOneID(_m.ID)
 }
 
 // DeleteOneID returns a builder for deleting the given entity by its id.
@@ -901,32 +901,32 @@ func (c *DeckClient) GetX(ctx context.Context, id int) *Deck {
 }
 
 // QueryCards queries the cards edge of a Deck.
-func (c *DeckClient) QueryCards(d *Deck) *CardQuery {
+func (c *DeckClient) QueryCards(_m *Deck) *CardQuery {
 	query := (&CardClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := d.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(deck.Table, deck.FieldID, id),
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, deck.CardsTable, deck.CardsColumn),
 		)
-		fromV = sqlgraph.Neighbors(d.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryRevision queries the revision edge of a Deck.
-func (c *DeckClient) QueryRevision(d *Deck) *RevisionQuery {
+func (c *DeckClient) QueryRevision(_m *Deck) *RevisionQuery {
 	query := (&RevisionClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := d.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(deck.Table, deck.FieldID, id),
 			sqlgraph.To(revision.Table, revision.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, deck.RevisionTable, deck.RevisionColumn),
 		)
-		fromV = sqlgraph.Neighbors(d.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
@@ -1012,8 +1012,8 @@ func (c *ProductClient) Update() *ProductUpdate {
 }
 
 // UpdateOne returns an update builder for the given entity.
-func (c *ProductClient) UpdateOne(pr *Product) *ProductUpdateOne {
-	mutation := newProductMutation(c.config, OpUpdateOne, withProduct(pr))
+func (c *ProductClient) UpdateOne(_m *Product) *ProductUpdateOne {
+	mutation := newProductMutation(c.config, OpUpdateOne, withProduct(_m))
 	return &ProductUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
@@ -1030,8 +1030,8 @@ func (c *ProductClient) Delete() *ProductDelete {
 }
 
 // DeleteOne returns a builder for deleting the given entity.
-func (c *ProductClient) DeleteOne(pr *Product) *ProductDeleteOne {
-	return c.DeleteOneID(pr.ID)
+func (c *ProductClient) DeleteOne(_m *Product) *ProductDeleteOne {
+	return c.DeleteOneID(_m.ID)
 }
 
 // DeleteOneID returns a builder for deleting the given entity by its id.
@@ -1066,32 +1066,32 @@ func (c *ProductClient) GetX(ctx context.Context, id int) *Product {
 }
 
 // QueryCards queries the cards edge of a Product.
-func (c *ProductClient) QueryCards(pr *Product) *CardQuery {
+func (c *ProductClient) QueryCards(_m *Product) *CardQuery {
 	query := (&CardClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := pr.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(product.Table, product.FieldID, id),
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.M2M, false, product.CardsTable, product.CardsPrimaryKey...),
 		)
-		fromV = sqlgraph.Neighbors(pr.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryRevision queries the revision edge of a Product.
-func (c *ProductClient) QueryRevision(pr *Product) *RevisionQuery {
+func (c *ProductClient) QueryRevision(_m *Product) *RevisionQuery {
 	query := (&RevisionClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := pr.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(product.Table, product.FieldID, id),
 			sqlgraph.To(revision.Table, revision.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, product.RevisionTable, product.RevisionColumn),
 		)
-		fromV = sqlgraph.Neighbors(pr.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
@@ -1177,8 +1177,8 @@ func (c *RevisionClient) Update() *RevisionUpdate {
 }
 
 // UpdateOne returns an update builder for the given entity.
-func (c *RevisionClient) UpdateOne(r *Revision) *RevisionUpdateOne {
-	mutation := newRevisionMutation(c.config, OpUpdateOne, withRevision(r))
+func (c *RevisionClient) UpdateOne(_m *Revision) *RevisionUpdateOne {
+	mutation := newRevisionMutation(c.config, OpUpdateOne, withRevision(_m))
 	return &RevisionUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
@@ -1195,8 +1195,8 @@ func (c *RevisionClient) Delete() *RevisionDelete {
 }
 
 // DeleteOne returns a builder for deleting the given entity.
-func (c *RevisionClient) DeleteOne(r *Revision) *RevisionDeleteOne {
-	return c.DeleteOneID(r.ID)
+func (c *RevisionClient) DeleteOne(_m *Revision) *RevisionDeleteOne {
+	return c.DeleteOneID(_m.ID)
 }
 
 // DeleteOneID returns a builder for deleting the given entity by its id.
@@ -1231,48 +1231,48 @@ func (c *RevisionClient) GetX(ctx context.Context, id int) *Revision {
 }
 
 // QueryCards queries the cards edge of a Revision.
-func (c *RevisionClient) QueryCards(r *Revision) *CardQuery {
+func (c *RevisionClient) QueryCards(_m *Revision) *CardQuery {
 	query := (&CardClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := r.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(revision.Table, revision.FieldID, id),
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, revision.CardsTable, revision.CardsColumn),
 		)
-		fromV = sqlgraph.Neighbors(r.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryProducts queries the products edge of a Revision.
-func (c *RevisionClient) QueryProducts(r *Revision) *ProductQuery {
+func (c *RevisionClient) QueryProducts(_m *Revision) *ProductQuery {
 	query := (&ProductClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := r.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(revision.Table, revision.FieldID, id),
 			sqlgraph.To(product.Table, product.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, revision.ProductsTable, revision.ProductsColumn),
 		)
-		fromV = sqlgraph.Neighbors(r.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query
 }
 
 // QueryDecks queries the decks edge of a Revision.
-func (c *RevisionClient) QueryDecks(r *Revision) *DeckQuery {
+func (c *RevisionClient) QueryDecks(_m *Revision) *DeckQuery {
 	query := (&DeckClient{config: c.config}).Query()
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
-		id := r.ID
+		id := _m.ID
 		step := sqlgraph.NewStep(
 			sqlgraph.From(revision.Table, revision.FieldID, id),
 			sqlgraph.To(deck.Table, deck.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, revision.DecksTable, revision.DecksColumn),
 		)
-		fromV = sqlgraph.Neighbors(r.driver.Dialect(), step)
+		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
 	}
 	return query

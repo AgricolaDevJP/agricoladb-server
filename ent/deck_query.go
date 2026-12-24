@@ -36,44 +36,44 @@ type DeckQuery struct {
 }
 
 // Where adds a new predicate for the DeckQuery builder.
-func (dq *DeckQuery) Where(ps ...predicate.Deck) *DeckQuery {
-	dq.predicates = append(dq.predicates, ps...)
-	return dq
+func (_q *DeckQuery) Where(ps ...predicate.Deck) *DeckQuery {
+	_q.predicates = append(_q.predicates, ps...)
+	return _q
 }
 
 // Limit the number of records to be returned by this query.
-func (dq *DeckQuery) Limit(limit int) *DeckQuery {
-	dq.ctx.Limit = &limit
-	return dq
+func (_q *DeckQuery) Limit(limit int) *DeckQuery {
+	_q.ctx.Limit = &limit
+	return _q
 }
 
 // Offset to start from.
-func (dq *DeckQuery) Offset(offset int) *DeckQuery {
-	dq.ctx.Offset = &offset
-	return dq
+func (_q *DeckQuery) Offset(offset int) *DeckQuery {
+	_q.ctx.Offset = &offset
+	return _q
 }
 
 // Unique configures the query builder to filter duplicate records on query.
 // By default, unique is set to true, and can be disabled using this method.
-func (dq *DeckQuery) Unique(unique bool) *DeckQuery {
-	dq.ctx.Unique = &unique
-	return dq
+func (_q *DeckQuery) Unique(unique bool) *DeckQuery {
+	_q.ctx.Unique = &unique
+	return _q
 }
 
 // Order specifies how the records should be ordered.
-func (dq *DeckQuery) Order(o ...deck.OrderOption) *DeckQuery {
-	dq.order = append(dq.order, o...)
-	return dq
+func (_q *DeckQuery) Order(o ...deck.OrderOption) *DeckQuery {
+	_q.order = append(_q.order, o...)
+	return _q
 }
 
 // QueryCards chains the current query on the "cards" edge.
-func (dq *DeckQuery) QueryCards() *CardQuery {
-	query := (&CardClient{config: dq.config}).Query()
+func (_q *DeckQuery) QueryCards() *CardQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := dq.prepareQuery(ctx); err != nil {
+		if err := _q.prepareQuery(ctx); err != nil {
 			return nil, err
 		}
-		selector := dq.sqlQuery(ctx)
+		selector := _q.sqlQuery(ctx)
 		if err := selector.Err(); err != nil {
 			return nil, err
 		}
@@ -82,20 +82,20 @@ func (dq *DeckQuery) QueryCards() *CardQuery {
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, deck.CardsTable, deck.CardsColumn),
 		)
-		fromU = sqlgraph.SetNeighbors(dq.driver.Dialect(), step)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
 	}
 	return query
 }
 
 // QueryRevision chains the current query on the "revision" edge.
-func (dq *DeckQuery) QueryRevision() *RevisionQuery {
-	query := (&RevisionClient{config: dq.config}).Query()
+func (_q *DeckQuery) QueryRevision() *RevisionQuery {
+	query := (&RevisionClient{config: _q.config}).Query()
 	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := dq.prepareQuery(ctx); err != nil {
+		if err := _q.prepareQuery(ctx); err != nil {
 			return nil, err
 		}
-		selector := dq.sqlQuery(ctx)
+		selector := _q.sqlQuery(ctx)
 		if err := selector.Err(); err != nil {
 			return nil, err
 		}
@@ -104,7 +104,7 @@ func (dq *DeckQuery) QueryRevision() *RevisionQuery {
 			sqlgraph.To(revision.Table, revision.FieldID),
 			sqlgraph.Edge(sqlgraph.M2O, true, deck.RevisionTable, deck.RevisionColumn),
 		)
-		fromU = sqlgraph.SetNeighbors(dq.driver.Dialect(), step)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
 	}
 	return query
@@ -112,8 +112,8 @@ func (dq *DeckQuery) QueryRevision() *RevisionQuery {
 
 // First returns the first Deck entity from the query.
 // Returns a *NotFoundError when no Deck was found.
-func (dq *DeckQuery) First(ctx context.Context) (*Deck, error) {
-	nodes, err := dq.Limit(1).All(setContextOp(ctx, dq.ctx, ent.OpQueryFirst))
+func (_q *DeckQuery) First(ctx context.Context) (*Deck, error) {
+	nodes, err := _q.Limit(1).All(setContextOp(ctx, _q.ctx, ent.OpQueryFirst))
 	if err != nil {
 		return nil, err
 	}
@@ -124,8 +124,8 @@ func (dq *DeckQuery) First(ctx context.Context) (*Deck, error) {
 }
 
 // FirstX is like First, but panics if an error occurs.
-func (dq *DeckQuery) FirstX(ctx context.Context) *Deck {
-	node, err := dq.First(ctx)
+func (_q *DeckQuery) FirstX(ctx context.Context) *Deck {
+	node, err := _q.First(ctx)
 	if err != nil && !IsNotFound(err) {
 		panic(err)
 	}
@@ -134,9 +134,9 @@ func (dq *DeckQuery) FirstX(ctx context.Context) *Deck {
 
 // FirstID returns the first Deck ID from the query.
 // Returns a *NotFoundError when no Deck ID was found.
-func (dq *DeckQuery) FirstID(ctx context.Context) (id int, err error) {
+func (_q *DeckQuery) FirstID(ctx context.Context) (id int, err error) {
 	var ids []int
-	if ids, err = dq.Limit(1).IDs(setContextOp(ctx, dq.ctx, ent.OpQueryFirstID)); err != nil {
+	if ids, err = _q.Limit(1).IDs(setContextOp(ctx, _q.ctx, ent.OpQueryFirstID)); err != nil {
 		return
 	}
 	if len(ids) == 0 {
@@ -147,8 +147,8 @@ func (dq *DeckQuery) FirstID(ctx context.Context) (id int, err error) {
 }
 
 // FirstIDX is like FirstID, but panics if an error occurs.
-func (dq *DeckQuery) FirstIDX(ctx context.Context) int {
-	id, err := dq.FirstID(ctx)
+func (_q *DeckQuery) FirstIDX(ctx context.Context) int {
+	id, err := _q.FirstID(ctx)
 	if err != nil && !IsNotFound(err) {
 		panic(err)
 	}
@@ -158,8 +158,8 @@ func (dq *DeckQuery) FirstIDX(ctx context.Context) int {
 // Only returns a single Deck entity found by the query, ensuring it only returns one.
 // Returns a *NotSingularError when more than one Deck entity is found.
 // Returns a *NotFoundError when no Deck entities are found.
-func (dq *DeckQuery) Only(ctx context.Context) (*Deck, error) {
-	nodes, err := dq.Limit(2).All(setContextOp(ctx, dq.ctx, ent.OpQueryOnly))
+func (_q *DeckQuery) Only(ctx context.Context) (*Deck, error) {
+	nodes, err := _q.Limit(2).All(setContextOp(ctx, _q.ctx, ent.OpQueryOnly))
 	if err != nil {
 		return nil, err
 	}
@@ -174,8 +174,8 @@ func (dq *DeckQuery) Only(ctx context.Context) (*Deck, error) {
 }
 
 // OnlyX is like Only, but panics if an error occurs.
-func (dq *DeckQuery) OnlyX(ctx context.Context) *Deck {
-	node, err := dq.Only(ctx)
+func (_q *DeckQuery) OnlyX(ctx context.Context) *Deck {
+	node, err := _q.Only(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -185,9 +185,9 @@ func (dq *DeckQuery) OnlyX(ctx context.Context) *Deck {
 // OnlyID is like Only, but returns the only Deck ID in the query.
 // Returns a *NotSingularError when more than one Deck ID is found.
 // Returns a *NotFoundError when no entities are found.
-func (dq *DeckQuery) OnlyID(ctx context.Context) (id int, err error) {
+func (_q *DeckQuery) OnlyID(ctx context.Context) (id int, err error) {
 	var ids []int
-	if ids, err = dq.Limit(2).IDs(setContextOp(ctx, dq.ctx, ent.OpQueryOnlyID)); err != nil {
+	if ids, err = _q.Limit(2).IDs(setContextOp(ctx, _q.ctx, ent.OpQueryOnlyID)); err != nil {
 		return
 	}
 	switch len(ids) {
@@ -202,8 +202,8 @@ func (dq *DeckQuery) OnlyID(ctx context.Context) (id int, err error) {
 }
 
 // OnlyIDX is like OnlyID, but panics if an error occurs.
-func (dq *DeckQuery) OnlyIDX(ctx context.Context) int {
-	id, err := dq.OnlyID(ctx)
+func (_q *DeckQuery) OnlyIDX(ctx context.Context) int {
+	id, err := _q.OnlyID(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -211,18 +211,18 @@ func (dq *DeckQuery) OnlyIDX(ctx context.Context) int {
 }
 
 // All executes the query and returns a list of Decks.
-func (dq *DeckQuery) All(ctx context.Context) ([]*Deck, error) {
-	ctx = setContextOp(ctx, dq.ctx, ent.OpQueryAll)
-	if err := dq.prepareQuery(ctx); err != nil {
+func (_q *DeckQuery) All(ctx context.Context) ([]*Deck, error) {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryAll)
+	if err := _q.prepareQuery(ctx); err != nil {
 		return nil, err
 	}
 	qr := querierAll[[]*Deck, *DeckQuery]()
-	return withInterceptors[[]*Deck](ctx, dq, qr, dq.inters)
+	return withInterceptors[[]*Deck](ctx, _q, qr, _q.inters)
 }
 
 // AllX is like All, but panics if an error occurs.
-func (dq *DeckQuery) AllX(ctx context.Context) []*Deck {
-	nodes, err := dq.All(ctx)
+func (_q *DeckQuery) AllX(ctx context.Context) []*Deck {
+	nodes, err := _q.All(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -230,20 +230,20 @@ func (dq *DeckQuery) AllX(ctx context.Context) []*Deck {
 }
 
 // IDs executes the query and returns a list of Deck IDs.
-func (dq *DeckQuery) IDs(ctx context.Context) (ids []int, err error) {
-	if dq.ctx.Unique == nil && dq.path != nil {
-		dq.Unique(true)
+func (_q *DeckQuery) IDs(ctx context.Context) (ids []int, err error) {
+	if _q.ctx.Unique == nil && _q.path != nil {
+		_q.Unique(true)
 	}
-	ctx = setContextOp(ctx, dq.ctx, ent.OpQueryIDs)
-	if err = dq.Select(deck.FieldID).Scan(ctx, &ids); err != nil {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIDs)
+	if err = _q.Select(deck.FieldID).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
 }
 
 // IDsX is like IDs, but panics if an error occurs.
-func (dq *DeckQuery) IDsX(ctx context.Context) []int {
-	ids, err := dq.IDs(ctx)
+func (_q *DeckQuery) IDsX(ctx context.Context) []int {
+	ids, err := _q.IDs(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -251,17 +251,17 @@ func (dq *DeckQuery) IDsX(ctx context.Context) []int {
 }
 
 // Count returns the count of the given query.
-func (dq *DeckQuery) Count(ctx context.Context) (int, error) {
-	ctx = setContextOp(ctx, dq.ctx, ent.OpQueryCount)
-	if err := dq.prepareQuery(ctx); err != nil {
+func (_q *DeckQuery) Count(ctx context.Context) (int, error) {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryCount)
+	if err := _q.prepareQuery(ctx); err != nil {
 		return 0, err
 	}
-	return withInterceptors[int](ctx, dq, querierCount[*DeckQuery](), dq.inters)
+	return withInterceptors[int](ctx, _q, querierCount[*DeckQuery](), _q.inters)
 }
 
 // CountX is like Count, but panics if an error occurs.
-func (dq *DeckQuery) CountX(ctx context.Context) int {
-	count, err := dq.Count(ctx)
+func (_q *DeckQuery) CountX(ctx context.Context) int {
+	count, err := _q.Count(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -269,9 +269,9 @@ func (dq *DeckQuery) CountX(ctx context.Context) int {
 }
 
 // Exist returns true if the query has elements in the graph.
-func (dq *DeckQuery) Exist(ctx context.Context) (bool, error) {
-	ctx = setContextOp(ctx, dq.ctx, ent.OpQueryExist)
-	switch _, err := dq.FirstID(ctx); {
+func (_q *DeckQuery) Exist(ctx context.Context) (bool, error) {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryExist)
+	switch _, err := _q.FirstID(ctx); {
 	case IsNotFound(err):
 		return false, nil
 	case err != nil:
@@ -282,8 +282,8 @@ func (dq *DeckQuery) Exist(ctx context.Context) (bool, error) {
 }
 
 // ExistX is like Exist, but panics if an error occurs.
-func (dq *DeckQuery) ExistX(ctx context.Context) bool {
-	exist, err := dq.Exist(ctx)
+func (_q *DeckQuery) ExistX(ctx context.Context) bool {
+	exist, err := _q.Exist(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -292,44 +292,44 @@ func (dq *DeckQuery) ExistX(ctx context.Context) bool {
 
 // Clone returns a duplicate of the DeckQuery builder, including all associated steps. It can be
 // used to prepare common query builders and use them differently after the clone is made.
-func (dq *DeckQuery) Clone() *DeckQuery {
-	if dq == nil {
+func (_q *DeckQuery) Clone() *DeckQuery {
+	if _q == nil {
 		return nil
 	}
 	return &DeckQuery{
-		config:       dq.config,
-		ctx:          dq.ctx.Clone(),
-		order:        append([]deck.OrderOption{}, dq.order...),
-		inters:       append([]Interceptor{}, dq.inters...),
-		predicates:   append([]predicate.Deck{}, dq.predicates...),
-		withCards:    dq.withCards.Clone(),
-		withRevision: dq.withRevision.Clone(),
+		config:       _q.config,
+		ctx:          _q.ctx.Clone(),
+		order:        append([]deck.OrderOption{}, _q.order...),
+		inters:       append([]Interceptor{}, _q.inters...),
+		predicates:   append([]predicate.Deck{}, _q.predicates...),
+		withCards:    _q.withCards.Clone(),
+		withRevision: _q.withRevision.Clone(),
 		// clone intermediate query.
-		sql:  dq.sql.Clone(),
-		path: dq.path,
+		sql:  _q.sql.Clone(),
+		path: _q.path,
 	}
 }
 
 // WithCards tells the query-builder to eager-load the nodes that are connected to
 // the "cards" edge. The optional arguments are used to configure the query builder of the edge.
-func (dq *DeckQuery) WithCards(opts ...func(*CardQuery)) *DeckQuery {
-	query := (&CardClient{config: dq.config}).Query()
+func (_q *DeckQuery) WithCards(opts ...func(*CardQuery)) *DeckQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	dq.withCards = query
-	return dq
+	_q.withCards = query
+	return _q
 }
 
 // WithRevision tells the query-builder to eager-load the nodes that are connected to
 // the "revision" edge. The optional arguments are used to configure the query builder of the edge.
-func (dq *DeckQuery) WithRevision(opts ...func(*RevisionQuery)) *DeckQuery {
-	query := (&RevisionClient{config: dq.config}).Query()
+func (_q *DeckQuery) WithRevision(opts ...func(*RevisionQuery)) *DeckQuery {
+	query := (&RevisionClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	dq.withRevision = query
-	return dq
+	_q.withRevision = query
+	return _q
 }
 
 // GroupBy is used to group vertices by one or more fields/columns.
@@ -346,10 +346,10 @@ func (dq *DeckQuery) WithRevision(opts ...func(*RevisionQuery)) *DeckQuery {
 //		GroupBy(deck.FieldKey).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
-func (dq *DeckQuery) GroupBy(field string, fields ...string) *DeckGroupBy {
-	dq.ctx.Fields = append([]string{field}, fields...)
-	grbuild := &DeckGroupBy{build: dq}
-	grbuild.flds = &dq.ctx.Fields
+func (_q *DeckQuery) GroupBy(field string, fields ...string) *DeckGroupBy {
+	_q.ctx.Fields = append([]string{field}, fields...)
+	grbuild := &DeckGroupBy{build: _q}
+	grbuild.flds = &_q.ctx.Fields
 	grbuild.label = deck.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
@@ -367,104 +367,104 @@ func (dq *DeckQuery) GroupBy(field string, fields ...string) *DeckGroupBy {
 //	client.Deck.Query().
 //		Select(deck.FieldKey).
 //		Scan(ctx, &v)
-func (dq *DeckQuery) Select(fields ...string) *DeckSelect {
-	dq.ctx.Fields = append(dq.ctx.Fields, fields...)
-	sbuild := &DeckSelect{DeckQuery: dq}
+func (_q *DeckQuery) Select(fields ...string) *DeckSelect {
+	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
+	sbuild := &DeckSelect{DeckQuery: _q}
 	sbuild.label = deck.Label
-	sbuild.flds, sbuild.scan = &dq.ctx.Fields, sbuild.Scan
+	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
 
 // Aggregate returns a DeckSelect configured with the given aggregations.
-func (dq *DeckQuery) Aggregate(fns ...AggregateFunc) *DeckSelect {
-	return dq.Select().Aggregate(fns...)
+func (_q *DeckQuery) Aggregate(fns ...AggregateFunc) *DeckSelect {
+	return _q.Select().Aggregate(fns...)
 }
 
-func (dq *DeckQuery) prepareQuery(ctx context.Context) error {
-	for _, inter := range dq.inters {
+func (_q *DeckQuery) prepareQuery(ctx context.Context) error {
+	for _, inter := range _q.inters {
 		if inter == nil {
 			return fmt.Errorf("ent: uninitialized interceptor (forgotten import ent/runtime?)")
 		}
 		if trv, ok := inter.(Traverser); ok {
-			if err := trv.Traverse(ctx, dq); err != nil {
+			if err := trv.Traverse(ctx, _q); err != nil {
 				return err
 			}
 		}
 	}
-	for _, f := range dq.ctx.Fields {
+	for _, f := range _q.ctx.Fields {
 		if !deck.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
-	if dq.path != nil {
-		prev, err := dq.path(ctx)
+	if _q.path != nil {
+		prev, err := _q.path(ctx)
 		if err != nil {
 			return err
 		}
-		dq.sql = prev
+		_q.sql = prev
 	}
 	return nil
 }
 
-func (dq *DeckQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Deck, error) {
+func (_q *DeckQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*Deck, error) {
 	var (
 		nodes       = []*Deck{}
-		_spec       = dq.querySpec()
+		_spec       = _q.querySpec()
 		loadedTypes = [2]bool{
-			dq.withCards != nil,
-			dq.withRevision != nil,
+			_q.withCards != nil,
+			_q.withRevision != nil,
 		}
 	)
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*Deck).scanValues(nil, columns)
 	}
 	_spec.Assign = func(columns []string, values []any) error {
-		node := &Deck{config: dq.config}
+		node := &Deck{config: _q.config}
 		nodes = append(nodes, node)
 		node.Edges.loadedTypes = loadedTypes
 		return node.assignValues(columns, values)
 	}
-	if len(dq.modifiers) > 0 {
-		_spec.Modifiers = dq.modifiers
+	if len(_q.modifiers) > 0 {
+		_spec.Modifiers = _q.modifiers
 	}
 	for i := range hooks {
 		hooks[i](ctx, _spec)
 	}
-	if err := sqlgraph.QueryNodes(ctx, dq.driver, _spec); err != nil {
+	if err := sqlgraph.QueryNodes(ctx, _q.driver, _spec); err != nil {
 		return nil, err
 	}
 	if len(nodes) == 0 {
 		return nodes, nil
 	}
-	if query := dq.withCards; query != nil {
-		if err := dq.loadCards(ctx, query, nodes,
+	if query := _q.withCards; query != nil {
+		if err := _q.loadCards(ctx, query, nodes,
 			func(n *Deck) { n.Edges.Cards = []*Card{} },
 			func(n *Deck, e *Card) { n.Edges.Cards = append(n.Edges.Cards, e) }); err != nil {
 			return nil, err
 		}
 	}
-	if query := dq.withRevision; query != nil {
-		if err := dq.loadRevision(ctx, query, nodes, nil,
+	if query := _q.withRevision; query != nil {
+		if err := _q.loadRevision(ctx, query, nodes, nil,
 			func(n *Deck, e *Revision) { n.Edges.Revision = e }); err != nil {
 			return nil, err
 		}
 	}
-	for name, query := range dq.withNamedCards {
-		if err := dq.loadCards(ctx, query, nodes,
+	for name, query := range _q.withNamedCards {
+		if err := _q.loadCards(ctx, query, nodes,
 			func(n *Deck) { n.appendNamedCards(name) },
 			func(n *Deck, e *Card) { n.appendNamedCards(name, e) }); err != nil {
 			return nil, err
 		}
 	}
-	for i := range dq.loadTotal {
-		if err := dq.loadTotal[i](ctx, nodes); err != nil {
+	for i := range _q.loadTotal {
+		if err := _q.loadTotal[i](ctx, nodes); err != nil {
 			return nil, err
 		}
 	}
 	return nodes, nil
 }
 
-func (dq *DeckQuery) loadCards(ctx context.Context, query *CardQuery, nodes []*Deck, init func(*Deck), assign func(*Deck, *Card)) error {
+func (_q *DeckQuery) loadCards(ctx context.Context, query *CardQuery, nodes []*Deck, init func(*Deck), assign func(*Deck, *Card)) error {
 	fks := make([]driver.Value, 0, len(nodes))
 	nodeids := make(map[int]*Deck)
 	for i := range nodes {
@@ -494,7 +494,7 @@ func (dq *DeckQuery) loadCards(ctx context.Context, query *CardQuery, nodes []*D
 	}
 	return nil
 }
-func (dq *DeckQuery) loadRevision(ctx context.Context, query *RevisionQuery, nodes []*Deck, init func(*Deck), assign func(*Deck, *Revision)) error {
+func (_q *DeckQuery) loadRevision(ctx context.Context, query *RevisionQuery, nodes []*Deck, init func(*Deck), assign func(*Deck, *Revision)) error {
 	ids := make([]int, 0, len(nodes))
 	nodeids := make(map[int][]*Deck)
 	for i := range nodes {
@@ -524,27 +524,27 @@ func (dq *DeckQuery) loadRevision(ctx context.Context, query *RevisionQuery, nod
 	return nil
 }
 
-func (dq *DeckQuery) sqlCount(ctx context.Context) (int, error) {
-	_spec := dq.querySpec()
-	if len(dq.modifiers) > 0 {
-		_spec.Modifiers = dq.modifiers
+func (_q *DeckQuery) sqlCount(ctx context.Context) (int, error) {
+	_spec := _q.querySpec()
+	if len(_q.modifiers) > 0 {
+		_spec.Modifiers = _q.modifiers
 	}
-	_spec.Node.Columns = dq.ctx.Fields
-	if len(dq.ctx.Fields) > 0 {
-		_spec.Unique = dq.ctx.Unique != nil && *dq.ctx.Unique
+	_spec.Node.Columns = _q.ctx.Fields
+	if len(_q.ctx.Fields) > 0 {
+		_spec.Unique = _q.ctx.Unique != nil && *_q.ctx.Unique
 	}
-	return sqlgraph.CountNodes(ctx, dq.driver, _spec)
+	return sqlgraph.CountNodes(ctx, _q.driver, _spec)
 }
 
-func (dq *DeckQuery) querySpec() *sqlgraph.QuerySpec {
+func (_q *DeckQuery) querySpec() *sqlgraph.QuerySpec {
 	_spec := sqlgraph.NewQuerySpec(deck.Table, deck.Columns, sqlgraph.NewFieldSpec(deck.FieldID, field.TypeInt))
-	_spec.From = dq.sql
-	if unique := dq.ctx.Unique; unique != nil {
+	_spec.From = _q.sql
+	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
-	} else if dq.path != nil {
+	} else if _q.path != nil {
 		_spec.Unique = true
 	}
-	if fields := dq.ctx.Fields; len(fields) > 0 {
+	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, deck.FieldID)
 		for i := range fields {
@@ -552,24 +552,24 @@ func (dq *DeckQuery) querySpec() *sqlgraph.QuerySpec {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
-		if dq.withRevision != nil {
+		if _q.withRevision != nil {
 			_spec.Node.AddColumnOnce(deck.FieldRevisionID)
 		}
 	}
-	if ps := dq.predicates; len(ps) > 0 {
+	if ps := _q.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if limit := dq.ctx.Limit; limit != nil {
+	if limit := _q.ctx.Limit; limit != nil {
 		_spec.Limit = *limit
 	}
-	if offset := dq.ctx.Offset; offset != nil {
+	if offset := _q.ctx.Offset; offset != nil {
 		_spec.Offset = *offset
 	}
-	if ps := dq.order; len(ps) > 0 {
+	if ps := _q.order; len(ps) > 0 {
 		_spec.Order = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
@@ -579,33 +579,33 @@ func (dq *DeckQuery) querySpec() *sqlgraph.QuerySpec {
 	return _spec
 }
 
-func (dq *DeckQuery) sqlQuery(ctx context.Context) *sql.Selector {
-	builder := sql.Dialect(dq.driver.Dialect())
+func (_q *DeckQuery) sqlQuery(ctx context.Context) *sql.Selector {
+	builder := sql.Dialect(_q.driver.Dialect())
 	t1 := builder.Table(deck.Table)
-	columns := dq.ctx.Fields
+	columns := _q.ctx.Fields
 	if len(columns) == 0 {
 		columns = deck.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
-	if dq.sql != nil {
-		selector = dq.sql
+	if _q.sql != nil {
+		selector = _q.sql
 		selector.Select(selector.Columns(columns...)...)
 	}
-	if dq.ctx.Unique != nil && *dq.ctx.Unique {
+	if _q.ctx.Unique != nil && *_q.ctx.Unique {
 		selector.Distinct()
 	}
-	for _, p := range dq.predicates {
+	for _, p := range _q.predicates {
 		p(selector)
 	}
-	for _, p := range dq.order {
+	for _, p := range _q.order {
 		p(selector)
 	}
-	if offset := dq.ctx.Offset; offset != nil {
+	if offset := _q.ctx.Offset; offset != nil {
 		// limit is mandatory for offset clause. We start
 		// with default value, and override it below if needed.
 		selector.Offset(*offset).Limit(math.MaxInt32)
 	}
-	if limit := dq.ctx.Limit; limit != nil {
+	if limit := _q.ctx.Limit; limit != nil {
 		selector.Limit(*limit)
 	}
 	return selector
@@ -613,16 +613,16 @@ func (dq *DeckQuery) sqlQuery(ctx context.Context) *sql.Selector {
 
 // WithNamedCards tells the query-builder to eager-load the nodes that are connected to the "cards"
 // edge with the given name. The optional arguments are used to configure the query builder of the edge.
-func (dq *DeckQuery) WithNamedCards(name string, opts ...func(*CardQuery)) *DeckQuery {
-	query := (&CardClient{config: dq.config}).Query()
+func (_q *DeckQuery) WithNamedCards(name string, opts ...func(*CardQuery)) *DeckQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	if dq.withNamedCards == nil {
-		dq.withNamedCards = make(map[string]*CardQuery)
+	if _q.withNamedCards == nil {
+		_q.withNamedCards = make(map[string]*CardQuery)
 	}
-	dq.withNamedCards[name] = query
-	return dq
+	_q.withNamedCards[name] = query
+	return _q
 }
 
 // DeckGroupBy is the group-by builder for Deck entities.
@@ -632,41 +632,41 @@ type DeckGroupBy struct {
 }
 
 // Aggregate adds the given aggregation functions to the group-by query.
-func (dgb *DeckGroupBy) Aggregate(fns ...AggregateFunc) *DeckGroupBy {
-	dgb.fns = append(dgb.fns, fns...)
-	return dgb
+func (_g *DeckGroupBy) Aggregate(fns ...AggregateFunc) *DeckGroupBy {
+	_g.fns = append(_g.fns, fns...)
+	return _g
 }
 
 // Scan applies the selector query and scans the result into the given value.
-func (dgb *DeckGroupBy) Scan(ctx context.Context, v any) error {
-	ctx = setContextOp(ctx, dgb.build.ctx, ent.OpQueryGroupBy)
-	if err := dgb.build.prepareQuery(ctx); err != nil {
+func (_g *DeckGroupBy) Scan(ctx context.Context, v any) error {
+	ctx = setContextOp(ctx, _g.build.ctx, ent.OpQueryGroupBy)
+	if err := _g.build.prepareQuery(ctx); err != nil {
 		return err
 	}
-	return scanWithInterceptors[*DeckQuery, *DeckGroupBy](ctx, dgb.build, dgb, dgb.build.inters, v)
+	return scanWithInterceptors[*DeckQuery, *DeckGroupBy](ctx, _g.build, _g, _g.build.inters, v)
 }
 
-func (dgb *DeckGroupBy) sqlScan(ctx context.Context, root *DeckQuery, v any) error {
+func (_g *DeckGroupBy) sqlScan(ctx context.Context, root *DeckQuery, v any) error {
 	selector := root.sqlQuery(ctx).Select()
-	aggregation := make([]string, 0, len(dgb.fns))
-	for _, fn := range dgb.fns {
+	aggregation := make([]string, 0, len(_g.fns))
+	for _, fn := range _g.fns {
 		aggregation = append(aggregation, fn(selector))
 	}
 	if len(selector.SelectedColumns()) == 0 {
-		columns := make([]string, 0, len(*dgb.flds)+len(dgb.fns))
-		for _, f := range *dgb.flds {
+		columns := make([]string, 0, len(*_g.flds)+len(_g.fns))
+		for _, f := range *_g.flds {
 			columns = append(columns, selector.C(f))
 		}
 		columns = append(columns, aggregation...)
 		selector.Select(columns...)
 	}
-	selector.GroupBy(selector.Columns(*dgb.flds...)...)
+	selector.GroupBy(selector.Columns(*_g.flds...)...)
 	if err := selector.Err(); err != nil {
 		return err
 	}
 	rows := &sql.Rows{}
 	query, args := selector.Query()
-	if err := dgb.build.driver.Query(ctx, query, args, rows); err != nil {
+	if err := _g.build.driver.Query(ctx, query, args, rows); err != nil {
 		return err
 	}
 	defer rows.Close()
@@ -680,27 +680,27 @@ type DeckSelect struct {
 }
 
 // Aggregate adds the given aggregation functions to the selector query.
-func (ds *DeckSelect) Aggregate(fns ...AggregateFunc) *DeckSelect {
-	ds.fns = append(ds.fns, fns...)
-	return ds
+func (_s *DeckSelect) Aggregate(fns ...AggregateFunc) *DeckSelect {
+	_s.fns = append(_s.fns, fns...)
+	return _s
 }
 
 // Scan applies the selector query and scans the result into the given value.
-func (ds *DeckSelect) Scan(ctx context.Context, v any) error {
-	ctx = setContextOp(ctx, ds.ctx, ent.OpQuerySelect)
-	if err := ds.prepareQuery(ctx); err != nil {
+func (_s *DeckSelect) Scan(ctx context.Context, v any) error {
+	ctx = setContextOp(ctx, _s.ctx, ent.OpQuerySelect)
+	if err := _s.prepareQuery(ctx); err != nil {
 		return err
 	}
-	return scanWithInterceptors[*DeckQuery, *DeckSelect](ctx, ds.DeckQuery, ds, ds.inters, v)
+	return scanWithInterceptors[*DeckQuery, *DeckSelect](ctx, _s.DeckQuery, _s, _s.inters, v)
 }
 
-func (ds *DeckSelect) sqlScan(ctx context.Context, root *DeckQuery, v any) error {
+func (_s *DeckSelect) sqlScan(ctx context.Context, root *DeckQuery, v any) error {
 	selector := root.sqlQuery(ctx)
-	aggregation := make([]string, 0, len(ds.fns))
-	for _, fn := range ds.fns {
+	aggregation := make([]string, 0, len(_s.fns))
+	for _, fn := range _s.fns {
 		aggregation = append(aggregation, fn(selector))
 	}
-	switch n := len(*ds.selector.flds); {
+	switch n := len(*_s.selector.flds); {
 	case n == 0 && len(aggregation) > 0:
 		selector.Select(aggregation...)
 	case n != 0 && len(aggregation) > 0:
@@ -708,7 +708,7 @@ func (ds *DeckSelect) sqlScan(ctx context.Context, root *DeckQuery, v any) error
 	}
 	rows := &sql.Rows{}
 	query, args := selector.Query()
-	if err := ds.driver.Query(ctx, query, args, rows); err != nil {
+	if err := _s.driver.Query(ctx, query, args, rows); err != nil {
 		return err
 	}
 	defer rows.Close()

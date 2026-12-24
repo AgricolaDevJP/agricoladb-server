@@ -68,7 +68,7 @@ func (*CardSpecialColor) scanValues(columns []string) ([]any, error) {
 
 // assignValues assigns the values that were returned from sql.Rows (after scanning)
 // to the CardSpecialColor fields.
-func (csc *CardSpecialColor) assignValues(columns []string, values []any) error {
+func (_m *CardSpecialColor) assignValues(columns []string, values []any) error {
 	if m, n := len(values), len(columns); m < n {
 		return fmt.Errorf("mismatch number of scan values: %d != %d", m, n)
 	}
@@ -79,27 +79,27 @@ func (csc *CardSpecialColor) assignValues(columns []string, values []any) error 
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
-			csc.ID = int(value.Int64)
+			_m.ID = int(value.Int64)
 		case cardspecialcolor.FieldKey:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field key", values[i])
 			} else if value.Valid {
-				csc.Key = value.String
+				_m.Key = value.String
 			}
 		case cardspecialcolor.FieldNameJa:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_ja", values[i])
 			} else if value.Valid {
-				csc.NameJa = value.String
+				_m.NameJa = value.String
 			}
 		case cardspecialcolor.FieldNameEn:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_en", values[i])
 			} else if value.Valid {
-				csc.NameEn = value.String
+				_m.NameEn = value.String
 			}
 		default:
-			csc.selectValues.Set(columns[i], values[i])
+			_m.selectValues.Set(columns[i], values[i])
 		}
 	}
 	return nil
@@ -107,71 +107,71 @@ func (csc *CardSpecialColor) assignValues(columns []string, values []any) error 
 
 // Value returns the ent.Value that was dynamically selected and assigned to the CardSpecialColor.
 // This includes values selected through modifiers, order, etc.
-func (csc *CardSpecialColor) Value(name string) (ent.Value, error) {
-	return csc.selectValues.Get(name)
+func (_m *CardSpecialColor) Value(name string) (ent.Value, error) {
+	return _m.selectValues.Get(name)
 }
 
 // QueryCards queries the "cards" edge of the CardSpecialColor entity.
-func (csc *CardSpecialColor) QueryCards() *CardQuery {
-	return NewCardSpecialColorClient(csc.config).QueryCards(csc)
+func (_m *CardSpecialColor) QueryCards() *CardQuery {
+	return NewCardSpecialColorClient(_m.config).QueryCards(_m)
 }
 
 // Update returns a builder for updating this CardSpecialColor.
 // Note that you need to call CardSpecialColor.Unwrap() before calling this method if this CardSpecialColor
 // was returned from a transaction, and the transaction was committed or rolled back.
-func (csc *CardSpecialColor) Update() *CardSpecialColorUpdateOne {
-	return NewCardSpecialColorClient(csc.config).UpdateOne(csc)
+func (_m *CardSpecialColor) Update() *CardSpecialColorUpdateOne {
+	return NewCardSpecialColorClient(_m.config).UpdateOne(_m)
 }
 
 // Unwrap unwraps the CardSpecialColor entity that was returned from a transaction after it was closed,
 // so that all future queries will be executed through the driver which created the transaction.
-func (csc *CardSpecialColor) Unwrap() *CardSpecialColor {
-	_tx, ok := csc.config.driver.(*txDriver)
+func (_m *CardSpecialColor) Unwrap() *CardSpecialColor {
+	_tx, ok := _m.config.driver.(*txDriver)
 	if !ok {
 		panic("ent: CardSpecialColor is not a transactional entity")
 	}
-	csc.config.driver = _tx.drv
-	return csc
+	_m.config.driver = _tx.drv
+	return _m
 }
 
 // String implements the fmt.Stringer.
-func (csc *CardSpecialColor) String() string {
+func (_m *CardSpecialColor) String() string {
 	var builder strings.Builder
 	builder.WriteString("CardSpecialColor(")
-	builder.WriteString(fmt.Sprintf("id=%v, ", csc.ID))
+	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("key=")
-	builder.WriteString(csc.Key)
+	builder.WriteString(_m.Key)
 	builder.WriteString(", ")
 	builder.WriteString("name_ja=")
-	builder.WriteString(csc.NameJa)
+	builder.WriteString(_m.NameJa)
 	builder.WriteString(", ")
 	builder.WriteString("name_en=")
-	builder.WriteString(csc.NameEn)
+	builder.WriteString(_m.NameEn)
 	builder.WriteByte(')')
 	return builder.String()
 }
 
 // NamedCards returns the Cards named value or an error if the edge was not
 // loaded in eager-loading with this name.
-func (csc *CardSpecialColor) NamedCards(name string) ([]*Card, error) {
-	if csc.Edges.namedCards == nil {
+func (_m *CardSpecialColor) NamedCards(name string) ([]*Card, error) {
+	if _m.Edges.namedCards == nil {
 		return nil, &NotLoadedError{edge: name}
 	}
-	nodes, ok := csc.Edges.namedCards[name]
+	nodes, ok := _m.Edges.namedCards[name]
 	if !ok {
 		return nil, &NotLoadedError{edge: name}
 	}
 	return nodes, nil
 }
 
-func (csc *CardSpecialColor) appendNamedCards(name string, edges ...*Card) {
-	if csc.Edges.namedCards == nil {
-		csc.Edges.namedCards = make(map[string][]*Card)
+func (_m *CardSpecialColor) appendNamedCards(name string, edges ...*Card) {
+	if _m.Edges.namedCards == nil {
+		_m.Edges.namedCards = make(map[string][]*Card)
 	}
 	if len(edges) == 0 {
-		csc.Edges.namedCards[name] = []*Card{}
+		_m.Edges.namedCards[name] = []*Card{}
 	} else {
-		csc.Edges.namedCards[name] = append(csc.Edges.namedCards[name], edges...)
+		_m.Edges.namedCards[name] = append(_m.Edges.namedCards[name], edges...)
 	}
 }
 

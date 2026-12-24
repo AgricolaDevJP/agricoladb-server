@@ -45,7 +45,9 @@ func main() {
 		slog.Error("failed opening connection to sqlite", slog.Any("error", err))
 		os.Exit(1)
 	}
-	defer client.Close()
+	defer func() {
+		_ = client.Close()
+	}()
 
 	router := chi.NewRouter()
 	s := &server.Server{

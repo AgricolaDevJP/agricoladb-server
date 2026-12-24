@@ -84,22 +84,18 @@ type CardSpecialColor implements Node {
     Returns the elements in the list that come after the specified cursor.
     """
     after: Cursor
-
     """
     Returns the first _n_ elements from the list.
     """
     first: Int
-
     """
     Returns the elements in the list that come before the specified cursor.
     """
     before: Cursor
-
     """
     Returns the last _n_ elements from the list.
     """
     last: Int
-
     """
     Filtering options for Cards returned from the connection.
     """
@@ -193,22 +189,18 @@ type CardType implements Node {
     Returns the elements in the list that come after the specified cursor.
     """
     after: Cursor
-
     """
     Returns the first _n_ elements from the list.
     """
     first: Int
-
     """
     Returns the elements in the list that come before the specified cursor.
     """
     before: Cursor
-
     """
     Returns the last _n_ elements from the list.
     """
     last: Int
-
     """
     Filtering options for Cards returned from the connection.
     """
@@ -689,22 +681,18 @@ type Deck implements Node {
     Returns the elements in the list that come after the specified cursor.
     """
     after: Cursor
-
     """
     Returns the first _n_ elements from the list.
     """
     first: Int
-
     """
     Returns the elements in the list that come before the specified cursor.
     """
     before: Cursor
-
     """
     Returns the last _n_ elements from the list.
     """
     last: Int
-
     """
     Filtering options for Cards returned from the connection.
     """
@@ -858,22 +846,18 @@ type Product implements Node {
     Returns the elements in the list that come after the specified cursor.
     """
     after: Cursor
-
     """
     Returns the first _n_ elements from the list.
     """
     first: Int
-
     """
     Returns the elements in the list that come before the specified cursor.
     """
     before: Cursor
-
     """
     Returns the last _n_ elements from the list.
     """
     last: Int
-
     """
     Filtering options for Cards returned from the connection.
     """
@@ -996,22 +980,18 @@ type Query {
     Returns the elements in the list that come after the specified cursor.
     """
     after: Cursor
-
     """
     Returns the first _n_ elements from the list.
     """
     first: Int
-
     """
     Returns the elements in the list that come before the specified cursor.
     """
     before: Cursor
-
     """
     Returns the last _n_ elements from the list.
     """
     last: Int
-
     """
     Filtering options for Cards returned from the connection.
     """
@@ -1033,22 +1013,18 @@ type Revision implements Node {
     Returns the elements in the list that come after the specified cursor.
     """
     after: Cursor
-
     """
     Returns the first _n_ elements from the list.
     """
     first: Int
-
     """
     Returns the elements in the list that come before the specified cursor.
     """
     before: Cursor
-
     """
     Returns the last _n_ elements from the list.
     """
     last: Int
-
     """
     Filtering options for Cards returned from the connection.
     """

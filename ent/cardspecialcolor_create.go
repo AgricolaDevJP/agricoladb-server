@@ -23,73 +23,73 @@ type CardSpecialColorCreate struct {
 }
 
 // SetKey sets the "key" field.
-func (cscc *CardSpecialColorCreate) SetKey(s string) *CardSpecialColorCreate {
-	cscc.mutation.SetKey(s)
-	return cscc
+func (_c *CardSpecialColorCreate) SetKey(v string) *CardSpecialColorCreate {
+	_c.mutation.SetKey(v)
+	return _c
 }
 
 // SetNameJa sets the "name_ja" field.
-func (cscc *CardSpecialColorCreate) SetNameJa(s string) *CardSpecialColorCreate {
-	cscc.mutation.SetNameJa(s)
-	return cscc
+func (_c *CardSpecialColorCreate) SetNameJa(v string) *CardSpecialColorCreate {
+	_c.mutation.SetNameJa(v)
+	return _c
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (cscc *CardSpecialColorCreate) SetNillableNameJa(s *string) *CardSpecialColorCreate {
-	if s != nil {
-		cscc.SetNameJa(*s)
+func (_c *CardSpecialColorCreate) SetNillableNameJa(v *string) *CardSpecialColorCreate {
+	if v != nil {
+		_c.SetNameJa(*v)
 	}
-	return cscc
+	return _c
 }
 
 // SetNameEn sets the "name_en" field.
-func (cscc *CardSpecialColorCreate) SetNameEn(s string) *CardSpecialColorCreate {
-	cscc.mutation.SetNameEn(s)
-	return cscc
+func (_c *CardSpecialColorCreate) SetNameEn(v string) *CardSpecialColorCreate {
+	_c.mutation.SetNameEn(v)
+	return _c
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (cscc *CardSpecialColorCreate) SetNillableNameEn(s *string) *CardSpecialColorCreate {
-	if s != nil {
-		cscc.SetNameEn(*s)
+func (_c *CardSpecialColorCreate) SetNillableNameEn(v *string) *CardSpecialColorCreate {
+	if v != nil {
+		_c.SetNameEn(*v)
 	}
-	return cscc
+	return _c
 }
 
 // SetID sets the "id" field.
-func (cscc *CardSpecialColorCreate) SetID(i int) *CardSpecialColorCreate {
-	cscc.mutation.SetID(i)
-	return cscc
+func (_c *CardSpecialColorCreate) SetID(v int) *CardSpecialColorCreate {
+	_c.mutation.SetID(v)
+	return _c
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (cscc *CardSpecialColorCreate) AddCardIDs(ids ...int) *CardSpecialColorCreate {
-	cscc.mutation.AddCardIDs(ids...)
-	return cscc
+func (_c *CardSpecialColorCreate) AddCardIDs(ids ...int) *CardSpecialColorCreate {
+	_c.mutation.AddCardIDs(ids...)
+	return _c
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (cscc *CardSpecialColorCreate) AddCards(c ...*Card) *CardSpecialColorCreate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_c *CardSpecialColorCreate) AddCards(v ...*Card) *CardSpecialColorCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cscc.AddCardIDs(ids...)
+	return _c.AddCardIDs(ids...)
 }
 
 // Mutation returns the CardSpecialColorMutation object of the builder.
-func (cscc *CardSpecialColorCreate) Mutation() *CardSpecialColorMutation {
-	return cscc.mutation
+func (_c *CardSpecialColorCreate) Mutation() *CardSpecialColorMutation {
+	return _c.mutation
 }
 
 // Save creates the CardSpecialColor in the database.
-func (cscc *CardSpecialColorCreate) Save(ctx context.Context) (*CardSpecialColor, error) {
-	return withHooks(ctx, cscc.sqlSave, cscc.mutation, cscc.hooks)
+func (_c *CardSpecialColorCreate) Save(ctx context.Context) (*CardSpecialColor, error) {
+	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
 // SaveX calls Save and panics if Save returns an error.
-func (cscc *CardSpecialColorCreate) SaveX(ctx context.Context) *CardSpecialColor {
-	v, err := cscc.Save(ctx)
+func (_c *CardSpecialColorCreate) SaveX(ctx context.Context) *CardSpecialColor {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -97,24 +97,24 @@ func (cscc *CardSpecialColorCreate) SaveX(ctx context.Context) *CardSpecialColor
 }
 
 // Exec executes the query.
-func (cscc *CardSpecialColorCreate) Exec(ctx context.Context) error {
-	_, err := cscc.Save(ctx)
+func (_c *CardSpecialColorCreate) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cscc *CardSpecialColorCreate) ExecX(ctx context.Context) {
-	if err := cscc.Exec(ctx); err != nil {
+func (_c *CardSpecialColorCreate) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (cscc *CardSpecialColorCreate) check() error {
-	if _, ok := cscc.mutation.Key(); !ok {
+func (_c *CardSpecialColorCreate) check() error {
+	if _, ok := _c.mutation.Key(); !ok {
 		return &ValidationError{Name: "key", err: errors.New(`ent: missing required field "CardSpecialColor.key"`)}
 	}
-	if v, ok := cscc.mutation.Key(); ok {
+	if v, ok := _c.mutation.Key(); ok {
 		if err := cardspecialcolor.KeyValidator(v); err != nil {
 			return &ValidationError{Name: "key", err: fmt.Errorf(`ent: validator failed for field "CardSpecialColor.key": %w`, err)}
 		}
@@ -122,12 +122,12 @@ func (cscc *CardSpecialColorCreate) check() error {
 	return nil
 }
 
-func (cscc *CardSpecialColorCreate) sqlSave(ctx context.Context) (*CardSpecialColor, error) {
-	if err := cscc.check(); err != nil {
+func (_c *CardSpecialColorCreate) sqlSave(ctx context.Context) (*CardSpecialColor, error) {
+	if err := _c.check(); err != nil {
 		return nil, err
 	}
-	_node, _spec := cscc.createSpec()
-	if err := sqlgraph.CreateNode(ctx, cscc.driver, _spec); err != nil {
+	_node, _spec := _c.createSpec()
+	if err := sqlgraph.CreateNode(ctx, _c.driver, _spec); err != nil {
 		if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -137,34 +137,34 @@ func (cscc *CardSpecialColorCreate) sqlSave(ctx context.Context) (*CardSpecialCo
 		id := _spec.ID.Value.(int64)
 		_node.ID = int(id)
 	}
-	cscc.mutation.id = &_node.ID
-	cscc.mutation.done = true
+	_c.mutation.id = &_node.ID
+	_c.mutation.done = true
 	return _node, nil
 }
 
-func (cscc *CardSpecialColorCreate) createSpec() (*CardSpecialColor, *sqlgraph.CreateSpec) {
+func (_c *CardSpecialColorCreate) createSpec() (*CardSpecialColor, *sqlgraph.CreateSpec) {
 	var (
-		_node = &CardSpecialColor{config: cscc.config}
+		_node = &CardSpecialColor{config: _c.config}
 		_spec = sqlgraph.NewCreateSpec(cardspecialcolor.Table, sqlgraph.NewFieldSpec(cardspecialcolor.FieldID, field.TypeInt))
 	)
-	_spec.OnConflict = cscc.conflict
-	if id, ok := cscc.mutation.ID(); ok {
+	_spec.OnConflict = _c.conflict
+	if id, ok := _c.mutation.ID(); ok {
 		_node.ID = id
 		_spec.ID.Value = id
 	}
-	if value, ok := cscc.mutation.Key(); ok {
+	if value, ok := _c.mutation.Key(); ok {
 		_spec.SetField(cardspecialcolor.FieldKey, field.TypeString, value)
 		_node.Key = value
 	}
-	if value, ok := cscc.mutation.NameJa(); ok {
+	if value, ok := _c.mutation.NameJa(); ok {
 		_spec.SetField(cardspecialcolor.FieldNameJa, field.TypeString, value)
 		_node.NameJa = value
 	}
-	if value, ok := cscc.mutation.NameEn(); ok {
+	if value, ok := _c.mutation.NameEn(); ok {
 		_spec.SetField(cardspecialcolor.FieldNameEn, field.TypeString, value)
 		_node.NameEn = value
 	}
-	if nodes := cscc.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -199,10 +199,10 @@ func (cscc *CardSpecialColorCreate) createSpec() (*CardSpecialColor, *sqlgraph.C
 //			SetKey(v+v).
 //		}).
 //		Exec(ctx)
-func (cscc *CardSpecialColorCreate) OnConflict(opts ...sql.ConflictOption) *CardSpecialColorUpsertOne {
-	cscc.conflict = opts
+func (_c *CardSpecialColorCreate) OnConflict(opts ...sql.ConflictOption) *CardSpecialColorUpsertOne {
+	_c.conflict = opts
 	return &CardSpecialColorUpsertOne{
-		create: cscc,
+		create: _c,
 	}
 }
 
@@ -212,10 +212,10 @@ func (cscc *CardSpecialColorCreate) OnConflict(opts ...sql.ConflictOption) *Card
 //	client.CardSpecialColor.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (cscc *CardSpecialColorCreate) OnConflictColumns(columns ...string) *CardSpecialColorUpsertOne {
-	cscc.conflict = append(cscc.conflict, sql.ConflictColumns(columns...))
+func (_c *CardSpecialColorCreate) OnConflictColumns(columns ...string) *CardSpecialColorUpsertOne {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &CardSpecialColorUpsertOne{
-		create: cscc,
+		create: _c,
 	}
 }
 
@@ -403,16 +403,16 @@ type CardSpecialColorCreateBulk struct {
 }
 
 // Save creates the CardSpecialColor entities in the database.
-func (csccb *CardSpecialColorCreateBulk) Save(ctx context.Context) ([]*CardSpecialColor, error) {
-	if csccb.err != nil {
-		return nil, csccb.err
+func (_c *CardSpecialColorCreateBulk) Save(ctx context.Context) ([]*CardSpecialColor, error) {
+	if _c.err != nil {
+		return nil, _c.err
 	}
-	specs := make([]*sqlgraph.CreateSpec, len(csccb.builders))
-	nodes := make([]*CardSpecialColor, len(csccb.builders))
-	mutators := make([]Mutator, len(csccb.builders))
-	for i := range csccb.builders {
+	specs := make([]*sqlgraph.CreateSpec, len(_c.builders))
+	nodes := make([]*CardSpecialColor, len(_c.builders))
+	mutators := make([]Mutator, len(_c.builders))
+	for i := range _c.builders {
 		func(i int, root context.Context) {
-			builder := csccb.builders[i]
+			builder := _c.builders[i]
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
 				mutation, ok := m.(*CardSpecialColorMutation)
 				if !ok {
@@ -425,12 +425,12 @@ func (csccb *CardSpecialColorCreateBulk) Save(ctx context.Context) ([]*CardSpeci
 				var err error
 				nodes[i], specs[i] = builder.createSpec()
 				if i < len(mutators)-1 {
-					_, err = mutators[i+1].Mutate(root, csccb.builders[i+1].mutation)
+					_, err = mutators[i+1].Mutate(root, _c.builders[i+1].mutation)
 				} else {
 					spec := &sqlgraph.BatchCreateSpec{Nodes: specs}
-					spec.OnConflict = csccb.conflict
+					spec.OnConflict = _c.conflict
 					// Invoke the actual operation on the latest mutation in the chain.
-					if err = sqlgraph.BatchCreate(ctx, csccb.driver, spec); err != nil {
+					if err = sqlgraph.BatchCreate(ctx, _c.driver, spec); err != nil {
 						if sqlgraph.IsConstraintError(err) {
 							err = &ConstraintError{msg: err.Error(), wrap: err}
 						}
@@ -454,7 +454,7 @@ func (csccb *CardSpecialColorCreateBulk) Save(ctx context.Context) ([]*CardSpeci
 		}(i, ctx)
 	}
 	if len(mutators) > 0 {
-		if _, err := mutators[0].Mutate(ctx, csccb.builders[0].mutation); err != nil {
+		if _, err := mutators[0].Mutate(ctx, _c.builders[0].mutation); err != nil {
 			return nil, err
 		}
 	}
@@ -462,8 +462,8 @@ func (csccb *CardSpecialColorCreateBulk) Save(ctx context.Context) ([]*CardSpeci
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (csccb *CardSpecialColorCreateBulk) SaveX(ctx context.Context) []*CardSpecialColor {
-	v, err := csccb.Save(ctx)
+func (_c *CardSpecialColorCreateBulk) SaveX(ctx context.Context) []*CardSpecialColor {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -471,14 +471,14 @@ func (csccb *CardSpecialColorCreateBulk) SaveX(ctx context.Context) []*CardSpeci
 }
 
 // Exec executes the query.
-func (csccb *CardSpecialColorCreateBulk) Exec(ctx context.Context) error {
-	_, err := csccb.Save(ctx)
+func (_c *CardSpecialColorCreateBulk) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (csccb *CardSpecialColorCreateBulk) ExecX(ctx context.Context) {
-	if err := csccb.Exec(ctx); err != nil {
+func (_c *CardSpecialColorCreateBulk) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
@@ -498,10 +498,10 @@ func (csccb *CardSpecialColorCreateBulk) ExecX(ctx context.Context) {
 //			SetKey(v+v).
 //		}).
 //		Exec(ctx)
-func (csccb *CardSpecialColorCreateBulk) OnConflict(opts ...sql.ConflictOption) *CardSpecialColorUpsertBulk {
-	csccb.conflict = opts
+func (_c *CardSpecialColorCreateBulk) OnConflict(opts ...sql.ConflictOption) *CardSpecialColorUpsertBulk {
+	_c.conflict = opts
 	return &CardSpecialColorUpsertBulk{
-		create: csccb,
+		create: _c,
 	}
 }
 
@@ -511,10 +511,10 @@ func (csccb *CardSpecialColorCreateBulk) OnConflict(opts ...sql.ConflictOption) 
 //	client.CardSpecialColor.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (csccb *CardSpecialColorCreateBulk) OnConflictColumns(columns ...string) *CardSpecialColorUpsertBulk {
-	csccb.conflict = append(csccb.conflict, sql.ConflictColumns(columns...))
+func (_c *CardSpecialColorCreateBulk) OnConflictColumns(columns ...string) *CardSpecialColorUpsertBulk {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &CardSpecialColorUpsertBulk{
-		create: csccb,
+		create: _c,
 	}
 }
 

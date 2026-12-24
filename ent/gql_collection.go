@@ -19,18 +19,18 @@ import (
 )
 
 // CollectFields tells the query-builder to eagerly load connected nodes by resolver context.
-func (c *CardQuery) CollectFields(ctx context.Context, satisfies ...string) (*CardQuery, error) {
+func (_q *CardQuery) CollectFields(ctx context.Context, satisfies ...string) (*CardQuery, error) {
 	fc := graphql.GetFieldContext(ctx)
 	if fc == nil {
-		return c, nil
+		return _q, nil
 	}
-	if err := c.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
+	if err := _q.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
 		return nil, err
 	}
-	return c, nil
+	return _q, nil
 }
 
-func (c *CardQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
+func (_q *CardQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
 	path = append([]string(nil), path...)
 	var (
 		unknownSeen    bool
@@ -44,12 +44,12 @@ func (c *CardQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&RevisionClient{config: c.config}).Query()
+				query = (&RevisionClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, oneNode, opCtx, field, path, mayAddCondition(satisfies, revisionImplementors)...); err != nil {
 				return err
 			}
-			c.withRevision = query
+			_q.withRevision = query
 			if _, ok := fieldSeen[card.FieldRevisionID]; !ok {
 				selectedFields = append(selectedFields, card.FieldRevisionID)
 				fieldSeen[card.FieldRevisionID] = struct{}{}
@@ -59,12 +59,12 @@ func (c *CardQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&ProductClient{config: c.config}).Query()
+				query = (&ProductClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, false, opCtx, field, path, mayAddCondition(satisfies, productImplementors)...); err != nil {
 				return err
 			}
-			c.WithNamedProducts(alias, func(wq *ProductQuery) {
+			_q.WithNamedProducts(alias, func(wq *ProductQuery) {
 				*wq = *query
 			})
 
@@ -72,12 +72,12 @@ func (c *CardQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&DeckClient{config: c.config}).Query()
+				query = (&DeckClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, oneNode, opCtx, field, path, mayAddCondition(satisfies, deckImplementors)...); err != nil {
 				return err
 			}
-			c.withDeck = query
+			_q.withDeck = query
 			if _, ok := fieldSeen[card.FieldDeckID]; !ok {
 				selectedFields = append(selectedFields, card.FieldDeckID)
 				fieldSeen[card.FieldDeckID] = struct{}{}
@@ -87,12 +87,12 @@ func (c *CardQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&CardTypeClient{config: c.config}).Query()
+				query = (&CardTypeClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, oneNode, opCtx, field, path, mayAddCondition(satisfies, cardtypeImplementors)...); err != nil {
 				return err
 			}
-			c.withCardType = query
+			_q.withCardType = query
 			if _, ok := fieldSeen[card.FieldCardTypeID]; !ok {
 				selectedFields = append(selectedFields, card.FieldCardTypeID)
 				fieldSeen[card.FieldCardTypeID] = struct{}{}
@@ -102,12 +102,12 @@ func (c *CardQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&CardSpecialColorClient{config: c.config}).Query()
+				query = (&CardSpecialColorClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, oneNode, opCtx, field, path, mayAddCondition(satisfies, cardspecialcolorImplementors)...); err != nil {
 				return err
 			}
-			c.withCardSpecialColor = query
+			_q.withCardSpecialColor = query
 			if _, ok := fieldSeen[card.FieldCardSpecialColorID]; !ok {
 				selectedFields = append(selectedFields, card.FieldCardSpecialColorID)
 				fieldSeen[card.FieldCardSpecialColorID] = struct{}{}
@@ -117,12 +117,12 @@ func (c *CardQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&CardClient{config: c.config}).Query()
+				query = (&CardClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, false, opCtx, field, path, mayAddCondition(satisfies, cardImplementors)...); err != nil {
 				return err
 			}
-			c.WithNamedChildren(alias, func(wq *CardQuery) {
+			_q.WithNamedChildren(alias, func(wq *CardQuery) {
 				*wq = *query
 			})
 
@@ -130,12 +130,12 @@ func (c *CardQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&CardClient{config: c.config}).Query()
+				query = (&CardClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, false, opCtx, field, path, mayAddCondition(satisfies, cardImplementors)...); err != nil {
 				return err
 			}
-			c.WithNamedAncestors(alias, func(wq *CardQuery) {
+			_q.WithNamedAncestors(alias, func(wq *CardQuery) {
 				*wq = *query
 			})
 		case "literalID":
@@ -315,7 +315,7 @@ func (c *CardQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 		}
 	}
 	if !unknownSeen {
-		c.Select(selectedFields...)
+		_q.Select(selectedFields...)
 	}
 	return nil
 }
@@ -350,18 +350,18 @@ func newCardPaginateArgs(rv map[string]any) *cardPaginateArgs {
 }
 
 // CollectFields tells the query-builder to eagerly load connected nodes by resolver context.
-func (csc *CardSpecialColorQuery) CollectFields(ctx context.Context, satisfies ...string) (*CardSpecialColorQuery, error) {
+func (_q *CardSpecialColorQuery) CollectFields(ctx context.Context, satisfies ...string) (*CardSpecialColorQuery, error) {
 	fc := graphql.GetFieldContext(ctx)
 	if fc == nil {
-		return csc, nil
+		return _q, nil
 	}
-	if err := csc.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
+	if err := _q.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
 		return nil, err
 	}
-	return csc, nil
+	return _q, nil
 }
 
-func (csc *CardSpecialColorQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
+func (_q *CardSpecialColorQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
 	path = append([]string(nil), path...)
 	var (
 		unknownSeen    bool
@@ -375,7 +375,7 @@ func (csc *CardSpecialColorQuery) collectField(ctx context.Context, oneNode bool
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&CardClient{config: csc.config}).Query()
+				query = (&CardClient{config: _q.config}).Query()
 			)
 			args := newCardPaginateArgs(fieldArgs(ctx, new(CardWhereInput), path...))
 			if err := validateFirstLast(args.first, args.last); err != nil {
@@ -393,7 +393,7 @@ func (csc *CardSpecialColorQuery) collectField(ctx context.Context, oneNode bool
 				hasPagination := args.after != nil || args.first != nil || args.before != nil || args.last != nil
 				if hasPagination || ignoredEdges {
 					query := query.Clone()
-					csc.loadTotal = append(csc.loadTotal, func(ctx context.Context, nodes []*CardSpecialColor) error {
+					_q.loadTotal = append(_q.loadTotal, func(ctx context.Context, nodes []*CardSpecialColor) error {
 						ids := make([]driver.Value, len(nodes))
 						for i := range nodes {
 							ids[i] = nodes[i].ID
@@ -422,7 +422,7 @@ func (csc *CardSpecialColorQuery) collectField(ctx context.Context, oneNode bool
 						return nil
 					})
 				} else {
-					csc.loadTotal = append(csc.loadTotal, func(_ context.Context, nodes []*CardSpecialColor) error {
+					_q.loadTotal = append(_q.loadTotal, func(_ context.Context, nodes []*CardSpecialColor) error {
 						for i := range nodes {
 							n := len(nodes[i].Edges.Cards)
 							if nodes[i].Edges.totalCount[0] == nil {
@@ -456,7 +456,7 @@ func (csc *CardSpecialColorQuery) collectField(ctx context.Context, oneNode bool
 			} else {
 				query = pager.applyOrder(query)
 			}
-			csc.WithNamedCards(alias, func(wq *CardQuery) {
+			_q.WithNamedCards(alias, func(wq *CardQuery) {
 				*wq = *query
 			})
 		case "key":
@@ -481,7 +481,7 @@ func (csc *CardSpecialColorQuery) collectField(ctx context.Context, oneNode bool
 		}
 	}
 	if !unknownSeen {
-		csc.Select(selectedFields...)
+		_q.Select(selectedFields...)
 	}
 	return nil
 }
@@ -516,18 +516,18 @@ func newCardSpecialColorPaginateArgs(rv map[string]any) *cardspecialcolorPaginat
 }
 
 // CollectFields tells the query-builder to eagerly load connected nodes by resolver context.
-func (ct *CardTypeQuery) CollectFields(ctx context.Context, satisfies ...string) (*CardTypeQuery, error) {
+func (_q *CardTypeQuery) CollectFields(ctx context.Context, satisfies ...string) (*CardTypeQuery, error) {
 	fc := graphql.GetFieldContext(ctx)
 	if fc == nil {
-		return ct, nil
+		return _q, nil
 	}
-	if err := ct.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
+	if err := _q.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
 		return nil, err
 	}
-	return ct, nil
+	return _q, nil
 }
 
-func (ct *CardTypeQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
+func (_q *CardTypeQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
 	path = append([]string(nil), path...)
 	var (
 		unknownSeen    bool
@@ -541,7 +541,7 @@ func (ct *CardTypeQuery) collectField(ctx context.Context, oneNode bool, opCtx *
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&CardClient{config: ct.config}).Query()
+				query = (&CardClient{config: _q.config}).Query()
 			)
 			args := newCardPaginateArgs(fieldArgs(ctx, new(CardWhereInput), path...))
 			if err := validateFirstLast(args.first, args.last); err != nil {
@@ -559,7 +559,7 @@ func (ct *CardTypeQuery) collectField(ctx context.Context, oneNode bool, opCtx *
 				hasPagination := args.after != nil || args.first != nil || args.before != nil || args.last != nil
 				if hasPagination || ignoredEdges {
 					query := query.Clone()
-					ct.loadTotal = append(ct.loadTotal, func(ctx context.Context, nodes []*CardType) error {
+					_q.loadTotal = append(_q.loadTotal, func(ctx context.Context, nodes []*CardType) error {
 						ids := make([]driver.Value, len(nodes))
 						for i := range nodes {
 							ids[i] = nodes[i].ID
@@ -588,7 +588,7 @@ func (ct *CardTypeQuery) collectField(ctx context.Context, oneNode bool, opCtx *
 						return nil
 					})
 				} else {
-					ct.loadTotal = append(ct.loadTotal, func(_ context.Context, nodes []*CardType) error {
+					_q.loadTotal = append(_q.loadTotal, func(_ context.Context, nodes []*CardType) error {
 						for i := range nodes {
 							n := len(nodes[i].Edges.Cards)
 							if nodes[i].Edges.totalCount[0] == nil {
@@ -622,7 +622,7 @@ func (ct *CardTypeQuery) collectField(ctx context.Context, oneNode bool, opCtx *
 			} else {
 				query = pager.applyOrder(query)
 			}
-			ct.WithNamedCards(alias, func(wq *CardQuery) {
+			_q.WithNamedCards(alias, func(wq *CardQuery) {
 				*wq = *query
 			})
 		case "key":
@@ -647,7 +647,7 @@ func (ct *CardTypeQuery) collectField(ctx context.Context, oneNode bool, opCtx *
 		}
 	}
 	if !unknownSeen {
-		ct.Select(selectedFields...)
+		_q.Select(selectedFields...)
 	}
 	return nil
 }
@@ -682,18 +682,18 @@ func newCardTypePaginateArgs(rv map[string]any) *cardtypePaginateArgs {
 }
 
 // CollectFields tells the query-builder to eagerly load connected nodes by resolver context.
-func (d *DeckQuery) CollectFields(ctx context.Context, satisfies ...string) (*DeckQuery, error) {
+func (_q *DeckQuery) CollectFields(ctx context.Context, satisfies ...string) (*DeckQuery, error) {
 	fc := graphql.GetFieldContext(ctx)
 	if fc == nil {
-		return d, nil
+		return _q, nil
 	}
-	if err := d.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
+	if err := _q.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
 		return nil, err
 	}
-	return d, nil
+	return _q, nil
 }
 
-func (d *DeckQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
+func (_q *DeckQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
 	path = append([]string(nil), path...)
 	var (
 		unknownSeen    bool
@@ -707,7 +707,7 @@ func (d *DeckQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&CardClient{config: d.config}).Query()
+				query = (&CardClient{config: _q.config}).Query()
 			)
 			args := newCardPaginateArgs(fieldArgs(ctx, new(CardWhereInput), path...))
 			if err := validateFirstLast(args.first, args.last); err != nil {
@@ -725,7 +725,7 @@ func (d *DeckQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 				hasPagination := args.after != nil || args.first != nil || args.before != nil || args.last != nil
 				if hasPagination || ignoredEdges {
 					query := query.Clone()
-					d.loadTotal = append(d.loadTotal, func(ctx context.Context, nodes []*Deck) error {
+					_q.loadTotal = append(_q.loadTotal, func(ctx context.Context, nodes []*Deck) error {
 						ids := make([]driver.Value, len(nodes))
 						for i := range nodes {
 							ids[i] = nodes[i].ID
@@ -754,7 +754,7 @@ func (d *DeckQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 						return nil
 					})
 				} else {
-					d.loadTotal = append(d.loadTotal, func(_ context.Context, nodes []*Deck) error {
+					_q.loadTotal = append(_q.loadTotal, func(_ context.Context, nodes []*Deck) error {
 						for i := range nodes {
 							n := len(nodes[i].Edges.Cards)
 							if nodes[i].Edges.totalCount[0] == nil {
@@ -788,7 +788,7 @@ func (d *DeckQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 			} else {
 				query = pager.applyOrder(query)
 			}
-			d.WithNamedCards(alias, func(wq *CardQuery) {
+			_q.WithNamedCards(alias, func(wq *CardQuery) {
 				*wq = *query
 			})
 
@@ -796,12 +796,12 @@ func (d *DeckQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&RevisionClient{config: d.config}).Query()
+				query = (&RevisionClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, oneNode, opCtx, field, path, mayAddCondition(satisfies, revisionImplementors)...); err != nil {
 				return err
 			}
-			d.withRevision = query
+			_q.withRevision = query
 			if _, ok := fieldSeen[deck.FieldRevisionID]; !ok {
 				selectedFields = append(selectedFields, deck.FieldRevisionID)
 				fieldSeen[deck.FieldRevisionID] = struct{}{}
@@ -833,7 +833,7 @@ func (d *DeckQuery) collectField(ctx context.Context, oneNode bool, opCtx *graph
 		}
 	}
 	if !unknownSeen {
-		d.Select(selectedFields...)
+		_q.Select(selectedFields...)
 	}
 	return nil
 }
@@ -868,18 +868,18 @@ func newDeckPaginateArgs(rv map[string]any) *deckPaginateArgs {
 }
 
 // CollectFields tells the query-builder to eagerly load connected nodes by resolver context.
-func (pr *ProductQuery) CollectFields(ctx context.Context, satisfies ...string) (*ProductQuery, error) {
+func (_q *ProductQuery) CollectFields(ctx context.Context, satisfies ...string) (*ProductQuery, error) {
 	fc := graphql.GetFieldContext(ctx)
 	if fc == nil {
-		return pr, nil
+		return _q, nil
 	}
-	if err := pr.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
+	if err := _q.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
 		return nil, err
 	}
-	return pr, nil
+	return _q, nil
 }
 
-func (pr *ProductQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
+func (_q *ProductQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
 	path = append([]string(nil), path...)
 	var (
 		unknownSeen    bool
@@ -893,7 +893,7 @@ func (pr *ProductQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&CardClient{config: pr.config}).Query()
+				query = (&CardClient{config: _q.config}).Query()
 			)
 			args := newCardPaginateArgs(fieldArgs(ctx, new(CardWhereInput), path...))
 			if err := validateFirstLast(args.first, args.last); err != nil {
@@ -911,7 +911,7 @@ func (pr *ProductQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 				hasPagination := args.after != nil || args.first != nil || args.before != nil || args.last != nil
 				if hasPagination || ignoredEdges {
 					query := query.Clone()
-					pr.loadTotal = append(pr.loadTotal, func(ctx context.Context, nodes []*Product) error {
+					_q.loadTotal = append(_q.loadTotal, func(ctx context.Context, nodes []*Product) error {
 						ids := make([]driver.Value, len(nodes))
 						for i := range nodes {
 							ids[i] = nodes[i].ID
@@ -944,7 +944,7 @@ func (pr *ProductQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 						return nil
 					})
 				} else {
-					pr.loadTotal = append(pr.loadTotal, func(_ context.Context, nodes []*Product) error {
+					_q.loadTotal = append(_q.loadTotal, func(_ context.Context, nodes []*Product) error {
 						for i := range nodes {
 							n := len(nodes[i].Edges.Cards)
 							if nodes[i].Edges.totalCount[0] == nil {
@@ -978,7 +978,7 @@ func (pr *ProductQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 			} else {
 				query = pager.applyOrder(query)
 			}
-			pr.WithNamedCards(alias, func(wq *CardQuery) {
+			_q.WithNamedCards(alias, func(wq *CardQuery) {
 				*wq = *query
 			})
 
@@ -986,12 +986,12 @@ func (pr *ProductQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&RevisionClient{config: pr.config}).Query()
+				query = (&RevisionClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, oneNode, opCtx, field, path, mayAddCondition(satisfies, revisionImplementors)...); err != nil {
 				return err
 			}
-			pr.withRevision = query
+			_q.withRevision = query
 			if _, ok := fieldSeen[product.FieldRevisionID]; !ok {
 				selectedFields = append(selectedFields, product.FieldRevisionID)
 				fieldSeen[product.FieldRevisionID] = struct{}{}
@@ -1028,7 +1028,7 @@ func (pr *ProductQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 		}
 	}
 	if !unknownSeen {
-		pr.Select(selectedFields...)
+		_q.Select(selectedFields...)
 	}
 	return nil
 }
@@ -1063,18 +1063,18 @@ func newProductPaginateArgs(rv map[string]any) *productPaginateArgs {
 }
 
 // CollectFields tells the query-builder to eagerly load connected nodes by resolver context.
-func (r *RevisionQuery) CollectFields(ctx context.Context, satisfies ...string) (*RevisionQuery, error) {
+func (_q *RevisionQuery) CollectFields(ctx context.Context, satisfies ...string) (*RevisionQuery, error) {
 	fc := graphql.GetFieldContext(ctx)
 	if fc == nil {
-		return r, nil
+		return _q, nil
 	}
-	if err := r.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
+	if err := _q.collectField(ctx, false, graphql.GetOperationContext(ctx), fc.Field, nil, satisfies...); err != nil {
 		return nil, err
 	}
-	return r, nil
+	return _q, nil
 }
 
-func (r *RevisionQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
+func (_q *RevisionQuery) collectField(ctx context.Context, oneNode bool, opCtx *graphql.OperationContext, collected graphql.CollectedField, path []string, satisfies ...string) error {
 	path = append([]string(nil), path...)
 	var (
 		unknownSeen    bool
@@ -1088,7 +1088,7 @@ func (r *RevisionQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&CardClient{config: r.config}).Query()
+				query = (&CardClient{config: _q.config}).Query()
 			)
 			args := newCardPaginateArgs(fieldArgs(ctx, new(CardWhereInput), path...))
 			if err := validateFirstLast(args.first, args.last); err != nil {
@@ -1106,7 +1106,7 @@ func (r *RevisionQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 				hasPagination := args.after != nil || args.first != nil || args.before != nil || args.last != nil
 				if hasPagination || ignoredEdges {
 					query := query.Clone()
-					r.loadTotal = append(r.loadTotal, func(ctx context.Context, nodes []*Revision) error {
+					_q.loadTotal = append(_q.loadTotal, func(ctx context.Context, nodes []*Revision) error {
 						ids := make([]driver.Value, len(nodes))
 						for i := range nodes {
 							ids[i] = nodes[i].ID
@@ -1135,7 +1135,7 @@ func (r *RevisionQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 						return nil
 					})
 				} else {
-					r.loadTotal = append(r.loadTotal, func(_ context.Context, nodes []*Revision) error {
+					_q.loadTotal = append(_q.loadTotal, func(_ context.Context, nodes []*Revision) error {
 						for i := range nodes {
 							n := len(nodes[i].Edges.Cards)
 							if nodes[i].Edges.totalCount[0] == nil {
@@ -1169,7 +1169,7 @@ func (r *RevisionQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 			} else {
 				query = pager.applyOrder(query)
 			}
-			r.WithNamedCards(alias, func(wq *CardQuery) {
+			_q.WithNamedCards(alias, func(wq *CardQuery) {
 				*wq = *query
 			})
 
@@ -1177,12 +1177,12 @@ func (r *RevisionQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&ProductClient{config: r.config}).Query()
+				query = (&ProductClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, false, opCtx, field, path, mayAddCondition(satisfies, productImplementors)...); err != nil {
 				return err
 			}
-			r.WithNamedProducts(alias, func(wq *ProductQuery) {
+			_q.WithNamedProducts(alias, func(wq *ProductQuery) {
 				*wq = *query
 			})
 
@@ -1190,12 +1190,12 @@ func (r *RevisionQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 			var (
 				alias = field.Alias
 				path  = append(path, alias)
-				query = (&DeckClient{config: r.config}).Query()
+				query = (&DeckClient{config: _q.config}).Query()
 			)
 			if err := query.collectField(ctx, false, opCtx, field, path, mayAddCondition(satisfies, deckImplementors)...); err != nil {
 				return err
 			}
-			r.WithNamedDecks(alias, func(wq *DeckQuery) {
+			_q.WithNamedDecks(alias, func(wq *DeckQuery) {
 				*wq = *query
 			})
 		case "key":
@@ -1220,7 +1220,7 @@ func (r *RevisionQuery) collectField(ctx context.Context, oneNode bool, opCtx *g
 		}
 	}
 	if !unknownSeen {
-		r.Select(selectedFields...)
+		_q.Select(selectedFields...)
 	}
 	return nil
 }
@@ -1279,7 +1279,7 @@ func fieldArgs(ctx context.Context, whereInput any, path ...string) map[string]a
 func unmarshalArgs(ctx context.Context, whereInput any, args map[string]any) map[string]any {
 	for _, k := range []string{firstField, lastField} {
 		v, ok := args[k]
-		if !ok {
+		if !ok || v == nil {
 			continue
 		}
 		i, err := graphql.UnmarshalInt(v)

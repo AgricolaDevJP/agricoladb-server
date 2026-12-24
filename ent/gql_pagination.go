@@ -209,8 +209,8 @@ func (p *cardPager) applyFilter(query *CardQuery) (*CardQuery, error) {
 	return query, nil
 }
 
-func (p *cardPager) toCursor(c *Card) Cursor {
-	return p.order.Field.toCursor(c)
+func (p *cardPager) toCursor(_m *Card) Cursor {
+	return p.order.Field.toCursor(_m)
 }
 
 func (p *cardPager) applyCursors(query *CardQuery, after, before *Cursor) (*CardQuery, error) {
@@ -256,7 +256,7 @@ func (p *cardPager) orderExpr(query *CardQuery) sql.Querier {
 }
 
 // Paginate executes the query and returns a relay based cursor connection to Card.
-func (c *CardQuery) Paginate(
+func (_m *CardQuery) Paginate(
 	ctx context.Context, after *Cursor, first *int,
 	before *Cursor, last *int, opts ...CardPaginateOption,
 ) (*CardConnection, error) {
@@ -267,7 +267,7 @@ func (c *CardQuery) Paginate(
 	if err != nil {
 		return nil, err
 	}
-	if c, err = pager.applyFilter(c); err != nil {
+	if _m, err = pager.applyFilter(_m); err != nil {
 		return nil, err
 	}
 	conn := &CardConnection{Edges: []*CardEdge{}}
@@ -275,7 +275,7 @@ func (c *CardQuery) Paginate(
 	if hasCollectedField(ctx, totalCountField) || hasCollectedField(ctx, pageInfoField) {
 		hasPagination := after != nil || first != nil || before != nil || last != nil
 		if hasPagination || ignoredEdges {
-			c := c.Clone()
+			c := _m.Clone()
 			c.ctx.Fields = nil
 			if conn.TotalCount, err = c.Count(ctx); err != nil {
 				return nil, err
@@ -287,20 +287,20 @@ func (c *CardQuery) Paginate(
 	if ignoredEdges || (first != nil && *first == 0) || (last != nil && *last == 0) {
 		return conn, nil
 	}
-	if c, err = pager.applyCursors(c, after, before); err != nil {
+	if _m, err = pager.applyCursors(_m, after, before); err != nil {
 		return nil, err
 	}
 	limit := paginateLimit(first, last)
 	if limit != 0 {
-		c.Limit(limit)
+		_m.Limit(limit)
 	}
 	if field := collectedField(ctx, edgesField, nodeField); field != nil {
-		if err := c.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
+		if err := _m.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
 			return nil, err
 		}
 	}
-	c = pager.applyOrder(c)
-	nodes, err := c.All(ctx)
+	_m = pager.applyOrder(_m)
+	nodes, err := _m.All(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -327,25 +327,25 @@ type CardOrder struct {
 var DefaultCardOrder = &CardOrder{
 	Direction: entgql.OrderDirectionAsc,
 	Field: &CardOrderField{
-		Value: func(c *Card) (ent.Value, error) {
-			return c.ID, nil
+		Value: func(_m *Card) (ent.Value, error) {
+			return _m.ID, nil
 		},
 		column: card.FieldID,
 		toTerm: card.ByID,
-		toCursor: func(c *Card) Cursor {
-			return Cursor{ID: c.ID}
+		toCursor: func(_m *Card) Cursor {
+			return Cursor{ID: _m.ID}
 		},
 	},
 }
 
 // ToEdge converts Card into CardEdge.
-func (c *Card) ToEdge(order *CardOrder) *CardEdge {
+func (_m *Card) ToEdge(order *CardOrder) *CardEdge {
 	if order == nil {
 		order = DefaultCardOrder
 	}
 	return &CardEdge{
-		Node:   c,
-		Cursor: order.Field.toCursor(c),
+		Node:   _m,
+		Cursor: order.Field.toCursor(_m),
 	}
 }
 
@@ -458,8 +458,8 @@ func (p *cardspecialcolorPager) applyFilter(query *CardSpecialColorQuery) (*Card
 	return query, nil
 }
 
-func (p *cardspecialcolorPager) toCursor(csc *CardSpecialColor) Cursor {
-	return p.order.Field.toCursor(csc)
+func (p *cardspecialcolorPager) toCursor(_m *CardSpecialColor) Cursor {
+	return p.order.Field.toCursor(_m)
 }
 
 func (p *cardspecialcolorPager) applyCursors(query *CardSpecialColorQuery, after, before *Cursor) (*CardSpecialColorQuery, error) {
@@ -505,7 +505,7 @@ func (p *cardspecialcolorPager) orderExpr(query *CardSpecialColorQuery) sql.Quer
 }
 
 // Paginate executes the query and returns a relay based cursor connection to CardSpecialColor.
-func (csc *CardSpecialColorQuery) Paginate(
+func (_m *CardSpecialColorQuery) Paginate(
 	ctx context.Context, after *Cursor, first *int,
 	before *Cursor, last *int, opts ...CardSpecialColorPaginateOption,
 ) (*CardSpecialColorConnection, error) {
@@ -516,7 +516,7 @@ func (csc *CardSpecialColorQuery) Paginate(
 	if err != nil {
 		return nil, err
 	}
-	if csc, err = pager.applyFilter(csc); err != nil {
+	if _m, err = pager.applyFilter(_m); err != nil {
 		return nil, err
 	}
 	conn := &CardSpecialColorConnection{Edges: []*CardSpecialColorEdge{}}
@@ -524,7 +524,7 @@ func (csc *CardSpecialColorQuery) Paginate(
 	if hasCollectedField(ctx, totalCountField) || hasCollectedField(ctx, pageInfoField) {
 		hasPagination := after != nil || first != nil || before != nil || last != nil
 		if hasPagination || ignoredEdges {
-			c := csc.Clone()
+			c := _m.Clone()
 			c.ctx.Fields = nil
 			if conn.TotalCount, err = c.Count(ctx); err != nil {
 				return nil, err
@@ -536,20 +536,20 @@ func (csc *CardSpecialColorQuery) Paginate(
 	if ignoredEdges || (first != nil && *first == 0) || (last != nil && *last == 0) {
 		return conn, nil
 	}
-	if csc, err = pager.applyCursors(csc, after, before); err != nil {
+	if _m, err = pager.applyCursors(_m, after, before); err != nil {
 		return nil, err
 	}
 	limit := paginateLimit(first, last)
 	if limit != 0 {
-		csc.Limit(limit)
+		_m.Limit(limit)
 	}
 	if field := collectedField(ctx, edgesField, nodeField); field != nil {
-		if err := csc.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
+		if err := _m.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
 			return nil, err
 		}
 	}
-	csc = pager.applyOrder(csc)
-	nodes, err := csc.All(ctx)
+	_m = pager.applyOrder(_m)
+	nodes, err := _m.All(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -576,25 +576,25 @@ type CardSpecialColorOrder struct {
 var DefaultCardSpecialColorOrder = &CardSpecialColorOrder{
 	Direction: entgql.OrderDirectionAsc,
 	Field: &CardSpecialColorOrderField{
-		Value: func(csc *CardSpecialColor) (ent.Value, error) {
-			return csc.ID, nil
+		Value: func(_m *CardSpecialColor) (ent.Value, error) {
+			return _m.ID, nil
 		},
 		column: cardspecialcolor.FieldID,
 		toTerm: cardspecialcolor.ByID,
-		toCursor: func(csc *CardSpecialColor) Cursor {
-			return Cursor{ID: csc.ID}
+		toCursor: func(_m *CardSpecialColor) Cursor {
+			return Cursor{ID: _m.ID}
 		},
 	},
 }
 
 // ToEdge converts CardSpecialColor into CardSpecialColorEdge.
-func (csc *CardSpecialColor) ToEdge(order *CardSpecialColorOrder) *CardSpecialColorEdge {
+func (_m *CardSpecialColor) ToEdge(order *CardSpecialColorOrder) *CardSpecialColorEdge {
 	if order == nil {
 		order = DefaultCardSpecialColorOrder
 	}
 	return &CardSpecialColorEdge{
-		Node:   csc,
-		Cursor: order.Field.toCursor(csc),
+		Node:   _m,
+		Cursor: order.Field.toCursor(_m),
 	}
 }
 
@@ -707,8 +707,8 @@ func (p *cardtypePager) applyFilter(query *CardTypeQuery) (*CardTypeQuery, error
 	return query, nil
 }
 
-func (p *cardtypePager) toCursor(ct *CardType) Cursor {
-	return p.order.Field.toCursor(ct)
+func (p *cardtypePager) toCursor(_m *CardType) Cursor {
+	return p.order.Field.toCursor(_m)
 }
 
 func (p *cardtypePager) applyCursors(query *CardTypeQuery, after, before *Cursor) (*CardTypeQuery, error) {
@@ -754,7 +754,7 @@ func (p *cardtypePager) orderExpr(query *CardTypeQuery) sql.Querier {
 }
 
 // Paginate executes the query and returns a relay based cursor connection to CardType.
-func (ct *CardTypeQuery) Paginate(
+func (_m *CardTypeQuery) Paginate(
 	ctx context.Context, after *Cursor, first *int,
 	before *Cursor, last *int, opts ...CardTypePaginateOption,
 ) (*CardTypeConnection, error) {
@@ -765,7 +765,7 @@ func (ct *CardTypeQuery) Paginate(
 	if err != nil {
 		return nil, err
 	}
-	if ct, err = pager.applyFilter(ct); err != nil {
+	if _m, err = pager.applyFilter(_m); err != nil {
 		return nil, err
 	}
 	conn := &CardTypeConnection{Edges: []*CardTypeEdge{}}
@@ -773,7 +773,7 @@ func (ct *CardTypeQuery) Paginate(
 	if hasCollectedField(ctx, totalCountField) || hasCollectedField(ctx, pageInfoField) {
 		hasPagination := after != nil || first != nil || before != nil || last != nil
 		if hasPagination || ignoredEdges {
-			c := ct.Clone()
+			c := _m.Clone()
 			c.ctx.Fields = nil
 			if conn.TotalCount, err = c.Count(ctx); err != nil {
 				return nil, err
@@ -785,20 +785,20 @@ func (ct *CardTypeQuery) Paginate(
 	if ignoredEdges || (first != nil && *first == 0) || (last != nil && *last == 0) {
 		return conn, nil
 	}
-	if ct, err = pager.applyCursors(ct, after, before); err != nil {
+	if _m, err = pager.applyCursors(_m, after, before); err != nil {
 		return nil, err
 	}
 	limit := paginateLimit(first, last)
 	if limit != 0 {
-		ct.Limit(limit)
+		_m.Limit(limit)
 	}
 	if field := collectedField(ctx, edgesField, nodeField); field != nil {
-		if err := ct.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
+		if err := _m.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
 			return nil, err
 		}
 	}
-	ct = pager.applyOrder(ct)
-	nodes, err := ct.All(ctx)
+	_m = pager.applyOrder(_m)
+	nodes, err := _m.All(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -825,25 +825,25 @@ type CardTypeOrder struct {
 var DefaultCardTypeOrder = &CardTypeOrder{
 	Direction: entgql.OrderDirectionAsc,
 	Field: &CardTypeOrderField{
-		Value: func(ct *CardType) (ent.Value, error) {
-			return ct.ID, nil
+		Value: func(_m *CardType) (ent.Value, error) {
+			return _m.ID, nil
 		},
 		column: cardtype.FieldID,
 		toTerm: cardtype.ByID,
-		toCursor: func(ct *CardType) Cursor {
-			return Cursor{ID: ct.ID}
+		toCursor: func(_m *CardType) Cursor {
+			return Cursor{ID: _m.ID}
 		},
 	},
 }
 
 // ToEdge converts CardType into CardTypeEdge.
-func (ct *CardType) ToEdge(order *CardTypeOrder) *CardTypeEdge {
+func (_m *CardType) ToEdge(order *CardTypeOrder) *CardTypeEdge {
 	if order == nil {
 		order = DefaultCardTypeOrder
 	}
 	return &CardTypeEdge{
-		Node:   ct,
-		Cursor: order.Field.toCursor(ct),
+		Node:   _m,
+		Cursor: order.Field.toCursor(_m),
 	}
 }
 
@@ -956,8 +956,8 @@ func (p *deckPager) applyFilter(query *DeckQuery) (*DeckQuery, error) {
 	return query, nil
 }
 
-func (p *deckPager) toCursor(d *Deck) Cursor {
-	return p.order.Field.toCursor(d)
+func (p *deckPager) toCursor(_m *Deck) Cursor {
+	return p.order.Field.toCursor(_m)
 }
 
 func (p *deckPager) applyCursors(query *DeckQuery, after, before *Cursor) (*DeckQuery, error) {
@@ -1003,7 +1003,7 @@ func (p *deckPager) orderExpr(query *DeckQuery) sql.Querier {
 }
 
 // Paginate executes the query and returns a relay based cursor connection to Deck.
-func (d *DeckQuery) Paginate(
+func (_m *DeckQuery) Paginate(
 	ctx context.Context, after *Cursor, first *int,
 	before *Cursor, last *int, opts ...DeckPaginateOption,
 ) (*DeckConnection, error) {
@@ -1014,7 +1014,7 @@ func (d *DeckQuery) Paginate(
 	if err != nil {
 		return nil, err
 	}
-	if d, err = pager.applyFilter(d); err != nil {
+	if _m, err = pager.applyFilter(_m); err != nil {
 		return nil, err
 	}
 	conn := &DeckConnection{Edges: []*DeckEdge{}}
@@ -1022,7 +1022,7 @@ func (d *DeckQuery) Paginate(
 	if hasCollectedField(ctx, totalCountField) || hasCollectedField(ctx, pageInfoField) {
 		hasPagination := after != nil || first != nil || before != nil || last != nil
 		if hasPagination || ignoredEdges {
-			c := d.Clone()
+			c := _m.Clone()
 			c.ctx.Fields = nil
 			if conn.TotalCount, err = c.Count(ctx); err != nil {
 				return nil, err
@@ -1034,20 +1034,20 @@ func (d *DeckQuery) Paginate(
 	if ignoredEdges || (first != nil && *first == 0) || (last != nil && *last == 0) {
 		return conn, nil
 	}
-	if d, err = pager.applyCursors(d, after, before); err != nil {
+	if _m, err = pager.applyCursors(_m, after, before); err != nil {
 		return nil, err
 	}
 	limit := paginateLimit(first, last)
 	if limit != 0 {
-		d.Limit(limit)
+		_m.Limit(limit)
 	}
 	if field := collectedField(ctx, edgesField, nodeField); field != nil {
-		if err := d.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
+		if err := _m.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
 			return nil, err
 		}
 	}
-	d = pager.applyOrder(d)
-	nodes, err := d.All(ctx)
+	_m = pager.applyOrder(_m)
+	nodes, err := _m.All(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -1074,25 +1074,25 @@ type DeckOrder struct {
 var DefaultDeckOrder = &DeckOrder{
 	Direction: entgql.OrderDirectionAsc,
 	Field: &DeckOrderField{
-		Value: func(d *Deck) (ent.Value, error) {
-			return d.ID, nil
+		Value: func(_m *Deck) (ent.Value, error) {
+			return _m.ID, nil
 		},
 		column: deck.FieldID,
 		toTerm: deck.ByID,
-		toCursor: func(d *Deck) Cursor {
-			return Cursor{ID: d.ID}
+		toCursor: func(_m *Deck) Cursor {
+			return Cursor{ID: _m.ID}
 		},
 	},
 }
 
 // ToEdge converts Deck into DeckEdge.
-func (d *Deck) ToEdge(order *DeckOrder) *DeckEdge {
+func (_m *Deck) ToEdge(order *DeckOrder) *DeckEdge {
 	if order == nil {
 		order = DefaultDeckOrder
 	}
 	return &DeckEdge{
-		Node:   d,
-		Cursor: order.Field.toCursor(d),
+		Node:   _m,
+		Cursor: order.Field.toCursor(_m),
 	}
 }
 
@@ -1205,8 +1205,8 @@ func (p *productPager) applyFilter(query *ProductQuery) (*ProductQuery, error) {
 	return query, nil
 }
 
-func (p *productPager) toCursor(pr *Product) Cursor {
-	return p.order.Field.toCursor(pr)
+func (p *productPager) toCursor(_m *Product) Cursor {
+	return p.order.Field.toCursor(_m)
 }
 
 func (p *productPager) applyCursors(query *ProductQuery, after, before *Cursor) (*ProductQuery, error) {
@@ -1252,7 +1252,7 @@ func (p *productPager) orderExpr(query *ProductQuery) sql.Querier {
 }
 
 // Paginate executes the query and returns a relay based cursor connection to Product.
-func (pr *ProductQuery) Paginate(
+func (_m *ProductQuery) Paginate(
 	ctx context.Context, after *Cursor, first *int,
 	before *Cursor, last *int, opts ...ProductPaginateOption,
 ) (*ProductConnection, error) {
@@ -1263,7 +1263,7 @@ func (pr *ProductQuery) Paginate(
 	if err != nil {
 		return nil, err
 	}
-	if pr, err = pager.applyFilter(pr); err != nil {
+	if _m, err = pager.applyFilter(_m); err != nil {
 		return nil, err
 	}
 	conn := &ProductConnection{Edges: []*ProductEdge{}}
@@ -1271,7 +1271,7 @@ func (pr *ProductQuery) Paginate(
 	if hasCollectedField(ctx, totalCountField) || hasCollectedField(ctx, pageInfoField) {
 		hasPagination := after != nil || first != nil || before != nil || last != nil
 		if hasPagination || ignoredEdges {
-			c := pr.Clone()
+			c := _m.Clone()
 			c.ctx.Fields = nil
 			if conn.TotalCount, err = c.Count(ctx); err != nil {
 				return nil, err
@@ -1283,20 +1283,20 @@ func (pr *ProductQuery) Paginate(
 	if ignoredEdges || (first != nil && *first == 0) || (last != nil && *last == 0) {
 		return conn, nil
 	}
-	if pr, err = pager.applyCursors(pr, after, before); err != nil {
+	if _m, err = pager.applyCursors(_m, after, before); err != nil {
 		return nil, err
 	}
 	limit := paginateLimit(first, last)
 	if limit != 0 {
-		pr.Limit(limit)
+		_m.Limit(limit)
 	}
 	if field := collectedField(ctx, edgesField, nodeField); field != nil {
-		if err := pr.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
+		if err := _m.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
 			return nil, err
 		}
 	}
-	pr = pager.applyOrder(pr)
-	nodes, err := pr.All(ctx)
+	_m = pager.applyOrder(_m)
+	nodes, err := _m.All(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -1323,25 +1323,25 @@ type ProductOrder struct {
 var DefaultProductOrder = &ProductOrder{
 	Direction: entgql.OrderDirectionAsc,
 	Field: &ProductOrderField{
-		Value: func(pr *Product) (ent.Value, error) {
-			return pr.ID, nil
+		Value: func(_m *Product) (ent.Value, error) {
+			return _m.ID, nil
 		},
 		column: product.FieldID,
 		toTerm: product.ByID,
-		toCursor: func(pr *Product) Cursor {
-			return Cursor{ID: pr.ID}
+		toCursor: func(_m *Product) Cursor {
+			return Cursor{ID: _m.ID}
 		},
 	},
 }
 
 // ToEdge converts Product into ProductEdge.
-func (pr *Product) ToEdge(order *ProductOrder) *ProductEdge {
+func (_m *Product) ToEdge(order *ProductOrder) *ProductEdge {
 	if order == nil {
 		order = DefaultProductOrder
 	}
 	return &ProductEdge{
-		Node:   pr,
-		Cursor: order.Field.toCursor(pr),
+		Node:   _m,
+		Cursor: order.Field.toCursor(_m),
 	}
 }
 
@@ -1454,8 +1454,8 @@ func (p *revisionPager) applyFilter(query *RevisionQuery) (*RevisionQuery, error
 	return query, nil
 }
 
-func (p *revisionPager) toCursor(r *Revision) Cursor {
-	return p.order.Field.toCursor(r)
+func (p *revisionPager) toCursor(_m *Revision) Cursor {
+	return p.order.Field.toCursor(_m)
 }
 
 func (p *revisionPager) applyCursors(query *RevisionQuery, after, before *Cursor) (*RevisionQuery, error) {
@@ -1501,7 +1501,7 @@ func (p *revisionPager) orderExpr(query *RevisionQuery) sql.Querier {
 }
 
 // Paginate executes the query and returns a relay based cursor connection to Revision.
-func (r *RevisionQuery) Paginate(
+func (_m *RevisionQuery) Paginate(
 	ctx context.Context, after *Cursor, first *int,
 	before *Cursor, last *int, opts ...RevisionPaginateOption,
 ) (*RevisionConnection, error) {
@@ -1512,7 +1512,7 @@ func (r *RevisionQuery) Paginate(
 	if err != nil {
 		return nil, err
 	}
-	if r, err = pager.applyFilter(r); err != nil {
+	if _m, err = pager.applyFilter(_m); err != nil {
 		return nil, err
 	}
 	conn := &RevisionConnection{Edges: []*RevisionEdge{}}
@@ -1520,7 +1520,7 @@ func (r *RevisionQuery) Paginate(
 	if hasCollectedField(ctx, totalCountField) || hasCollectedField(ctx, pageInfoField) {
 		hasPagination := after != nil || first != nil || before != nil || last != nil
 		if hasPagination || ignoredEdges {
-			c := r.Clone()
+			c := _m.Clone()
 			c.ctx.Fields = nil
 			if conn.TotalCount, err = c.Count(ctx); err != nil {
 				return nil, err
@@ -1532,20 +1532,20 @@ func (r *RevisionQuery) Paginate(
 	if ignoredEdges || (first != nil && *first == 0) || (last != nil && *last == 0) {
 		return conn, nil
 	}
-	if r, err = pager.applyCursors(r, after, before); err != nil {
+	if _m, err = pager.applyCursors(_m, after, before); err != nil {
 		return nil, err
 	}
 	limit := paginateLimit(first, last)
 	if limit != 0 {
-		r.Limit(limit)
+		_m.Limit(limit)
 	}
 	if field := collectedField(ctx, edgesField, nodeField); field != nil {
-		if err := r.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
+		if err := _m.collectField(ctx, limit == 1, graphql.GetOperationContext(ctx), *field, []string{edgesField, nodeField}); err != nil {
 			return nil, err
 		}
 	}
-	r = pager.applyOrder(r)
-	nodes, err := r.All(ctx)
+	_m = pager.applyOrder(_m)
+	nodes, err := _m.All(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -1572,24 +1572,24 @@ type RevisionOrder struct {
 var DefaultRevisionOrder = &RevisionOrder{
 	Direction: entgql.OrderDirectionAsc,
 	Field: &RevisionOrderField{
-		Value: func(r *Revision) (ent.Value, error) {
-			return r.ID, nil
+		Value: func(_m *Revision) (ent.Value, error) {
+			return _m.ID, nil
 		},
 		column: revision.FieldID,
 		toTerm: revision.ByID,
-		toCursor: func(r *Revision) Cursor {
-			return Cursor{ID: r.ID}
+		toCursor: func(_m *Revision) Cursor {
+			return Cursor{ID: _m.ID}
 		},
 	},
 }
 
 // ToEdge converts Revision into RevisionEdge.
-func (r *Revision) ToEdge(order *RevisionOrder) *RevisionEdge {
+func (_m *Revision) ToEdge(order *RevisionOrder) *RevisionEdge {
 	if order == nil {
 		order = DefaultRevisionOrder
 	}
 	return &RevisionEdge{
-		Node:   r,
-		Cursor: order.Field.toCursor(r),
+		Node:   _m,
+		Cursor: order.Field.toCursor(_m),
 	}
 }

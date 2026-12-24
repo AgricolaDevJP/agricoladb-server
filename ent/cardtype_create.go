@@ -23,73 +23,73 @@ type CardTypeCreate struct {
 }
 
 // SetKey sets the "key" field.
-func (ctc *CardTypeCreate) SetKey(s string) *CardTypeCreate {
-	ctc.mutation.SetKey(s)
-	return ctc
+func (_c *CardTypeCreate) SetKey(v string) *CardTypeCreate {
+	_c.mutation.SetKey(v)
+	return _c
 }
 
 // SetNameJa sets the "name_ja" field.
-func (ctc *CardTypeCreate) SetNameJa(s string) *CardTypeCreate {
-	ctc.mutation.SetNameJa(s)
-	return ctc
+func (_c *CardTypeCreate) SetNameJa(v string) *CardTypeCreate {
+	_c.mutation.SetNameJa(v)
+	return _c
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (ctc *CardTypeCreate) SetNillableNameJa(s *string) *CardTypeCreate {
-	if s != nil {
-		ctc.SetNameJa(*s)
+func (_c *CardTypeCreate) SetNillableNameJa(v *string) *CardTypeCreate {
+	if v != nil {
+		_c.SetNameJa(*v)
 	}
-	return ctc
+	return _c
 }
 
 // SetNameEn sets the "name_en" field.
-func (ctc *CardTypeCreate) SetNameEn(s string) *CardTypeCreate {
-	ctc.mutation.SetNameEn(s)
-	return ctc
+func (_c *CardTypeCreate) SetNameEn(v string) *CardTypeCreate {
+	_c.mutation.SetNameEn(v)
+	return _c
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (ctc *CardTypeCreate) SetNillableNameEn(s *string) *CardTypeCreate {
-	if s != nil {
-		ctc.SetNameEn(*s)
+func (_c *CardTypeCreate) SetNillableNameEn(v *string) *CardTypeCreate {
+	if v != nil {
+		_c.SetNameEn(*v)
 	}
-	return ctc
+	return _c
 }
 
 // SetID sets the "id" field.
-func (ctc *CardTypeCreate) SetID(i int) *CardTypeCreate {
-	ctc.mutation.SetID(i)
-	return ctc
+func (_c *CardTypeCreate) SetID(v int) *CardTypeCreate {
+	_c.mutation.SetID(v)
+	return _c
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (ctc *CardTypeCreate) AddCardIDs(ids ...int) *CardTypeCreate {
-	ctc.mutation.AddCardIDs(ids...)
-	return ctc
+func (_c *CardTypeCreate) AddCardIDs(ids ...int) *CardTypeCreate {
+	_c.mutation.AddCardIDs(ids...)
+	return _c
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (ctc *CardTypeCreate) AddCards(c ...*Card) *CardTypeCreate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_c *CardTypeCreate) AddCards(v ...*Card) *CardTypeCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return ctc.AddCardIDs(ids...)
+	return _c.AddCardIDs(ids...)
 }
 
 // Mutation returns the CardTypeMutation object of the builder.
-func (ctc *CardTypeCreate) Mutation() *CardTypeMutation {
-	return ctc.mutation
+func (_c *CardTypeCreate) Mutation() *CardTypeMutation {
+	return _c.mutation
 }
 
 // Save creates the CardType in the database.
-func (ctc *CardTypeCreate) Save(ctx context.Context) (*CardType, error) {
-	return withHooks(ctx, ctc.sqlSave, ctc.mutation, ctc.hooks)
+func (_c *CardTypeCreate) Save(ctx context.Context) (*CardType, error) {
+	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
 // SaveX calls Save and panics if Save returns an error.
-func (ctc *CardTypeCreate) SaveX(ctx context.Context) *CardType {
-	v, err := ctc.Save(ctx)
+func (_c *CardTypeCreate) SaveX(ctx context.Context) *CardType {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -97,24 +97,24 @@ func (ctc *CardTypeCreate) SaveX(ctx context.Context) *CardType {
 }
 
 // Exec executes the query.
-func (ctc *CardTypeCreate) Exec(ctx context.Context) error {
-	_, err := ctc.Save(ctx)
+func (_c *CardTypeCreate) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (ctc *CardTypeCreate) ExecX(ctx context.Context) {
-	if err := ctc.Exec(ctx); err != nil {
+func (_c *CardTypeCreate) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (ctc *CardTypeCreate) check() error {
-	if _, ok := ctc.mutation.Key(); !ok {
+func (_c *CardTypeCreate) check() error {
+	if _, ok := _c.mutation.Key(); !ok {
 		return &ValidationError{Name: "key", err: errors.New(`ent: missing required field "CardType.key"`)}
 	}
-	if v, ok := ctc.mutation.Key(); ok {
+	if v, ok := _c.mutation.Key(); ok {
 		if err := cardtype.KeyValidator(v); err != nil {
 			return &ValidationError{Name: "key", err: fmt.Errorf(`ent: validator failed for field "CardType.key": %w`, err)}
 		}
@@ -122,12 +122,12 @@ func (ctc *CardTypeCreate) check() error {
 	return nil
 }
 
-func (ctc *CardTypeCreate) sqlSave(ctx context.Context) (*CardType, error) {
-	if err := ctc.check(); err != nil {
+func (_c *CardTypeCreate) sqlSave(ctx context.Context) (*CardType, error) {
+	if err := _c.check(); err != nil {
 		return nil, err
 	}
-	_node, _spec := ctc.createSpec()
-	if err := sqlgraph.CreateNode(ctx, ctc.driver, _spec); err != nil {
+	_node, _spec := _c.createSpec()
+	if err := sqlgraph.CreateNode(ctx, _c.driver, _spec); err != nil {
 		if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -137,34 +137,34 @@ func (ctc *CardTypeCreate) sqlSave(ctx context.Context) (*CardType, error) {
 		id := _spec.ID.Value.(int64)
 		_node.ID = int(id)
 	}
-	ctc.mutation.id = &_node.ID
-	ctc.mutation.done = true
+	_c.mutation.id = &_node.ID
+	_c.mutation.done = true
 	return _node, nil
 }
 
-func (ctc *CardTypeCreate) createSpec() (*CardType, *sqlgraph.CreateSpec) {
+func (_c *CardTypeCreate) createSpec() (*CardType, *sqlgraph.CreateSpec) {
 	var (
-		_node = &CardType{config: ctc.config}
+		_node = &CardType{config: _c.config}
 		_spec = sqlgraph.NewCreateSpec(cardtype.Table, sqlgraph.NewFieldSpec(cardtype.FieldID, field.TypeInt))
 	)
-	_spec.OnConflict = ctc.conflict
-	if id, ok := ctc.mutation.ID(); ok {
+	_spec.OnConflict = _c.conflict
+	if id, ok := _c.mutation.ID(); ok {
 		_node.ID = id
 		_spec.ID.Value = id
 	}
-	if value, ok := ctc.mutation.Key(); ok {
+	if value, ok := _c.mutation.Key(); ok {
 		_spec.SetField(cardtype.FieldKey, field.TypeString, value)
 		_node.Key = value
 	}
-	if value, ok := ctc.mutation.NameJa(); ok {
+	if value, ok := _c.mutation.NameJa(); ok {
 		_spec.SetField(cardtype.FieldNameJa, field.TypeString, value)
 		_node.NameJa = value
 	}
-	if value, ok := ctc.mutation.NameEn(); ok {
+	if value, ok := _c.mutation.NameEn(); ok {
 		_spec.SetField(cardtype.FieldNameEn, field.TypeString, value)
 		_node.NameEn = value
 	}
-	if nodes := ctc.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -199,10 +199,10 @@ func (ctc *CardTypeCreate) createSpec() (*CardType, *sqlgraph.CreateSpec) {
 //			SetKey(v+v).
 //		}).
 //		Exec(ctx)
-func (ctc *CardTypeCreate) OnConflict(opts ...sql.ConflictOption) *CardTypeUpsertOne {
-	ctc.conflict = opts
+func (_c *CardTypeCreate) OnConflict(opts ...sql.ConflictOption) *CardTypeUpsertOne {
+	_c.conflict = opts
 	return &CardTypeUpsertOne{
-		create: ctc,
+		create: _c,
 	}
 }
 
@@ -212,10 +212,10 @@ func (ctc *CardTypeCreate) OnConflict(opts ...sql.ConflictOption) *CardTypeUpser
 //	client.CardType.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (ctc *CardTypeCreate) OnConflictColumns(columns ...string) *CardTypeUpsertOne {
-	ctc.conflict = append(ctc.conflict, sql.ConflictColumns(columns...))
+func (_c *CardTypeCreate) OnConflictColumns(columns ...string) *CardTypeUpsertOne {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &CardTypeUpsertOne{
-		create: ctc,
+		create: _c,
 	}
 }
 
@@ -403,16 +403,16 @@ type CardTypeCreateBulk struct {
 }
 
 // Save creates the CardType entities in the database.
-func (ctcb *CardTypeCreateBulk) Save(ctx context.Context) ([]*CardType, error) {
-	if ctcb.err != nil {
-		return nil, ctcb.err
+func (_c *CardTypeCreateBulk) Save(ctx context.Context) ([]*CardType, error) {
+	if _c.err != nil {
+		return nil, _c.err
 	}
-	specs := make([]*sqlgraph.CreateSpec, len(ctcb.builders))
-	nodes := make([]*CardType, len(ctcb.builders))
-	mutators := make([]Mutator, len(ctcb.builders))
-	for i := range ctcb.builders {
+	specs := make([]*sqlgraph.CreateSpec, len(_c.builders))
+	nodes := make([]*CardType, len(_c.builders))
+	mutators := make([]Mutator, len(_c.builders))
+	for i := range _c.builders {
 		func(i int, root context.Context) {
-			builder := ctcb.builders[i]
+			builder := _c.builders[i]
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
 				mutation, ok := m.(*CardTypeMutation)
 				if !ok {
@@ -425,12 +425,12 @@ func (ctcb *CardTypeCreateBulk) Save(ctx context.Context) ([]*CardType, error) {
 				var err error
 				nodes[i], specs[i] = builder.createSpec()
 				if i < len(mutators)-1 {
-					_, err = mutators[i+1].Mutate(root, ctcb.builders[i+1].mutation)
+					_, err = mutators[i+1].Mutate(root, _c.builders[i+1].mutation)
 				} else {
 					spec := &sqlgraph.BatchCreateSpec{Nodes: specs}
-					spec.OnConflict = ctcb.conflict
+					spec.OnConflict = _c.conflict
 					// Invoke the actual operation on the latest mutation in the chain.
-					if err = sqlgraph.BatchCreate(ctx, ctcb.driver, spec); err != nil {
+					if err = sqlgraph.BatchCreate(ctx, _c.driver, spec); err != nil {
 						if sqlgraph.IsConstraintError(err) {
 							err = &ConstraintError{msg: err.Error(), wrap: err}
 						}
@@ -454,7 +454,7 @@ func (ctcb *CardTypeCreateBulk) Save(ctx context.Context) ([]*CardType, error) {
 		}(i, ctx)
 	}
 	if len(mutators) > 0 {
-		if _, err := mutators[0].Mutate(ctx, ctcb.builders[0].mutation); err != nil {
+		if _, err := mutators[0].Mutate(ctx, _c.builders[0].mutation); err != nil {
 			return nil, err
 		}
 	}
@@ -462,8 +462,8 @@ func (ctcb *CardTypeCreateBulk) Save(ctx context.Context) ([]*CardType, error) {
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (ctcb *CardTypeCreateBulk) SaveX(ctx context.Context) []*CardType {
-	v, err := ctcb.Save(ctx)
+func (_c *CardTypeCreateBulk) SaveX(ctx context.Context) []*CardType {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -471,14 +471,14 @@ func (ctcb *CardTypeCreateBulk) SaveX(ctx context.Context) []*CardType {
 }
 
 // Exec executes the query.
-func (ctcb *CardTypeCreateBulk) Exec(ctx context.Context) error {
-	_, err := ctcb.Save(ctx)
+func (_c *CardTypeCreateBulk) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (ctcb *CardTypeCreateBulk) ExecX(ctx context.Context) {
-	if err := ctcb.Exec(ctx); err != nil {
+func (_c *CardTypeCreateBulk) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
@@ -498,10 +498,10 @@ func (ctcb *CardTypeCreateBulk) ExecX(ctx context.Context) {
 //			SetKey(v+v).
 //		}).
 //		Exec(ctx)
-func (ctcb *CardTypeCreateBulk) OnConflict(opts ...sql.ConflictOption) *CardTypeUpsertBulk {
-	ctcb.conflict = opts
+func (_c *CardTypeCreateBulk) OnConflict(opts ...sql.ConflictOption) *CardTypeUpsertBulk {
+	_c.conflict = opts
 	return &CardTypeUpsertBulk{
-		create: ctcb,
+		create: _c,
 	}
 }
 
@@ -511,10 +511,10 @@ func (ctcb *CardTypeCreateBulk) OnConflict(opts ...sql.ConflictOption) *CardType
 //	client.CardType.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (ctcb *CardTypeCreateBulk) OnConflictColumns(columns ...string) *CardTypeUpsertBulk {
-	ctcb.conflict = append(ctcb.conflict, sql.ConflictColumns(columns...))
+func (_c *CardTypeCreateBulk) OnConflictColumns(columns ...string) *CardTypeUpsertBulk {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &CardTypeUpsertBulk{
-		create: ctcb,
+		create: _c,
 	}
 }
 

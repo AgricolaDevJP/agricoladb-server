@@ -24,84 +24,84 @@ type DeckCreate struct {
 }
 
 // SetKey sets the "key" field.
-func (dc *DeckCreate) SetKey(s string) *DeckCreate {
-	dc.mutation.SetKey(s)
-	return dc
+func (_c *DeckCreate) SetKey(v string) *DeckCreate {
+	_c.mutation.SetKey(v)
+	return _c
 }
 
 // SetRevisionID sets the "revision_id" field.
-func (dc *DeckCreate) SetRevisionID(i int) *DeckCreate {
-	dc.mutation.SetRevisionID(i)
-	return dc
+func (_c *DeckCreate) SetRevisionID(v int) *DeckCreate {
+	_c.mutation.SetRevisionID(v)
+	return _c
 }
 
 // SetNameJa sets the "name_ja" field.
-func (dc *DeckCreate) SetNameJa(s string) *DeckCreate {
-	dc.mutation.SetNameJa(s)
-	return dc
+func (_c *DeckCreate) SetNameJa(v string) *DeckCreate {
+	_c.mutation.SetNameJa(v)
+	return _c
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (dc *DeckCreate) SetNillableNameJa(s *string) *DeckCreate {
-	if s != nil {
-		dc.SetNameJa(*s)
+func (_c *DeckCreate) SetNillableNameJa(v *string) *DeckCreate {
+	if v != nil {
+		_c.SetNameJa(*v)
 	}
-	return dc
+	return _c
 }
 
 // SetNameEn sets the "name_en" field.
-func (dc *DeckCreate) SetNameEn(s string) *DeckCreate {
-	dc.mutation.SetNameEn(s)
-	return dc
+func (_c *DeckCreate) SetNameEn(v string) *DeckCreate {
+	_c.mutation.SetNameEn(v)
+	return _c
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (dc *DeckCreate) SetNillableNameEn(s *string) *DeckCreate {
-	if s != nil {
-		dc.SetNameEn(*s)
+func (_c *DeckCreate) SetNillableNameEn(v *string) *DeckCreate {
+	if v != nil {
+		_c.SetNameEn(*v)
 	}
-	return dc
+	return _c
 }
 
 // SetID sets the "id" field.
-func (dc *DeckCreate) SetID(i int) *DeckCreate {
-	dc.mutation.SetID(i)
-	return dc
+func (_c *DeckCreate) SetID(v int) *DeckCreate {
+	_c.mutation.SetID(v)
+	return _c
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (dc *DeckCreate) AddCardIDs(ids ...int) *DeckCreate {
-	dc.mutation.AddCardIDs(ids...)
-	return dc
+func (_c *DeckCreate) AddCardIDs(ids ...int) *DeckCreate {
+	_c.mutation.AddCardIDs(ids...)
+	return _c
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (dc *DeckCreate) AddCards(c ...*Card) *DeckCreate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_c *DeckCreate) AddCards(v ...*Card) *DeckCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return dc.AddCardIDs(ids...)
+	return _c.AddCardIDs(ids...)
 }
 
 // SetRevision sets the "revision" edge to the Revision entity.
-func (dc *DeckCreate) SetRevision(r *Revision) *DeckCreate {
-	return dc.SetRevisionID(r.ID)
+func (_c *DeckCreate) SetRevision(v *Revision) *DeckCreate {
+	return _c.SetRevisionID(v.ID)
 }
 
 // Mutation returns the DeckMutation object of the builder.
-func (dc *DeckCreate) Mutation() *DeckMutation {
-	return dc.mutation
+func (_c *DeckCreate) Mutation() *DeckMutation {
+	return _c.mutation
 }
 
 // Save creates the Deck in the database.
-func (dc *DeckCreate) Save(ctx context.Context) (*Deck, error) {
-	return withHooks(ctx, dc.sqlSave, dc.mutation, dc.hooks)
+func (_c *DeckCreate) Save(ctx context.Context) (*Deck, error) {
+	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
 // SaveX calls Save and panics if Save returns an error.
-func (dc *DeckCreate) SaveX(ctx context.Context) *Deck {
-	v, err := dc.Save(ctx)
+func (_c *DeckCreate) SaveX(ctx context.Context) *Deck {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -109,43 +109,43 @@ func (dc *DeckCreate) SaveX(ctx context.Context) *Deck {
 }
 
 // Exec executes the query.
-func (dc *DeckCreate) Exec(ctx context.Context) error {
-	_, err := dc.Save(ctx)
+func (_c *DeckCreate) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (dc *DeckCreate) ExecX(ctx context.Context) {
-	if err := dc.Exec(ctx); err != nil {
+func (_c *DeckCreate) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (dc *DeckCreate) check() error {
-	if _, ok := dc.mutation.Key(); !ok {
+func (_c *DeckCreate) check() error {
+	if _, ok := _c.mutation.Key(); !ok {
 		return &ValidationError{Name: "key", err: errors.New(`ent: missing required field "Deck.key"`)}
 	}
-	if v, ok := dc.mutation.Key(); ok {
+	if v, ok := _c.mutation.Key(); ok {
 		if err := deck.KeyValidator(v); err != nil {
 			return &ValidationError{Name: "key", err: fmt.Errorf(`ent: validator failed for field "Deck.key": %w`, err)}
 		}
 	}
-	if _, ok := dc.mutation.RevisionID(); !ok {
+	if _, ok := _c.mutation.RevisionID(); !ok {
 		return &ValidationError{Name: "revision_id", err: errors.New(`ent: missing required field "Deck.revision_id"`)}
 	}
-	if len(dc.mutation.RevisionIDs()) == 0 {
+	if len(_c.mutation.RevisionIDs()) == 0 {
 		return &ValidationError{Name: "revision", err: errors.New(`ent: missing required edge "Deck.revision"`)}
 	}
 	return nil
 }
 
-func (dc *DeckCreate) sqlSave(ctx context.Context) (*Deck, error) {
-	if err := dc.check(); err != nil {
+func (_c *DeckCreate) sqlSave(ctx context.Context) (*Deck, error) {
+	if err := _c.check(); err != nil {
 		return nil, err
 	}
-	_node, _spec := dc.createSpec()
-	if err := sqlgraph.CreateNode(ctx, dc.driver, _spec); err != nil {
+	_node, _spec := _c.createSpec()
+	if err := sqlgraph.CreateNode(ctx, _c.driver, _spec); err != nil {
 		if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -155,34 +155,34 @@ func (dc *DeckCreate) sqlSave(ctx context.Context) (*Deck, error) {
 		id := _spec.ID.Value.(int64)
 		_node.ID = int(id)
 	}
-	dc.mutation.id = &_node.ID
-	dc.mutation.done = true
+	_c.mutation.id = &_node.ID
+	_c.mutation.done = true
 	return _node, nil
 }
 
-func (dc *DeckCreate) createSpec() (*Deck, *sqlgraph.CreateSpec) {
+func (_c *DeckCreate) createSpec() (*Deck, *sqlgraph.CreateSpec) {
 	var (
-		_node = &Deck{config: dc.config}
+		_node = &Deck{config: _c.config}
 		_spec = sqlgraph.NewCreateSpec(deck.Table, sqlgraph.NewFieldSpec(deck.FieldID, field.TypeInt))
 	)
-	_spec.OnConflict = dc.conflict
-	if id, ok := dc.mutation.ID(); ok {
+	_spec.OnConflict = _c.conflict
+	if id, ok := _c.mutation.ID(); ok {
 		_node.ID = id
 		_spec.ID.Value = id
 	}
-	if value, ok := dc.mutation.Key(); ok {
+	if value, ok := _c.mutation.Key(); ok {
 		_spec.SetField(deck.FieldKey, field.TypeString, value)
 		_node.Key = value
 	}
-	if value, ok := dc.mutation.NameJa(); ok {
+	if value, ok := _c.mutation.NameJa(); ok {
 		_spec.SetField(deck.FieldNameJa, field.TypeString, value)
 		_node.NameJa = value
 	}
-	if value, ok := dc.mutation.NameEn(); ok {
+	if value, ok := _c.mutation.NameEn(); ok {
 		_spec.SetField(deck.FieldNameEn, field.TypeString, value)
 		_node.NameEn = value
 	}
-	if nodes := dc.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -198,7 +198,7 @@ func (dc *DeckCreate) createSpec() (*Deck, *sqlgraph.CreateSpec) {
 		}
 		_spec.Edges = append(_spec.Edges, edge)
 	}
-	if nodes := dc.mutation.RevisionIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.RevisionIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -234,10 +234,10 @@ func (dc *DeckCreate) createSpec() (*Deck, *sqlgraph.CreateSpec) {
 //			SetKey(v+v).
 //		}).
 //		Exec(ctx)
-func (dc *DeckCreate) OnConflict(opts ...sql.ConflictOption) *DeckUpsertOne {
-	dc.conflict = opts
+func (_c *DeckCreate) OnConflict(opts ...sql.ConflictOption) *DeckUpsertOne {
+	_c.conflict = opts
 	return &DeckUpsertOne{
-		create: dc,
+		create: _c,
 	}
 }
 
@@ -247,10 +247,10 @@ func (dc *DeckCreate) OnConflict(opts ...sql.ConflictOption) *DeckUpsertOne {
 //	client.Deck.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (dc *DeckCreate) OnConflictColumns(columns ...string) *DeckUpsertOne {
-	dc.conflict = append(dc.conflict, sql.ConflictColumns(columns...))
+func (_c *DeckCreate) OnConflictColumns(columns ...string) *DeckUpsertOne {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &DeckUpsertOne{
-		create: dc,
+		create: _c,
 	}
 }
 
@@ -441,16 +441,16 @@ type DeckCreateBulk struct {
 }
 
 // Save creates the Deck entities in the database.
-func (dcb *DeckCreateBulk) Save(ctx context.Context) ([]*Deck, error) {
-	if dcb.err != nil {
-		return nil, dcb.err
+func (_c *DeckCreateBulk) Save(ctx context.Context) ([]*Deck, error) {
+	if _c.err != nil {
+		return nil, _c.err
 	}
-	specs := make([]*sqlgraph.CreateSpec, len(dcb.builders))
-	nodes := make([]*Deck, len(dcb.builders))
-	mutators := make([]Mutator, len(dcb.builders))
-	for i := range dcb.builders {
+	specs := make([]*sqlgraph.CreateSpec, len(_c.builders))
+	nodes := make([]*Deck, len(_c.builders))
+	mutators := make([]Mutator, len(_c.builders))
+	for i := range _c.builders {
 		func(i int, root context.Context) {
-			builder := dcb.builders[i]
+			builder := _c.builders[i]
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
 				mutation, ok := m.(*DeckMutation)
 				if !ok {
@@ -463,12 +463,12 @@ func (dcb *DeckCreateBulk) Save(ctx context.Context) ([]*Deck, error) {
 				var err error
 				nodes[i], specs[i] = builder.createSpec()
 				if i < len(mutators)-1 {
-					_, err = mutators[i+1].Mutate(root, dcb.builders[i+1].mutation)
+					_, err = mutators[i+1].Mutate(root, _c.builders[i+1].mutation)
 				} else {
 					spec := &sqlgraph.BatchCreateSpec{Nodes: specs}
-					spec.OnConflict = dcb.conflict
+					spec.OnConflict = _c.conflict
 					// Invoke the actual operation on the latest mutation in the chain.
-					if err = sqlgraph.BatchCreate(ctx, dcb.driver, spec); err != nil {
+					if err = sqlgraph.BatchCreate(ctx, _c.driver, spec); err != nil {
 						if sqlgraph.IsConstraintError(err) {
 							err = &ConstraintError{msg: err.Error(), wrap: err}
 						}
@@ -492,7 +492,7 @@ func (dcb *DeckCreateBulk) Save(ctx context.Context) ([]*Deck, error) {
 		}(i, ctx)
 	}
 	if len(mutators) > 0 {
-		if _, err := mutators[0].Mutate(ctx, dcb.builders[0].mutation); err != nil {
+		if _, err := mutators[0].Mutate(ctx, _c.builders[0].mutation); err != nil {
 			return nil, err
 		}
 	}
@@ -500,8 +500,8 @@ func (dcb *DeckCreateBulk) Save(ctx context.Context) ([]*Deck, error) {
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (dcb *DeckCreateBulk) SaveX(ctx context.Context) []*Deck {
-	v, err := dcb.Save(ctx)
+func (_c *DeckCreateBulk) SaveX(ctx context.Context) []*Deck {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -509,14 +509,14 @@ func (dcb *DeckCreateBulk) SaveX(ctx context.Context) []*Deck {
 }
 
 // Exec executes the query.
-func (dcb *DeckCreateBulk) Exec(ctx context.Context) error {
-	_, err := dcb.Save(ctx)
+func (_c *DeckCreateBulk) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (dcb *DeckCreateBulk) ExecX(ctx context.Context) {
-	if err := dcb.Exec(ctx); err != nil {
+func (_c *DeckCreateBulk) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
@@ -536,10 +536,10 @@ func (dcb *DeckCreateBulk) ExecX(ctx context.Context) {
 //			SetKey(v+v).
 //		}).
 //		Exec(ctx)
-func (dcb *DeckCreateBulk) OnConflict(opts ...sql.ConflictOption) *DeckUpsertBulk {
-	dcb.conflict = opts
+func (_c *DeckCreateBulk) OnConflict(opts ...sql.ConflictOption) *DeckUpsertBulk {
+	_c.conflict = opts
 	return &DeckUpsertBulk{
-		create: dcb,
+		create: _c,
 	}
 }
 
@@ -549,10 +549,10 @@ func (dcb *DeckCreateBulk) OnConflict(opts ...sql.ConflictOption) *DeckUpsertBul
 //	client.Deck.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (dcb *DeckCreateBulk) OnConflictColumns(columns ...string) *DeckUpsertBulk {
-	dcb.conflict = append(dcb.conflict, sql.ConflictColumns(columns...))
+func (_c *DeckCreateBulk) OnConflictColumns(columns ...string) *DeckUpsertBulk {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &DeckUpsertBulk{
-		create: dcb,
+		create: _c,
 	}
 }
 

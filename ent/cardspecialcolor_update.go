@@ -23,100 +23,100 @@ type CardSpecialColorUpdate struct {
 }
 
 // Where appends a list predicates to the CardSpecialColorUpdate builder.
-func (cscu *CardSpecialColorUpdate) Where(ps ...predicate.CardSpecialColor) *CardSpecialColorUpdate {
-	cscu.mutation.Where(ps...)
-	return cscu
+func (_u *CardSpecialColorUpdate) Where(ps ...predicate.CardSpecialColor) *CardSpecialColorUpdate {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // SetNameJa sets the "name_ja" field.
-func (cscu *CardSpecialColorUpdate) SetNameJa(s string) *CardSpecialColorUpdate {
-	cscu.mutation.SetNameJa(s)
-	return cscu
+func (_u *CardSpecialColorUpdate) SetNameJa(v string) *CardSpecialColorUpdate {
+	_u.mutation.SetNameJa(v)
+	return _u
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (cscu *CardSpecialColorUpdate) SetNillableNameJa(s *string) *CardSpecialColorUpdate {
-	if s != nil {
-		cscu.SetNameJa(*s)
+func (_u *CardSpecialColorUpdate) SetNillableNameJa(v *string) *CardSpecialColorUpdate {
+	if v != nil {
+		_u.SetNameJa(*v)
 	}
-	return cscu
+	return _u
 }
 
 // ClearNameJa clears the value of the "name_ja" field.
-func (cscu *CardSpecialColorUpdate) ClearNameJa() *CardSpecialColorUpdate {
-	cscu.mutation.ClearNameJa()
-	return cscu
+func (_u *CardSpecialColorUpdate) ClearNameJa() *CardSpecialColorUpdate {
+	_u.mutation.ClearNameJa()
+	return _u
 }
 
 // SetNameEn sets the "name_en" field.
-func (cscu *CardSpecialColorUpdate) SetNameEn(s string) *CardSpecialColorUpdate {
-	cscu.mutation.SetNameEn(s)
-	return cscu
+func (_u *CardSpecialColorUpdate) SetNameEn(v string) *CardSpecialColorUpdate {
+	_u.mutation.SetNameEn(v)
+	return _u
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (cscu *CardSpecialColorUpdate) SetNillableNameEn(s *string) *CardSpecialColorUpdate {
-	if s != nil {
-		cscu.SetNameEn(*s)
+func (_u *CardSpecialColorUpdate) SetNillableNameEn(v *string) *CardSpecialColorUpdate {
+	if v != nil {
+		_u.SetNameEn(*v)
 	}
-	return cscu
+	return _u
 }
 
 // ClearNameEn clears the value of the "name_en" field.
-func (cscu *CardSpecialColorUpdate) ClearNameEn() *CardSpecialColorUpdate {
-	cscu.mutation.ClearNameEn()
-	return cscu
+func (_u *CardSpecialColorUpdate) ClearNameEn() *CardSpecialColorUpdate {
+	_u.mutation.ClearNameEn()
+	return _u
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (cscu *CardSpecialColorUpdate) AddCardIDs(ids ...int) *CardSpecialColorUpdate {
-	cscu.mutation.AddCardIDs(ids...)
-	return cscu
+func (_u *CardSpecialColorUpdate) AddCardIDs(ids ...int) *CardSpecialColorUpdate {
+	_u.mutation.AddCardIDs(ids...)
+	return _u
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (cscu *CardSpecialColorUpdate) AddCards(c ...*Card) *CardSpecialColorUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardSpecialColorUpdate) AddCards(v ...*Card) *CardSpecialColorUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cscu.AddCardIDs(ids...)
+	return _u.AddCardIDs(ids...)
 }
 
 // Mutation returns the CardSpecialColorMutation object of the builder.
-func (cscu *CardSpecialColorUpdate) Mutation() *CardSpecialColorMutation {
-	return cscu.mutation
+func (_u *CardSpecialColorUpdate) Mutation() *CardSpecialColorMutation {
+	return _u.mutation
 }
 
 // ClearCards clears all "cards" edges to the Card entity.
-func (cscu *CardSpecialColorUpdate) ClearCards() *CardSpecialColorUpdate {
-	cscu.mutation.ClearCards()
-	return cscu
+func (_u *CardSpecialColorUpdate) ClearCards() *CardSpecialColorUpdate {
+	_u.mutation.ClearCards()
+	return _u
 }
 
 // RemoveCardIDs removes the "cards" edge to Card entities by IDs.
-func (cscu *CardSpecialColorUpdate) RemoveCardIDs(ids ...int) *CardSpecialColorUpdate {
-	cscu.mutation.RemoveCardIDs(ids...)
-	return cscu
+func (_u *CardSpecialColorUpdate) RemoveCardIDs(ids ...int) *CardSpecialColorUpdate {
+	_u.mutation.RemoveCardIDs(ids...)
+	return _u
 }
 
 // RemoveCards removes "cards" edges to Card entities.
-func (cscu *CardSpecialColorUpdate) RemoveCards(c ...*Card) *CardSpecialColorUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardSpecialColorUpdate) RemoveCards(v ...*Card) *CardSpecialColorUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cscu.RemoveCardIDs(ids...)
+	return _u.RemoveCardIDs(ids...)
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
-func (cscu *CardSpecialColorUpdate) Save(ctx context.Context) (int, error) {
-	return withHooks(ctx, cscu.sqlSave, cscu.mutation, cscu.hooks)
+func (_u *CardSpecialColorUpdate) Save(ctx context.Context) (int, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (cscu *CardSpecialColorUpdate) SaveX(ctx context.Context) int {
-	affected, err := cscu.Save(ctx)
+func (_u *CardSpecialColorUpdate) SaveX(ctx context.Context) int {
+	affected, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -124,40 +124,40 @@ func (cscu *CardSpecialColorUpdate) SaveX(ctx context.Context) int {
 }
 
 // Exec executes the query.
-func (cscu *CardSpecialColorUpdate) Exec(ctx context.Context) error {
-	_, err := cscu.Save(ctx)
+func (_u *CardSpecialColorUpdate) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cscu *CardSpecialColorUpdate) ExecX(ctx context.Context) {
-	if err := cscu.Exec(ctx); err != nil {
+func (_u *CardSpecialColorUpdate) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
-func (cscu *CardSpecialColorUpdate) sqlSave(ctx context.Context) (n int, err error) {
+func (_u *CardSpecialColorUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	_spec := sqlgraph.NewUpdateSpec(cardspecialcolor.Table, cardspecialcolor.Columns, sqlgraph.NewFieldSpec(cardspecialcolor.FieldID, field.TypeInt))
-	if ps := cscu.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := cscu.mutation.NameJa(); ok {
+	if value, ok := _u.mutation.NameJa(); ok {
 		_spec.SetField(cardspecialcolor.FieldNameJa, field.TypeString, value)
 	}
-	if cscu.mutation.NameJaCleared() {
+	if _u.mutation.NameJaCleared() {
 		_spec.ClearField(cardspecialcolor.FieldNameJa, field.TypeString)
 	}
-	if value, ok := cscu.mutation.NameEn(); ok {
+	if value, ok := _u.mutation.NameEn(); ok {
 		_spec.SetField(cardspecialcolor.FieldNameEn, field.TypeString, value)
 	}
-	if cscu.mutation.NameEnCleared() {
+	if _u.mutation.NameEnCleared() {
 		_spec.ClearField(cardspecialcolor.FieldNameEn, field.TypeString)
 	}
-	if cscu.mutation.CardsCleared() {
+	if _u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -170,7 +170,7 @@ func (cscu *CardSpecialColorUpdate) sqlSave(ctx context.Context) (n int, err err
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cscu.mutation.RemovedCardsIDs(); len(nodes) > 0 && !cscu.mutation.CardsCleared() {
+	if nodes := _u.mutation.RemovedCardsIDs(); len(nodes) > 0 && !_u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -186,7 +186,7 @@ func (cscu *CardSpecialColorUpdate) sqlSave(ctx context.Context) (n int, err err
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cscu.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -202,7 +202,7 @@ func (cscu *CardSpecialColorUpdate) sqlSave(ctx context.Context) (n int, err err
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if n, err = sqlgraph.UpdateNodes(ctx, cscu.driver, _spec); err != nil {
+	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{cardspecialcolor.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -210,8 +210,8 @@ func (cscu *CardSpecialColorUpdate) sqlSave(ctx context.Context) (n int, err err
 		}
 		return 0, err
 	}
-	cscu.mutation.done = true
-	return n, nil
+	_u.mutation.done = true
+	return _node, nil
 }
 
 // CardSpecialColorUpdateOne is the builder for updating a single CardSpecialColor entity.
@@ -223,107 +223,107 @@ type CardSpecialColorUpdateOne struct {
 }
 
 // SetNameJa sets the "name_ja" field.
-func (cscuo *CardSpecialColorUpdateOne) SetNameJa(s string) *CardSpecialColorUpdateOne {
-	cscuo.mutation.SetNameJa(s)
-	return cscuo
+func (_u *CardSpecialColorUpdateOne) SetNameJa(v string) *CardSpecialColorUpdateOne {
+	_u.mutation.SetNameJa(v)
+	return _u
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (cscuo *CardSpecialColorUpdateOne) SetNillableNameJa(s *string) *CardSpecialColorUpdateOne {
-	if s != nil {
-		cscuo.SetNameJa(*s)
+func (_u *CardSpecialColorUpdateOne) SetNillableNameJa(v *string) *CardSpecialColorUpdateOne {
+	if v != nil {
+		_u.SetNameJa(*v)
 	}
-	return cscuo
+	return _u
 }
 
 // ClearNameJa clears the value of the "name_ja" field.
-func (cscuo *CardSpecialColorUpdateOne) ClearNameJa() *CardSpecialColorUpdateOne {
-	cscuo.mutation.ClearNameJa()
-	return cscuo
+func (_u *CardSpecialColorUpdateOne) ClearNameJa() *CardSpecialColorUpdateOne {
+	_u.mutation.ClearNameJa()
+	return _u
 }
 
 // SetNameEn sets the "name_en" field.
-func (cscuo *CardSpecialColorUpdateOne) SetNameEn(s string) *CardSpecialColorUpdateOne {
-	cscuo.mutation.SetNameEn(s)
-	return cscuo
+func (_u *CardSpecialColorUpdateOne) SetNameEn(v string) *CardSpecialColorUpdateOne {
+	_u.mutation.SetNameEn(v)
+	return _u
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (cscuo *CardSpecialColorUpdateOne) SetNillableNameEn(s *string) *CardSpecialColorUpdateOne {
-	if s != nil {
-		cscuo.SetNameEn(*s)
+func (_u *CardSpecialColorUpdateOne) SetNillableNameEn(v *string) *CardSpecialColorUpdateOne {
+	if v != nil {
+		_u.SetNameEn(*v)
 	}
-	return cscuo
+	return _u
 }
 
 // ClearNameEn clears the value of the "name_en" field.
-func (cscuo *CardSpecialColorUpdateOne) ClearNameEn() *CardSpecialColorUpdateOne {
-	cscuo.mutation.ClearNameEn()
-	return cscuo
+func (_u *CardSpecialColorUpdateOne) ClearNameEn() *CardSpecialColorUpdateOne {
+	_u.mutation.ClearNameEn()
+	return _u
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (cscuo *CardSpecialColorUpdateOne) AddCardIDs(ids ...int) *CardSpecialColorUpdateOne {
-	cscuo.mutation.AddCardIDs(ids...)
-	return cscuo
+func (_u *CardSpecialColorUpdateOne) AddCardIDs(ids ...int) *CardSpecialColorUpdateOne {
+	_u.mutation.AddCardIDs(ids...)
+	return _u
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (cscuo *CardSpecialColorUpdateOne) AddCards(c ...*Card) *CardSpecialColorUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardSpecialColorUpdateOne) AddCards(v ...*Card) *CardSpecialColorUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cscuo.AddCardIDs(ids...)
+	return _u.AddCardIDs(ids...)
 }
 
 // Mutation returns the CardSpecialColorMutation object of the builder.
-func (cscuo *CardSpecialColorUpdateOne) Mutation() *CardSpecialColorMutation {
-	return cscuo.mutation
+func (_u *CardSpecialColorUpdateOne) Mutation() *CardSpecialColorMutation {
+	return _u.mutation
 }
 
 // ClearCards clears all "cards" edges to the Card entity.
-func (cscuo *CardSpecialColorUpdateOne) ClearCards() *CardSpecialColorUpdateOne {
-	cscuo.mutation.ClearCards()
-	return cscuo
+func (_u *CardSpecialColorUpdateOne) ClearCards() *CardSpecialColorUpdateOne {
+	_u.mutation.ClearCards()
+	return _u
 }
 
 // RemoveCardIDs removes the "cards" edge to Card entities by IDs.
-func (cscuo *CardSpecialColorUpdateOne) RemoveCardIDs(ids ...int) *CardSpecialColorUpdateOne {
-	cscuo.mutation.RemoveCardIDs(ids...)
-	return cscuo
+func (_u *CardSpecialColorUpdateOne) RemoveCardIDs(ids ...int) *CardSpecialColorUpdateOne {
+	_u.mutation.RemoveCardIDs(ids...)
+	return _u
 }
 
 // RemoveCards removes "cards" edges to Card entities.
-func (cscuo *CardSpecialColorUpdateOne) RemoveCards(c ...*Card) *CardSpecialColorUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardSpecialColorUpdateOne) RemoveCards(v ...*Card) *CardSpecialColorUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cscuo.RemoveCardIDs(ids...)
+	return _u.RemoveCardIDs(ids...)
 }
 
 // Where appends a list predicates to the CardSpecialColorUpdate builder.
-func (cscuo *CardSpecialColorUpdateOne) Where(ps ...predicate.CardSpecialColor) *CardSpecialColorUpdateOne {
-	cscuo.mutation.Where(ps...)
-	return cscuo
+func (_u *CardSpecialColorUpdateOne) Where(ps ...predicate.CardSpecialColor) *CardSpecialColorUpdateOne {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // Select allows selecting one or more fields (columns) of the returned entity.
 // The default is selecting all fields defined in the entity schema.
-func (cscuo *CardSpecialColorUpdateOne) Select(field string, fields ...string) *CardSpecialColorUpdateOne {
-	cscuo.fields = append([]string{field}, fields...)
-	return cscuo
+func (_u *CardSpecialColorUpdateOne) Select(field string, fields ...string) *CardSpecialColorUpdateOne {
+	_u.fields = append([]string{field}, fields...)
+	return _u
 }
 
 // Save executes the query and returns the updated CardSpecialColor entity.
-func (cscuo *CardSpecialColorUpdateOne) Save(ctx context.Context) (*CardSpecialColor, error) {
-	return withHooks(ctx, cscuo.sqlSave, cscuo.mutation, cscuo.hooks)
+func (_u *CardSpecialColorUpdateOne) Save(ctx context.Context) (*CardSpecialColor, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (cscuo *CardSpecialColorUpdateOne) SaveX(ctx context.Context) *CardSpecialColor {
-	node, err := cscuo.Save(ctx)
+func (_u *CardSpecialColorUpdateOne) SaveX(ctx context.Context) *CardSpecialColor {
+	node, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -331,26 +331,26 @@ func (cscuo *CardSpecialColorUpdateOne) SaveX(ctx context.Context) *CardSpecialC
 }
 
 // Exec executes the query on the entity.
-func (cscuo *CardSpecialColorUpdateOne) Exec(ctx context.Context) error {
-	_, err := cscuo.Save(ctx)
+func (_u *CardSpecialColorUpdateOne) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cscuo *CardSpecialColorUpdateOne) ExecX(ctx context.Context) {
-	if err := cscuo.Exec(ctx); err != nil {
+func (_u *CardSpecialColorUpdateOne) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
-func (cscuo *CardSpecialColorUpdateOne) sqlSave(ctx context.Context) (_node *CardSpecialColor, err error) {
+func (_u *CardSpecialColorUpdateOne) sqlSave(ctx context.Context) (_node *CardSpecialColor, err error) {
 	_spec := sqlgraph.NewUpdateSpec(cardspecialcolor.Table, cardspecialcolor.Columns, sqlgraph.NewFieldSpec(cardspecialcolor.FieldID, field.TypeInt))
-	id, ok := cscuo.mutation.ID()
+	id, ok := _u.mutation.ID()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "CardSpecialColor.id" for update`)}
 	}
 	_spec.Node.ID.Value = id
-	if fields := cscuo.fields; len(fields) > 0 {
+	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, cardspecialcolor.FieldID)
 		for _, f := range fields {
@@ -362,26 +362,26 @@ func (cscuo *CardSpecialColorUpdateOne) sqlSave(ctx context.Context) (_node *Car
 			}
 		}
 	}
-	if ps := cscuo.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := cscuo.mutation.NameJa(); ok {
+	if value, ok := _u.mutation.NameJa(); ok {
 		_spec.SetField(cardspecialcolor.FieldNameJa, field.TypeString, value)
 	}
-	if cscuo.mutation.NameJaCleared() {
+	if _u.mutation.NameJaCleared() {
 		_spec.ClearField(cardspecialcolor.FieldNameJa, field.TypeString)
 	}
-	if value, ok := cscuo.mutation.NameEn(); ok {
+	if value, ok := _u.mutation.NameEn(); ok {
 		_spec.SetField(cardspecialcolor.FieldNameEn, field.TypeString, value)
 	}
-	if cscuo.mutation.NameEnCleared() {
+	if _u.mutation.NameEnCleared() {
 		_spec.ClearField(cardspecialcolor.FieldNameEn, field.TypeString)
 	}
-	if cscuo.mutation.CardsCleared() {
+	if _u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -394,7 +394,7 @@ func (cscuo *CardSpecialColorUpdateOne) sqlSave(ctx context.Context) (_node *Car
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cscuo.mutation.RemovedCardsIDs(); len(nodes) > 0 && !cscuo.mutation.CardsCleared() {
+	if nodes := _u.mutation.RemovedCardsIDs(); len(nodes) > 0 && !_u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -410,7 +410,7 @@ func (cscuo *CardSpecialColorUpdateOne) sqlSave(ctx context.Context) (_node *Car
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := cscuo.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -426,10 +426,10 @@ func (cscuo *CardSpecialColorUpdateOne) sqlSave(ctx context.Context) (_node *Car
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	_node = &CardSpecialColor{config: cscuo.config}
+	_node = &CardSpecialColor{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
-	if err = sqlgraph.UpdateNode(ctx, cscuo.driver, _spec); err != nil {
+	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{cardspecialcolor.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -437,6 +437,6 @@ func (cscuo *CardSpecialColorUpdateOne) sqlSave(ctx context.Context) (_node *Car
 		}
 		return nil, err
 	}
-	cscuo.mutation.done = true
+	_u.mutation.done = true
 	return _node, nil
 }

@@ -34,44 +34,44 @@ type CardSpecialColorQuery struct {
 }
 
 // Where adds a new predicate for the CardSpecialColorQuery builder.
-func (cscq *CardSpecialColorQuery) Where(ps ...predicate.CardSpecialColor) *CardSpecialColorQuery {
-	cscq.predicates = append(cscq.predicates, ps...)
-	return cscq
+func (_q *CardSpecialColorQuery) Where(ps ...predicate.CardSpecialColor) *CardSpecialColorQuery {
+	_q.predicates = append(_q.predicates, ps...)
+	return _q
 }
 
 // Limit the number of records to be returned by this query.
-func (cscq *CardSpecialColorQuery) Limit(limit int) *CardSpecialColorQuery {
-	cscq.ctx.Limit = &limit
-	return cscq
+func (_q *CardSpecialColorQuery) Limit(limit int) *CardSpecialColorQuery {
+	_q.ctx.Limit = &limit
+	return _q
 }
 
 // Offset to start from.
-func (cscq *CardSpecialColorQuery) Offset(offset int) *CardSpecialColorQuery {
-	cscq.ctx.Offset = &offset
-	return cscq
+func (_q *CardSpecialColorQuery) Offset(offset int) *CardSpecialColorQuery {
+	_q.ctx.Offset = &offset
+	return _q
 }
 
 // Unique configures the query builder to filter duplicate records on query.
 // By default, unique is set to true, and can be disabled using this method.
-func (cscq *CardSpecialColorQuery) Unique(unique bool) *CardSpecialColorQuery {
-	cscq.ctx.Unique = &unique
-	return cscq
+func (_q *CardSpecialColorQuery) Unique(unique bool) *CardSpecialColorQuery {
+	_q.ctx.Unique = &unique
+	return _q
 }
 
 // Order specifies how the records should be ordered.
-func (cscq *CardSpecialColorQuery) Order(o ...cardspecialcolor.OrderOption) *CardSpecialColorQuery {
-	cscq.order = append(cscq.order, o...)
-	return cscq
+func (_q *CardSpecialColorQuery) Order(o ...cardspecialcolor.OrderOption) *CardSpecialColorQuery {
+	_q.order = append(_q.order, o...)
+	return _q
 }
 
 // QueryCards chains the current query on the "cards" edge.
-func (cscq *CardSpecialColorQuery) QueryCards() *CardQuery {
-	query := (&CardClient{config: cscq.config}).Query()
+func (_q *CardSpecialColorQuery) QueryCards() *CardQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	query.path = func(ctx context.Context) (fromU *sql.Selector, err error) {
-		if err := cscq.prepareQuery(ctx); err != nil {
+		if err := _q.prepareQuery(ctx); err != nil {
 			return nil, err
 		}
-		selector := cscq.sqlQuery(ctx)
+		selector := _q.sqlQuery(ctx)
 		if err := selector.Err(); err != nil {
 			return nil, err
 		}
@@ -80,7 +80,7 @@ func (cscq *CardSpecialColorQuery) QueryCards() *CardQuery {
 			sqlgraph.To(card.Table, card.FieldID),
 			sqlgraph.Edge(sqlgraph.O2M, false, cardspecialcolor.CardsTable, cardspecialcolor.CardsColumn),
 		)
-		fromU = sqlgraph.SetNeighbors(cscq.driver.Dialect(), step)
+		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
 	}
 	return query
@@ -88,8 +88,8 @@ func (cscq *CardSpecialColorQuery) QueryCards() *CardQuery {
 
 // First returns the first CardSpecialColor entity from the query.
 // Returns a *NotFoundError when no CardSpecialColor was found.
-func (cscq *CardSpecialColorQuery) First(ctx context.Context) (*CardSpecialColor, error) {
-	nodes, err := cscq.Limit(1).All(setContextOp(ctx, cscq.ctx, ent.OpQueryFirst))
+func (_q *CardSpecialColorQuery) First(ctx context.Context) (*CardSpecialColor, error) {
+	nodes, err := _q.Limit(1).All(setContextOp(ctx, _q.ctx, ent.OpQueryFirst))
 	if err != nil {
 		return nil, err
 	}
@@ -100,8 +100,8 @@ func (cscq *CardSpecialColorQuery) First(ctx context.Context) (*CardSpecialColor
 }
 
 // FirstX is like First, but panics if an error occurs.
-func (cscq *CardSpecialColorQuery) FirstX(ctx context.Context) *CardSpecialColor {
-	node, err := cscq.First(ctx)
+func (_q *CardSpecialColorQuery) FirstX(ctx context.Context) *CardSpecialColor {
+	node, err := _q.First(ctx)
 	if err != nil && !IsNotFound(err) {
 		panic(err)
 	}
@@ -110,9 +110,9 @@ func (cscq *CardSpecialColorQuery) FirstX(ctx context.Context) *CardSpecialColor
 
 // FirstID returns the first CardSpecialColor ID from the query.
 // Returns a *NotFoundError when no CardSpecialColor ID was found.
-func (cscq *CardSpecialColorQuery) FirstID(ctx context.Context) (id int, err error) {
+func (_q *CardSpecialColorQuery) FirstID(ctx context.Context) (id int, err error) {
 	var ids []int
-	if ids, err = cscq.Limit(1).IDs(setContextOp(ctx, cscq.ctx, ent.OpQueryFirstID)); err != nil {
+	if ids, err = _q.Limit(1).IDs(setContextOp(ctx, _q.ctx, ent.OpQueryFirstID)); err != nil {
 		return
 	}
 	if len(ids) == 0 {
@@ -123,8 +123,8 @@ func (cscq *CardSpecialColorQuery) FirstID(ctx context.Context) (id int, err err
 }
 
 // FirstIDX is like FirstID, but panics if an error occurs.
-func (cscq *CardSpecialColorQuery) FirstIDX(ctx context.Context) int {
-	id, err := cscq.FirstID(ctx)
+func (_q *CardSpecialColorQuery) FirstIDX(ctx context.Context) int {
+	id, err := _q.FirstID(ctx)
 	if err != nil && !IsNotFound(err) {
 		panic(err)
 	}
@@ -134,8 +134,8 @@ func (cscq *CardSpecialColorQuery) FirstIDX(ctx context.Context) int {
 // Only returns a single CardSpecialColor entity found by the query, ensuring it only returns one.
 // Returns a *NotSingularError when more than one CardSpecialColor entity is found.
 // Returns a *NotFoundError when no CardSpecialColor entities are found.
-func (cscq *CardSpecialColorQuery) Only(ctx context.Context) (*CardSpecialColor, error) {
-	nodes, err := cscq.Limit(2).All(setContextOp(ctx, cscq.ctx, ent.OpQueryOnly))
+func (_q *CardSpecialColorQuery) Only(ctx context.Context) (*CardSpecialColor, error) {
+	nodes, err := _q.Limit(2).All(setContextOp(ctx, _q.ctx, ent.OpQueryOnly))
 	if err != nil {
 		return nil, err
 	}
@@ -150,8 +150,8 @@ func (cscq *CardSpecialColorQuery) Only(ctx context.Context) (*CardSpecialColor,
 }
 
 // OnlyX is like Only, but panics if an error occurs.
-func (cscq *CardSpecialColorQuery) OnlyX(ctx context.Context) *CardSpecialColor {
-	node, err := cscq.Only(ctx)
+func (_q *CardSpecialColorQuery) OnlyX(ctx context.Context) *CardSpecialColor {
+	node, err := _q.Only(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -161,9 +161,9 @@ func (cscq *CardSpecialColorQuery) OnlyX(ctx context.Context) *CardSpecialColor 
 // OnlyID is like Only, but returns the only CardSpecialColor ID in the query.
 // Returns a *NotSingularError when more than one CardSpecialColor ID is found.
 // Returns a *NotFoundError when no entities are found.
-func (cscq *CardSpecialColorQuery) OnlyID(ctx context.Context) (id int, err error) {
+func (_q *CardSpecialColorQuery) OnlyID(ctx context.Context) (id int, err error) {
 	var ids []int
-	if ids, err = cscq.Limit(2).IDs(setContextOp(ctx, cscq.ctx, ent.OpQueryOnlyID)); err != nil {
+	if ids, err = _q.Limit(2).IDs(setContextOp(ctx, _q.ctx, ent.OpQueryOnlyID)); err != nil {
 		return
 	}
 	switch len(ids) {
@@ -178,8 +178,8 @@ func (cscq *CardSpecialColorQuery) OnlyID(ctx context.Context) (id int, err erro
 }
 
 // OnlyIDX is like OnlyID, but panics if an error occurs.
-func (cscq *CardSpecialColorQuery) OnlyIDX(ctx context.Context) int {
-	id, err := cscq.OnlyID(ctx)
+func (_q *CardSpecialColorQuery) OnlyIDX(ctx context.Context) int {
+	id, err := _q.OnlyID(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -187,18 +187,18 @@ func (cscq *CardSpecialColorQuery) OnlyIDX(ctx context.Context) int {
 }
 
 // All executes the query and returns a list of CardSpecialColors.
-func (cscq *CardSpecialColorQuery) All(ctx context.Context) ([]*CardSpecialColor, error) {
-	ctx = setContextOp(ctx, cscq.ctx, ent.OpQueryAll)
-	if err := cscq.prepareQuery(ctx); err != nil {
+func (_q *CardSpecialColorQuery) All(ctx context.Context) ([]*CardSpecialColor, error) {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryAll)
+	if err := _q.prepareQuery(ctx); err != nil {
 		return nil, err
 	}
 	qr := querierAll[[]*CardSpecialColor, *CardSpecialColorQuery]()
-	return withInterceptors[[]*CardSpecialColor](ctx, cscq, qr, cscq.inters)
+	return withInterceptors[[]*CardSpecialColor](ctx, _q, qr, _q.inters)
 }
 
 // AllX is like All, but panics if an error occurs.
-func (cscq *CardSpecialColorQuery) AllX(ctx context.Context) []*CardSpecialColor {
-	nodes, err := cscq.All(ctx)
+func (_q *CardSpecialColorQuery) AllX(ctx context.Context) []*CardSpecialColor {
+	nodes, err := _q.All(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -206,20 +206,20 @@ func (cscq *CardSpecialColorQuery) AllX(ctx context.Context) []*CardSpecialColor
 }
 
 // IDs executes the query and returns a list of CardSpecialColor IDs.
-func (cscq *CardSpecialColorQuery) IDs(ctx context.Context) (ids []int, err error) {
-	if cscq.ctx.Unique == nil && cscq.path != nil {
-		cscq.Unique(true)
+func (_q *CardSpecialColorQuery) IDs(ctx context.Context) (ids []int, err error) {
+	if _q.ctx.Unique == nil && _q.path != nil {
+		_q.Unique(true)
 	}
-	ctx = setContextOp(ctx, cscq.ctx, ent.OpQueryIDs)
-	if err = cscq.Select(cardspecialcolor.FieldID).Scan(ctx, &ids); err != nil {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIDs)
+	if err = _q.Select(cardspecialcolor.FieldID).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
 }
 
 // IDsX is like IDs, but panics if an error occurs.
-func (cscq *CardSpecialColorQuery) IDsX(ctx context.Context) []int {
-	ids, err := cscq.IDs(ctx)
+func (_q *CardSpecialColorQuery) IDsX(ctx context.Context) []int {
+	ids, err := _q.IDs(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -227,17 +227,17 @@ func (cscq *CardSpecialColorQuery) IDsX(ctx context.Context) []int {
 }
 
 // Count returns the count of the given query.
-func (cscq *CardSpecialColorQuery) Count(ctx context.Context) (int, error) {
-	ctx = setContextOp(ctx, cscq.ctx, ent.OpQueryCount)
-	if err := cscq.prepareQuery(ctx); err != nil {
+func (_q *CardSpecialColorQuery) Count(ctx context.Context) (int, error) {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryCount)
+	if err := _q.prepareQuery(ctx); err != nil {
 		return 0, err
 	}
-	return withInterceptors[int](ctx, cscq, querierCount[*CardSpecialColorQuery](), cscq.inters)
+	return withInterceptors[int](ctx, _q, querierCount[*CardSpecialColorQuery](), _q.inters)
 }
 
 // CountX is like Count, but panics if an error occurs.
-func (cscq *CardSpecialColorQuery) CountX(ctx context.Context) int {
-	count, err := cscq.Count(ctx)
+func (_q *CardSpecialColorQuery) CountX(ctx context.Context) int {
+	count, err := _q.Count(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -245,9 +245,9 @@ func (cscq *CardSpecialColorQuery) CountX(ctx context.Context) int {
 }
 
 // Exist returns true if the query has elements in the graph.
-func (cscq *CardSpecialColorQuery) Exist(ctx context.Context) (bool, error) {
-	ctx = setContextOp(ctx, cscq.ctx, ent.OpQueryExist)
-	switch _, err := cscq.FirstID(ctx); {
+func (_q *CardSpecialColorQuery) Exist(ctx context.Context) (bool, error) {
+	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryExist)
+	switch _, err := _q.FirstID(ctx); {
 	case IsNotFound(err):
 		return false, nil
 	case err != nil:
@@ -258,8 +258,8 @@ func (cscq *CardSpecialColorQuery) Exist(ctx context.Context) (bool, error) {
 }
 
 // ExistX is like Exist, but panics if an error occurs.
-func (cscq *CardSpecialColorQuery) ExistX(ctx context.Context) bool {
-	exist, err := cscq.Exist(ctx)
+func (_q *CardSpecialColorQuery) ExistX(ctx context.Context) bool {
+	exist, err := _q.Exist(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -268,32 +268,32 @@ func (cscq *CardSpecialColorQuery) ExistX(ctx context.Context) bool {
 
 // Clone returns a duplicate of the CardSpecialColorQuery builder, including all associated steps. It can be
 // used to prepare common query builders and use them differently after the clone is made.
-func (cscq *CardSpecialColorQuery) Clone() *CardSpecialColorQuery {
-	if cscq == nil {
+func (_q *CardSpecialColorQuery) Clone() *CardSpecialColorQuery {
+	if _q == nil {
 		return nil
 	}
 	return &CardSpecialColorQuery{
-		config:     cscq.config,
-		ctx:        cscq.ctx.Clone(),
-		order:      append([]cardspecialcolor.OrderOption{}, cscq.order...),
-		inters:     append([]Interceptor{}, cscq.inters...),
-		predicates: append([]predicate.CardSpecialColor{}, cscq.predicates...),
-		withCards:  cscq.withCards.Clone(),
+		config:     _q.config,
+		ctx:        _q.ctx.Clone(),
+		order:      append([]cardspecialcolor.OrderOption{}, _q.order...),
+		inters:     append([]Interceptor{}, _q.inters...),
+		predicates: append([]predicate.CardSpecialColor{}, _q.predicates...),
+		withCards:  _q.withCards.Clone(),
 		// clone intermediate query.
-		sql:  cscq.sql.Clone(),
-		path: cscq.path,
+		sql:  _q.sql.Clone(),
+		path: _q.path,
 	}
 }
 
 // WithCards tells the query-builder to eager-load the nodes that are connected to
 // the "cards" edge. The optional arguments are used to configure the query builder of the edge.
-func (cscq *CardSpecialColorQuery) WithCards(opts ...func(*CardQuery)) *CardSpecialColorQuery {
-	query := (&CardClient{config: cscq.config}).Query()
+func (_q *CardSpecialColorQuery) WithCards(opts ...func(*CardQuery)) *CardSpecialColorQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	cscq.withCards = query
-	return cscq
+	_q.withCards = query
+	return _q
 }
 
 // GroupBy is used to group vertices by one or more fields/columns.
@@ -310,10 +310,10 @@ func (cscq *CardSpecialColorQuery) WithCards(opts ...func(*CardQuery)) *CardSpec
 //		GroupBy(cardspecialcolor.FieldKey).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
-func (cscq *CardSpecialColorQuery) GroupBy(field string, fields ...string) *CardSpecialColorGroupBy {
-	cscq.ctx.Fields = append([]string{field}, fields...)
-	grbuild := &CardSpecialColorGroupBy{build: cscq}
-	grbuild.flds = &cscq.ctx.Fields
+func (_q *CardSpecialColorQuery) GroupBy(field string, fields ...string) *CardSpecialColorGroupBy {
+	_q.ctx.Fields = append([]string{field}, fields...)
+	grbuild := &CardSpecialColorGroupBy{build: _q}
+	grbuild.flds = &_q.ctx.Fields
 	grbuild.label = cardspecialcolor.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
@@ -331,97 +331,97 @@ func (cscq *CardSpecialColorQuery) GroupBy(field string, fields ...string) *Card
 //	client.CardSpecialColor.Query().
 //		Select(cardspecialcolor.FieldKey).
 //		Scan(ctx, &v)
-func (cscq *CardSpecialColorQuery) Select(fields ...string) *CardSpecialColorSelect {
-	cscq.ctx.Fields = append(cscq.ctx.Fields, fields...)
-	sbuild := &CardSpecialColorSelect{CardSpecialColorQuery: cscq}
+func (_q *CardSpecialColorQuery) Select(fields ...string) *CardSpecialColorSelect {
+	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
+	sbuild := &CardSpecialColorSelect{CardSpecialColorQuery: _q}
 	sbuild.label = cardspecialcolor.Label
-	sbuild.flds, sbuild.scan = &cscq.ctx.Fields, sbuild.Scan
+	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
 
 // Aggregate returns a CardSpecialColorSelect configured with the given aggregations.
-func (cscq *CardSpecialColorQuery) Aggregate(fns ...AggregateFunc) *CardSpecialColorSelect {
-	return cscq.Select().Aggregate(fns...)
+func (_q *CardSpecialColorQuery) Aggregate(fns ...AggregateFunc) *CardSpecialColorSelect {
+	return _q.Select().Aggregate(fns...)
 }
 
-func (cscq *CardSpecialColorQuery) prepareQuery(ctx context.Context) error {
-	for _, inter := range cscq.inters {
+func (_q *CardSpecialColorQuery) prepareQuery(ctx context.Context) error {
+	for _, inter := range _q.inters {
 		if inter == nil {
 			return fmt.Errorf("ent: uninitialized interceptor (forgotten import ent/runtime?)")
 		}
 		if trv, ok := inter.(Traverser); ok {
-			if err := trv.Traverse(ctx, cscq); err != nil {
+			if err := trv.Traverse(ctx, _q); err != nil {
 				return err
 			}
 		}
 	}
-	for _, f := range cscq.ctx.Fields {
+	for _, f := range _q.ctx.Fields {
 		if !cardspecialcolor.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
-	if cscq.path != nil {
-		prev, err := cscq.path(ctx)
+	if _q.path != nil {
+		prev, err := _q.path(ctx)
 		if err != nil {
 			return err
 		}
-		cscq.sql = prev
+		_q.sql = prev
 	}
 	return nil
 }
 
-func (cscq *CardSpecialColorQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*CardSpecialColor, error) {
+func (_q *CardSpecialColorQuery) sqlAll(ctx context.Context, hooks ...queryHook) ([]*CardSpecialColor, error) {
 	var (
 		nodes       = []*CardSpecialColor{}
-		_spec       = cscq.querySpec()
+		_spec       = _q.querySpec()
 		loadedTypes = [1]bool{
-			cscq.withCards != nil,
+			_q.withCards != nil,
 		}
 	)
 	_spec.ScanValues = func(columns []string) ([]any, error) {
 		return (*CardSpecialColor).scanValues(nil, columns)
 	}
 	_spec.Assign = func(columns []string, values []any) error {
-		node := &CardSpecialColor{config: cscq.config}
+		node := &CardSpecialColor{config: _q.config}
 		nodes = append(nodes, node)
 		node.Edges.loadedTypes = loadedTypes
 		return node.assignValues(columns, values)
 	}
-	if len(cscq.modifiers) > 0 {
-		_spec.Modifiers = cscq.modifiers
+	if len(_q.modifiers) > 0 {
+		_spec.Modifiers = _q.modifiers
 	}
 	for i := range hooks {
 		hooks[i](ctx, _spec)
 	}
-	if err := sqlgraph.QueryNodes(ctx, cscq.driver, _spec); err != nil {
+	if err := sqlgraph.QueryNodes(ctx, _q.driver, _spec); err != nil {
 		return nil, err
 	}
 	if len(nodes) == 0 {
 		return nodes, nil
 	}
-	if query := cscq.withCards; query != nil {
-		if err := cscq.loadCards(ctx, query, nodes,
+	if query := _q.withCards; query != nil {
+		if err := _q.loadCards(ctx, query, nodes,
 			func(n *CardSpecialColor) { n.Edges.Cards = []*Card{} },
 			func(n *CardSpecialColor, e *Card) { n.Edges.Cards = append(n.Edges.Cards, e) }); err != nil {
 			return nil, err
 		}
 	}
-	for name, query := range cscq.withNamedCards {
-		if err := cscq.loadCards(ctx, query, nodes,
+	for name, query := range _q.withNamedCards {
+		if err := _q.loadCards(ctx, query, nodes,
 			func(n *CardSpecialColor) { n.appendNamedCards(name) },
 			func(n *CardSpecialColor, e *Card) { n.appendNamedCards(name, e) }); err != nil {
 			return nil, err
 		}
 	}
-	for i := range cscq.loadTotal {
-		if err := cscq.loadTotal[i](ctx, nodes); err != nil {
+	for i := range _q.loadTotal {
+		if err := _q.loadTotal[i](ctx, nodes); err != nil {
 			return nil, err
 		}
 	}
 	return nodes, nil
 }
 
-func (cscq *CardSpecialColorQuery) loadCards(ctx context.Context, query *CardQuery, nodes []*CardSpecialColor, init func(*CardSpecialColor), assign func(*CardSpecialColor, *Card)) error {
+func (_q *CardSpecialColorQuery) loadCards(ctx context.Context, query *CardQuery, nodes []*CardSpecialColor, init func(*CardSpecialColor), assign func(*CardSpecialColor, *Card)) error {
 	fks := make([]driver.Value, 0, len(nodes))
 	nodeids := make(map[int]*CardSpecialColor)
 	for i := range nodes {
@@ -452,27 +452,27 @@ func (cscq *CardSpecialColorQuery) loadCards(ctx context.Context, query *CardQue
 	return nil
 }
 
-func (cscq *CardSpecialColorQuery) sqlCount(ctx context.Context) (int, error) {
-	_spec := cscq.querySpec()
-	if len(cscq.modifiers) > 0 {
-		_spec.Modifiers = cscq.modifiers
+func (_q *CardSpecialColorQuery) sqlCount(ctx context.Context) (int, error) {
+	_spec := _q.querySpec()
+	if len(_q.modifiers) > 0 {
+		_spec.Modifiers = _q.modifiers
 	}
-	_spec.Node.Columns = cscq.ctx.Fields
-	if len(cscq.ctx.Fields) > 0 {
-		_spec.Unique = cscq.ctx.Unique != nil && *cscq.ctx.Unique
+	_spec.Node.Columns = _q.ctx.Fields
+	if len(_q.ctx.Fields) > 0 {
+		_spec.Unique = _q.ctx.Unique != nil && *_q.ctx.Unique
 	}
-	return sqlgraph.CountNodes(ctx, cscq.driver, _spec)
+	return sqlgraph.CountNodes(ctx, _q.driver, _spec)
 }
 
-func (cscq *CardSpecialColorQuery) querySpec() *sqlgraph.QuerySpec {
+func (_q *CardSpecialColorQuery) querySpec() *sqlgraph.QuerySpec {
 	_spec := sqlgraph.NewQuerySpec(cardspecialcolor.Table, cardspecialcolor.Columns, sqlgraph.NewFieldSpec(cardspecialcolor.FieldID, field.TypeInt))
-	_spec.From = cscq.sql
-	if unique := cscq.ctx.Unique; unique != nil {
+	_spec.From = _q.sql
+	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
-	} else if cscq.path != nil {
+	} else if _q.path != nil {
 		_spec.Unique = true
 	}
-	if fields := cscq.ctx.Fields; len(fields) > 0 {
+	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, cardspecialcolor.FieldID)
 		for i := range fields {
@@ -481,20 +481,20 @@ func (cscq *CardSpecialColorQuery) querySpec() *sqlgraph.QuerySpec {
 			}
 		}
 	}
-	if ps := cscq.predicates; len(ps) > 0 {
+	if ps := _q.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if limit := cscq.ctx.Limit; limit != nil {
+	if limit := _q.ctx.Limit; limit != nil {
 		_spec.Limit = *limit
 	}
-	if offset := cscq.ctx.Offset; offset != nil {
+	if offset := _q.ctx.Offset; offset != nil {
 		_spec.Offset = *offset
 	}
-	if ps := cscq.order; len(ps) > 0 {
+	if ps := _q.order; len(ps) > 0 {
 		_spec.Order = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
@@ -504,33 +504,33 @@ func (cscq *CardSpecialColorQuery) querySpec() *sqlgraph.QuerySpec {
 	return _spec
 }
 
-func (cscq *CardSpecialColorQuery) sqlQuery(ctx context.Context) *sql.Selector {
-	builder := sql.Dialect(cscq.driver.Dialect())
+func (_q *CardSpecialColorQuery) sqlQuery(ctx context.Context) *sql.Selector {
+	builder := sql.Dialect(_q.driver.Dialect())
 	t1 := builder.Table(cardspecialcolor.Table)
-	columns := cscq.ctx.Fields
+	columns := _q.ctx.Fields
 	if len(columns) == 0 {
 		columns = cardspecialcolor.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
-	if cscq.sql != nil {
-		selector = cscq.sql
+	if _q.sql != nil {
+		selector = _q.sql
 		selector.Select(selector.Columns(columns...)...)
 	}
-	if cscq.ctx.Unique != nil && *cscq.ctx.Unique {
+	if _q.ctx.Unique != nil && *_q.ctx.Unique {
 		selector.Distinct()
 	}
-	for _, p := range cscq.predicates {
+	for _, p := range _q.predicates {
 		p(selector)
 	}
-	for _, p := range cscq.order {
+	for _, p := range _q.order {
 		p(selector)
 	}
-	if offset := cscq.ctx.Offset; offset != nil {
+	if offset := _q.ctx.Offset; offset != nil {
 		// limit is mandatory for offset clause. We start
 		// with default value, and override it below if needed.
 		selector.Offset(*offset).Limit(math.MaxInt32)
 	}
-	if limit := cscq.ctx.Limit; limit != nil {
+	if limit := _q.ctx.Limit; limit != nil {
 		selector.Limit(*limit)
 	}
 	return selector
@@ -538,16 +538,16 @@ func (cscq *CardSpecialColorQuery) sqlQuery(ctx context.Context) *sql.Selector {
 
 // WithNamedCards tells the query-builder to eager-load the nodes that are connected to the "cards"
 // edge with the given name. The optional arguments are used to configure the query builder of the edge.
-func (cscq *CardSpecialColorQuery) WithNamedCards(name string, opts ...func(*CardQuery)) *CardSpecialColorQuery {
-	query := (&CardClient{config: cscq.config}).Query()
+func (_q *CardSpecialColorQuery) WithNamedCards(name string, opts ...func(*CardQuery)) *CardSpecialColorQuery {
+	query := (&CardClient{config: _q.config}).Query()
 	for _, opt := range opts {
 		opt(query)
 	}
-	if cscq.withNamedCards == nil {
-		cscq.withNamedCards = make(map[string]*CardQuery)
+	if _q.withNamedCards == nil {
+		_q.withNamedCards = make(map[string]*CardQuery)
 	}
-	cscq.withNamedCards[name] = query
-	return cscq
+	_q.withNamedCards[name] = query
+	return _q
 }
 
 // CardSpecialColorGroupBy is the group-by builder for CardSpecialColor entities.
@@ -557,41 +557,41 @@ type CardSpecialColorGroupBy struct {
 }
 
 // Aggregate adds the given aggregation functions to the group-by query.
-func (cscgb *CardSpecialColorGroupBy) Aggregate(fns ...AggregateFunc) *CardSpecialColorGroupBy {
-	cscgb.fns = append(cscgb.fns, fns...)
-	return cscgb
+func (_g *CardSpecialColorGroupBy) Aggregate(fns ...AggregateFunc) *CardSpecialColorGroupBy {
+	_g.fns = append(_g.fns, fns...)
+	return _g
 }
 
 // Scan applies the selector query and scans the result into the given value.
-func (cscgb *CardSpecialColorGroupBy) Scan(ctx context.Context, v any) error {
-	ctx = setContextOp(ctx, cscgb.build.ctx, ent.OpQueryGroupBy)
-	if err := cscgb.build.prepareQuery(ctx); err != nil {
+func (_g *CardSpecialColorGroupBy) Scan(ctx context.Context, v any) error {
+	ctx = setContextOp(ctx, _g.build.ctx, ent.OpQueryGroupBy)
+	if err := _g.build.prepareQuery(ctx); err != nil {
 		return err
 	}
-	return scanWithInterceptors[*CardSpecialColorQuery, *CardSpecialColorGroupBy](ctx, cscgb.build, cscgb, cscgb.build.inters, v)
+	return scanWithInterceptors[*CardSpecialColorQuery, *CardSpecialColorGroupBy](ctx, _g.build, _g, _g.build.inters, v)
 }
 
-func (cscgb *CardSpecialColorGroupBy) sqlScan(ctx context.Context, root *CardSpecialColorQuery, v any) error {
+func (_g *CardSpecialColorGroupBy) sqlScan(ctx context.Context, root *CardSpecialColorQuery, v any) error {
 	selector := root.sqlQuery(ctx).Select()
-	aggregation := make([]string, 0, len(cscgb.fns))
-	for _, fn := range cscgb.fns {
+	aggregation := make([]string, 0, len(_g.fns))
+	for _, fn := range _g.fns {
 		aggregation = append(aggregation, fn(selector))
 	}
 	if len(selector.SelectedColumns()) == 0 {
-		columns := make([]string, 0, len(*cscgb.flds)+len(cscgb.fns))
-		for _, f := range *cscgb.flds {
+		columns := make([]string, 0, len(*_g.flds)+len(_g.fns))
+		for _, f := range *_g.flds {
 			columns = append(columns, selector.C(f))
 		}
 		columns = append(columns, aggregation...)
 		selector.Select(columns...)
 	}
-	selector.GroupBy(selector.Columns(*cscgb.flds...)...)
+	selector.GroupBy(selector.Columns(*_g.flds...)...)
 	if err := selector.Err(); err != nil {
 		return err
 	}
 	rows := &sql.Rows{}
 	query, args := selector.Query()
-	if err := cscgb.build.driver.Query(ctx, query, args, rows); err != nil {
+	if err := _g.build.driver.Query(ctx, query, args, rows); err != nil {
 		return err
 	}
 	defer rows.Close()
@@ -605,27 +605,27 @@ type CardSpecialColorSelect struct {
 }
 
 // Aggregate adds the given aggregation functions to the selector query.
-func (cscs *CardSpecialColorSelect) Aggregate(fns ...AggregateFunc) *CardSpecialColorSelect {
-	cscs.fns = append(cscs.fns, fns...)
-	return cscs
+func (_s *CardSpecialColorSelect) Aggregate(fns ...AggregateFunc) *CardSpecialColorSelect {
+	_s.fns = append(_s.fns, fns...)
+	return _s
 }
 
 // Scan applies the selector query and scans the result into the given value.
-func (cscs *CardSpecialColorSelect) Scan(ctx context.Context, v any) error {
-	ctx = setContextOp(ctx, cscs.ctx, ent.OpQuerySelect)
-	if err := cscs.prepareQuery(ctx); err != nil {
+func (_s *CardSpecialColorSelect) Scan(ctx context.Context, v any) error {
+	ctx = setContextOp(ctx, _s.ctx, ent.OpQuerySelect)
+	if err := _s.prepareQuery(ctx); err != nil {
 		return err
 	}
-	return scanWithInterceptors[*CardSpecialColorQuery, *CardSpecialColorSelect](ctx, cscs.CardSpecialColorQuery, cscs, cscs.inters, v)
+	return scanWithInterceptors[*CardSpecialColorQuery, *CardSpecialColorSelect](ctx, _s.CardSpecialColorQuery, _s, _s.inters, v)
 }
 
-func (cscs *CardSpecialColorSelect) sqlScan(ctx context.Context, root *CardSpecialColorQuery, v any) error {
+func (_s *CardSpecialColorSelect) sqlScan(ctx context.Context, root *CardSpecialColorQuery, v any) error {
 	selector := root.sqlQuery(ctx)
-	aggregation := make([]string, 0, len(cscs.fns))
-	for _, fn := range cscs.fns {
+	aggregation := make([]string, 0, len(_s.fns))
+	for _, fn := range _s.fns {
 		aggregation = append(aggregation, fn(selector))
 	}
-	switch n := len(*cscs.selector.flds); {
+	switch n := len(*_s.selector.flds); {
 	case n == 0 && len(aggregation) > 0:
 		selector.Select(aggregation...)
 	case n != 0 && len(aggregation) > 0:
@@ -633,7 +633,7 @@ func (cscs *CardSpecialColorSelect) sqlScan(ctx context.Context, root *CardSpeci
 	}
 	rows := &sql.Rows{}
 	query, args := selector.Query()
-	if err := cscs.driver.Query(ctx, query, args, rows); err != nil {
+	if err := _s.driver.Query(ctx, query, args, rows); err != nil {
 		return err
 	}
 	defer rows.Close()

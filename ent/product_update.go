@@ -23,141 +23,141 @@ type ProductUpdate struct {
 }
 
 // Where appends a list predicates to the ProductUpdate builder.
-func (pu *ProductUpdate) Where(ps ...predicate.Product) *ProductUpdate {
-	pu.mutation.Where(ps...)
-	return pu
+func (_u *ProductUpdate) Where(ps ...predicate.Product) *ProductUpdate {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // SetIsOfficialJa sets the "is_official_ja" field.
-func (pu *ProductUpdate) SetIsOfficialJa(b bool) *ProductUpdate {
-	pu.mutation.SetIsOfficialJa(b)
-	return pu
+func (_u *ProductUpdate) SetIsOfficialJa(v bool) *ProductUpdate {
+	_u.mutation.SetIsOfficialJa(v)
+	return _u
 }
 
 // SetNillableIsOfficialJa sets the "is_official_ja" field if the given value is not nil.
-func (pu *ProductUpdate) SetNillableIsOfficialJa(b *bool) *ProductUpdate {
-	if b != nil {
-		pu.SetIsOfficialJa(*b)
+func (_u *ProductUpdate) SetNillableIsOfficialJa(v *bool) *ProductUpdate {
+	if v != nil {
+		_u.SetIsOfficialJa(*v)
 	}
-	return pu
+	return _u
 }
 
 // SetNameJa sets the "name_ja" field.
-func (pu *ProductUpdate) SetNameJa(s string) *ProductUpdate {
-	pu.mutation.SetNameJa(s)
-	return pu
+func (_u *ProductUpdate) SetNameJa(v string) *ProductUpdate {
+	_u.mutation.SetNameJa(v)
+	return _u
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (pu *ProductUpdate) SetNillableNameJa(s *string) *ProductUpdate {
-	if s != nil {
-		pu.SetNameJa(*s)
+func (_u *ProductUpdate) SetNillableNameJa(v *string) *ProductUpdate {
+	if v != nil {
+		_u.SetNameJa(*v)
 	}
-	return pu
+	return _u
 }
 
 // ClearNameJa clears the value of the "name_ja" field.
-func (pu *ProductUpdate) ClearNameJa() *ProductUpdate {
-	pu.mutation.ClearNameJa()
-	return pu
+func (_u *ProductUpdate) ClearNameJa() *ProductUpdate {
+	_u.mutation.ClearNameJa()
+	return _u
 }
 
 // SetNameEn sets the "name_en" field.
-func (pu *ProductUpdate) SetNameEn(s string) *ProductUpdate {
-	pu.mutation.SetNameEn(s)
-	return pu
+func (_u *ProductUpdate) SetNameEn(v string) *ProductUpdate {
+	_u.mutation.SetNameEn(v)
+	return _u
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (pu *ProductUpdate) SetNillableNameEn(s *string) *ProductUpdate {
-	if s != nil {
-		pu.SetNameEn(*s)
+func (_u *ProductUpdate) SetNillableNameEn(v *string) *ProductUpdate {
+	if v != nil {
+		_u.SetNameEn(*v)
 	}
-	return pu
+	return _u
 }
 
 // ClearNameEn clears the value of the "name_en" field.
-func (pu *ProductUpdate) ClearNameEn() *ProductUpdate {
-	pu.mutation.ClearNameEn()
-	return pu
+func (_u *ProductUpdate) ClearNameEn() *ProductUpdate {
+	_u.mutation.ClearNameEn()
+	return _u
 }
 
 // SetPublishedYear sets the "published_year" field.
-func (pu *ProductUpdate) SetPublishedYear(i int) *ProductUpdate {
-	pu.mutation.ResetPublishedYear()
-	pu.mutation.SetPublishedYear(i)
-	return pu
+func (_u *ProductUpdate) SetPublishedYear(v int) *ProductUpdate {
+	_u.mutation.ResetPublishedYear()
+	_u.mutation.SetPublishedYear(v)
+	return _u
 }
 
 // SetNillablePublishedYear sets the "published_year" field if the given value is not nil.
-func (pu *ProductUpdate) SetNillablePublishedYear(i *int) *ProductUpdate {
-	if i != nil {
-		pu.SetPublishedYear(*i)
+func (_u *ProductUpdate) SetNillablePublishedYear(v *int) *ProductUpdate {
+	if v != nil {
+		_u.SetPublishedYear(*v)
 	}
-	return pu
+	return _u
 }
 
-// AddPublishedYear adds i to the "published_year" field.
-func (pu *ProductUpdate) AddPublishedYear(i int) *ProductUpdate {
-	pu.mutation.AddPublishedYear(i)
-	return pu
+// AddPublishedYear adds value to the "published_year" field.
+func (_u *ProductUpdate) AddPublishedYear(v int) *ProductUpdate {
+	_u.mutation.AddPublishedYear(v)
+	return _u
 }
 
 // ClearPublishedYear clears the value of the "published_year" field.
-func (pu *ProductUpdate) ClearPublishedYear() *ProductUpdate {
-	pu.mutation.ClearPublishedYear()
-	return pu
+func (_u *ProductUpdate) ClearPublishedYear() *ProductUpdate {
+	_u.mutation.ClearPublishedYear()
+	return _u
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (pu *ProductUpdate) AddCardIDs(ids ...int) *ProductUpdate {
-	pu.mutation.AddCardIDs(ids...)
-	return pu
+func (_u *ProductUpdate) AddCardIDs(ids ...int) *ProductUpdate {
+	_u.mutation.AddCardIDs(ids...)
+	return _u
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (pu *ProductUpdate) AddCards(c ...*Card) *ProductUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *ProductUpdate) AddCards(v ...*Card) *ProductUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return pu.AddCardIDs(ids...)
+	return _u.AddCardIDs(ids...)
 }
 
 // Mutation returns the ProductMutation object of the builder.
-func (pu *ProductUpdate) Mutation() *ProductMutation {
-	return pu.mutation
+func (_u *ProductUpdate) Mutation() *ProductMutation {
+	return _u.mutation
 }
 
 // ClearCards clears all "cards" edges to the Card entity.
-func (pu *ProductUpdate) ClearCards() *ProductUpdate {
-	pu.mutation.ClearCards()
-	return pu
+func (_u *ProductUpdate) ClearCards() *ProductUpdate {
+	_u.mutation.ClearCards()
+	return _u
 }
 
 // RemoveCardIDs removes the "cards" edge to Card entities by IDs.
-func (pu *ProductUpdate) RemoveCardIDs(ids ...int) *ProductUpdate {
-	pu.mutation.RemoveCardIDs(ids...)
-	return pu
+func (_u *ProductUpdate) RemoveCardIDs(ids ...int) *ProductUpdate {
+	_u.mutation.RemoveCardIDs(ids...)
+	return _u
 }
 
 // RemoveCards removes "cards" edges to Card entities.
-func (pu *ProductUpdate) RemoveCards(c ...*Card) *ProductUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *ProductUpdate) RemoveCards(v ...*Card) *ProductUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return pu.RemoveCardIDs(ids...)
+	return _u.RemoveCardIDs(ids...)
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
-func (pu *ProductUpdate) Save(ctx context.Context) (int, error) {
-	return withHooks(ctx, pu.sqlSave, pu.mutation, pu.hooks)
+func (_u *ProductUpdate) Save(ctx context.Context) (int, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (pu *ProductUpdate) SaveX(ctx context.Context) int {
-	affected, err := pu.Save(ctx)
+func (_u *ProductUpdate) SaveX(ctx context.Context) int {
+	affected, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -165,63 +165,63 @@ func (pu *ProductUpdate) SaveX(ctx context.Context) int {
 }
 
 // Exec executes the query.
-func (pu *ProductUpdate) Exec(ctx context.Context) error {
-	_, err := pu.Save(ctx)
+func (_u *ProductUpdate) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (pu *ProductUpdate) ExecX(ctx context.Context) {
-	if err := pu.Exec(ctx); err != nil {
+func (_u *ProductUpdate) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (pu *ProductUpdate) check() error {
-	if pu.mutation.RevisionCleared() && len(pu.mutation.RevisionIDs()) > 0 {
+func (_u *ProductUpdate) check() error {
+	if _u.mutation.RevisionCleared() && len(_u.mutation.RevisionIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "Product.revision"`)
 	}
 	return nil
 }
 
-func (pu *ProductUpdate) sqlSave(ctx context.Context) (n int, err error) {
-	if err := pu.check(); err != nil {
-		return n, err
+func (_u *ProductUpdate) sqlSave(ctx context.Context) (_node int, err error) {
+	if err := _u.check(); err != nil {
+		return _node, err
 	}
 	_spec := sqlgraph.NewUpdateSpec(product.Table, product.Columns, sqlgraph.NewFieldSpec(product.FieldID, field.TypeInt))
-	if ps := pu.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := pu.mutation.IsOfficialJa(); ok {
+	if value, ok := _u.mutation.IsOfficialJa(); ok {
 		_spec.SetField(product.FieldIsOfficialJa, field.TypeBool, value)
 	}
-	if value, ok := pu.mutation.NameJa(); ok {
+	if value, ok := _u.mutation.NameJa(); ok {
 		_spec.SetField(product.FieldNameJa, field.TypeString, value)
 	}
-	if pu.mutation.NameJaCleared() {
+	if _u.mutation.NameJaCleared() {
 		_spec.ClearField(product.FieldNameJa, field.TypeString)
 	}
-	if value, ok := pu.mutation.NameEn(); ok {
+	if value, ok := _u.mutation.NameEn(); ok {
 		_spec.SetField(product.FieldNameEn, field.TypeString, value)
 	}
-	if pu.mutation.NameEnCleared() {
+	if _u.mutation.NameEnCleared() {
 		_spec.ClearField(product.FieldNameEn, field.TypeString)
 	}
-	if value, ok := pu.mutation.PublishedYear(); ok {
+	if value, ok := _u.mutation.PublishedYear(); ok {
 		_spec.SetField(product.FieldPublishedYear, field.TypeInt, value)
 	}
-	if value, ok := pu.mutation.AddedPublishedYear(); ok {
+	if value, ok := _u.mutation.AddedPublishedYear(); ok {
 		_spec.AddField(product.FieldPublishedYear, field.TypeInt, value)
 	}
-	if pu.mutation.PublishedYearCleared() {
+	if _u.mutation.PublishedYearCleared() {
 		_spec.ClearField(product.FieldPublishedYear, field.TypeInt)
 	}
-	if pu.mutation.CardsCleared() {
+	if _u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -234,7 +234,7 @@ func (pu *ProductUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := pu.mutation.RemovedCardsIDs(); len(nodes) > 0 && !pu.mutation.CardsCleared() {
+	if nodes := _u.mutation.RemovedCardsIDs(); len(nodes) > 0 && !_u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -250,7 +250,7 @@ func (pu *ProductUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := pu.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -266,7 +266,7 @@ func (pu *ProductUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if n, err = sqlgraph.UpdateNodes(ctx, pu.driver, _spec); err != nil {
+	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{product.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -274,8 +274,8 @@ func (pu *ProductUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		return 0, err
 	}
-	pu.mutation.done = true
-	return n, nil
+	_u.mutation.done = true
+	return _node, nil
 }
 
 // ProductUpdateOne is the builder for updating a single Product entity.
@@ -287,148 +287,148 @@ type ProductUpdateOne struct {
 }
 
 // SetIsOfficialJa sets the "is_official_ja" field.
-func (puo *ProductUpdateOne) SetIsOfficialJa(b bool) *ProductUpdateOne {
-	puo.mutation.SetIsOfficialJa(b)
-	return puo
+func (_u *ProductUpdateOne) SetIsOfficialJa(v bool) *ProductUpdateOne {
+	_u.mutation.SetIsOfficialJa(v)
+	return _u
 }
 
 // SetNillableIsOfficialJa sets the "is_official_ja" field if the given value is not nil.
-func (puo *ProductUpdateOne) SetNillableIsOfficialJa(b *bool) *ProductUpdateOne {
-	if b != nil {
-		puo.SetIsOfficialJa(*b)
+func (_u *ProductUpdateOne) SetNillableIsOfficialJa(v *bool) *ProductUpdateOne {
+	if v != nil {
+		_u.SetIsOfficialJa(*v)
 	}
-	return puo
+	return _u
 }
 
 // SetNameJa sets the "name_ja" field.
-func (puo *ProductUpdateOne) SetNameJa(s string) *ProductUpdateOne {
-	puo.mutation.SetNameJa(s)
-	return puo
+func (_u *ProductUpdateOne) SetNameJa(v string) *ProductUpdateOne {
+	_u.mutation.SetNameJa(v)
+	return _u
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (puo *ProductUpdateOne) SetNillableNameJa(s *string) *ProductUpdateOne {
-	if s != nil {
-		puo.SetNameJa(*s)
+func (_u *ProductUpdateOne) SetNillableNameJa(v *string) *ProductUpdateOne {
+	if v != nil {
+		_u.SetNameJa(*v)
 	}
-	return puo
+	return _u
 }
 
 // ClearNameJa clears the value of the "name_ja" field.
-func (puo *ProductUpdateOne) ClearNameJa() *ProductUpdateOne {
-	puo.mutation.ClearNameJa()
-	return puo
+func (_u *ProductUpdateOne) ClearNameJa() *ProductUpdateOne {
+	_u.mutation.ClearNameJa()
+	return _u
 }
 
 // SetNameEn sets the "name_en" field.
-func (puo *ProductUpdateOne) SetNameEn(s string) *ProductUpdateOne {
-	puo.mutation.SetNameEn(s)
-	return puo
+func (_u *ProductUpdateOne) SetNameEn(v string) *ProductUpdateOne {
+	_u.mutation.SetNameEn(v)
+	return _u
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (puo *ProductUpdateOne) SetNillableNameEn(s *string) *ProductUpdateOne {
-	if s != nil {
-		puo.SetNameEn(*s)
+func (_u *ProductUpdateOne) SetNillableNameEn(v *string) *ProductUpdateOne {
+	if v != nil {
+		_u.SetNameEn(*v)
 	}
-	return puo
+	return _u
 }
 
 // ClearNameEn clears the value of the "name_en" field.
-func (puo *ProductUpdateOne) ClearNameEn() *ProductUpdateOne {
-	puo.mutation.ClearNameEn()
-	return puo
+func (_u *ProductUpdateOne) ClearNameEn() *ProductUpdateOne {
+	_u.mutation.ClearNameEn()
+	return _u
 }
 
 // SetPublishedYear sets the "published_year" field.
-func (puo *ProductUpdateOne) SetPublishedYear(i int) *ProductUpdateOne {
-	puo.mutation.ResetPublishedYear()
-	puo.mutation.SetPublishedYear(i)
-	return puo
+func (_u *ProductUpdateOne) SetPublishedYear(v int) *ProductUpdateOne {
+	_u.mutation.ResetPublishedYear()
+	_u.mutation.SetPublishedYear(v)
+	return _u
 }
 
 // SetNillablePublishedYear sets the "published_year" field if the given value is not nil.
-func (puo *ProductUpdateOne) SetNillablePublishedYear(i *int) *ProductUpdateOne {
-	if i != nil {
-		puo.SetPublishedYear(*i)
+func (_u *ProductUpdateOne) SetNillablePublishedYear(v *int) *ProductUpdateOne {
+	if v != nil {
+		_u.SetPublishedYear(*v)
 	}
-	return puo
+	return _u
 }
 
-// AddPublishedYear adds i to the "published_year" field.
-func (puo *ProductUpdateOne) AddPublishedYear(i int) *ProductUpdateOne {
-	puo.mutation.AddPublishedYear(i)
-	return puo
+// AddPublishedYear adds value to the "published_year" field.
+func (_u *ProductUpdateOne) AddPublishedYear(v int) *ProductUpdateOne {
+	_u.mutation.AddPublishedYear(v)
+	return _u
 }
 
 // ClearPublishedYear clears the value of the "published_year" field.
-func (puo *ProductUpdateOne) ClearPublishedYear() *ProductUpdateOne {
-	puo.mutation.ClearPublishedYear()
-	return puo
+func (_u *ProductUpdateOne) ClearPublishedYear() *ProductUpdateOne {
+	_u.mutation.ClearPublishedYear()
+	return _u
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (puo *ProductUpdateOne) AddCardIDs(ids ...int) *ProductUpdateOne {
-	puo.mutation.AddCardIDs(ids...)
-	return puo
+func (_u *ProductUpdateOne) AddCardIDs(ids ...int) *ProductUpdateOne {
+	_u.mutation.AddCardIDs(ids...)
+	return _u
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (puo *ProductUpdateOne) AddCards(c ...*Card) *ProductUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *ProductUpdateOne) AddCards(v ...*Card) *ProductUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return puo.AddCardIDs(ids...)
+	return _u.AddCardIDs(ids...)
 }
 
 // Mutation returns the ProductMutation object of the builder.
-func (puo *ProductUpdateOne) Mutation() *ProductMutation {
-	return puo.mutation
+func (_u *ProductUpdateOne) Mutation() *ProductMutation {
+	return _u.mutation
 }
 
 // ClearCards clears all "cards" edges to the Card entity.
-func (puo *ProductUpdateOne) ClearCards() *ProductUpdateOne {
-	puo.mutation.ClearCards()
-	return puo
+func (_u *ProductUpdateOne) ClearCards() *ProductUpdateOne {
+	_u.mutation.ClearCards()
+	return _u
 }
 
 // RemoveCardIDs removes the "cards" edge to Card entities by IDs.
-func (puo *ProductUpdateOne) RemoveCardIDs(ids ...int) *ProductUpdateOne {
-	puo.mutation.RemoveCardIDs(ids...)
-	return puo
+func (_u *ProductUpdateOne) RemoveCardIDs(ids ...int) *ProductUpdateOne {
+	_u.mutation.RemoveCardIDs(ids...)
+	return _u
 }
 
 // RemoveCards removes "cards" edges to Card entities.
-func (puo *ProductUpdateOne) RemoveCards(c ...*Card) *ProductUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *ProductUpdateOne) RemoveCards(v ...*Card) *ProductUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return puo.RemoveCardIDs(ids...)
+	return _u.RemoveCardIDs(ids...)
 }
 
 // Where appends a list predicates to the ProductUpdate builder.
-func (puo *ProductUpdateOne) Where(ps ...predicate.Product) *ProductUpdateOne {
-	puo.mutation.Where(ps...)
-	return puo
+func (_u *ProductUpdateOne) Where(ps ...predicate.Product) *ProductUpdateOne {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // Select allows selecting one or more fields (columns) of the returned entity.
 // The default is selecting all fields defined in the entity schema.
-func (puo *ProductUpdateOne) Select(field string, fields ...string) *ProductUpdateOne {
-	puo.fields = append([]string{field}, fields...)
-	return puo
+func (_u *ProductUpdateOne) Select(field string, fields ...string) *ProductUpdateOne {
+	_u.fields = append([]string{field}, fields...)
+	return _u
 }
 
 // Save executes the query and returns the updated Product entity.
-func (puo *ProductUpdateOne) Save(ctx context.Context) (*Product, error) {
-	return withHooks(ctx, puo.sqlSave, puo.mutation, puo.hooks)
+func (_u *ProductUpdateOne) Save(ctx context.Context) (*Product, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (puo *ProductUpdateOne) SaveX(ctx context.Context) *Product {
-	node, err := puo.Save(ctx)
+func (_u *ProductUpdateOne) SaveX(ctx context.Context) *Product {
+	node, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -436,37 +436,37 @@ func (puo *ProductUpdateOne) SaveX(ctx context.Context) *Product {
 }
 
 // Exec executes the query on the entity.
-func (puo *ProductUpdateOne) Exec(ctx context.Context) error {
-	_, err := puo.Save(ctx)
+func (_u *ProductUpdateOne) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (puo *ProductUpdateOne) ExecX(ctx context.Context) {
-	if err := puo.Exec(ctx); err != nil {
+func (_u *ProductUpdateOne) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (puo *ProductUpdateOne) check() error {
-	if puo.mutation.RevisionCleared() && len(puo.mutation.RevisionIDs()) > 0 {
+func (_u *ProductUpdateOne) check() error {
+	if _u.mutation.RevisionCleared() && len(_u.mutation.RevisionIDs()) > 0 {
 		return errors.New(`ent: clearing a required unique edge "Product.revision"`)
 	}
 	return nil
 }
 
-func (puo *ProductUpdateOne) sqlSave(ctx context.Context) (_node *Product, err error) {
-	if err := puo.check(); err != nil {
+func (_u *ProductUpdateOne) sqlSave(ctx context.Context) (_node *Product, err error) {
+	if err := _u.check(); err != nil {
 		return _node, err
 	}
 	_spec := sqlgraph.NewUpdateSpec(product.Table, product.Columns, sqlgraph.NewFieldSpec(product.FieldID, field.TypeInt))
-	id, ok := puo.mutation.ID()
+	id, ok := _u.mutation.ID()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Product.id" for update`)}
 	}
 	_spec.Node.ID.Value = id
-	if fields := puo.fields; len(fields) > 0 {
+	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, product.FieldID)
 		for _, f := range fields {
@@ -478,38 +478,38 @@ func (puo *ProductUpdateOne) sqlSave(ctx context.Context) (_node *Product, err e
 			}
 		}
 	}
-	if ps := puo.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := puo.mutation.IsOfficialJa(); ok {
+	if value, ok := _u.mutation.IsOfficialJa(); ok {
 		_spec.SetField(product.FieldIsOfficialJa, field.TypeBool, value)
 	}
-	if value, ok := puo.mutation.NameJa(); ok {
+	if value, ok := _u.mutation.NameJa(); ok {
 		_spec.SetField(product.FieldNameJa, field.TypeString, value)
 	}
-	if puo.mutation.NameJaCleared() {
+	if _u.mutation.NameJaCleared() {
 		_spec.ClearField(product.FieldNameJa, field.TypeString)
 	}
-	if value, ok := puo.mutation.NameEn(); ok {
+	if value, ok := _u.mutation.NameEn(); ok {
 		_spec.SetField(product.FieldNameEn, field.TypeString, value)
 	}
-	if puo.mutation.NameEnCleared() {
+	if _u.mutation.NameEnCleared() {
 		_spec.ClearField(product.FieldNameEn, field.TypeString)
 	}
-	if value, ok := puo.mutation.PublishedYear(); ok {
+	if value, ok := _u.mutation.PublishedYear(); ok {
 		_spec.SetField(product.FieldPublishedYear, field.TypeInt, value)
 	}
-	if value, ok := puo.mutation.AddedPublishedYear(); ok {
+	if value, ok := _u.mutation.AddedPublishedYear(); ok {
 		_spec.AddField(product.FieldPublishedYear, field.TypeInt, value)
 	}
-	if puo.mutation.PublishedYearCleared() {
+	if _u.mutation.PublishedYearCleared() {
 		_spec.ClearField(product.FieldPublishedYear, field.TypeInt)
 	}
-	if puo.mutation.CardsCleared() {
+	if _u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -522,7 +522,7 @@ func (puo *ProductUpdateOne) sqlSave(ctx context.Context) (_node *Product, err e
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := puo.mutation.RemovedCardsIDs(); len(nodes) > 0 && !puo.mutation.CardsCleared() {
+	if nodes := _u.mutation.RemovedCardsIDs(); len(nodes) > 0 && !_u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -538,7 +538,7 @@ func (puo *ProductUpdateOne) sqlSave(ctx context.Context) (_node *Product, err e
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := puo.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -554,10 +554,10 @@ func (puo *ProductUpdateOne) sqlSave(ctx context.Context) (_node *Product, err e
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	_node = &Product{config: puo.config}
+	_node = &Product{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
-	if err = sqlgraph.UpdateNode(ctx, puo.driver, _spec); err != nil {
+	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{product.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -565,6 +565,6 @@ func (puo *ProductUpdateOne) sqlSave(ctx context.Context) (_node *Product, err e
 		}
 		return nil, err
 	}
-	puo.mutation.done = true
+	_u.mutation.done = true
 	return _node, nil
 }
