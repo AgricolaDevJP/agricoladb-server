@@ -84,7 +84,7 @@ func (*Deck) scanValues(columns []string) ([]any, error) {
 
 // assignValues assigns the values that were returned from sql.Rows (after scanning)
 // to the Deck fields.
-func (d *Deck) assignValues(columns []string, values []any) error {
+func (_m *Deck) assignValues(columns []string, values []any) error {
 	if m, n := len(values), len(columns); m < n {
 		return fmt.Errorf("mismatch number of scan values: %d != %d", m, n)
 	}
@@ -95,33 +95,33 @@ func (d *Deck) assignValues(columns []string, values []any) error {
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
-			d.ID = int(value.Int64)
+			_m.ID = int(value.Int64)
 		case deck.FieldKey:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field key", values[i])
 			} else if value.Valid {
-				d.Key = value.String
+				_m.Key = value.String
 			}
 		case deck.FieldRevisionID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field revision_id", values[i])
 			} else if value.Valid {
-				d.RevisionID = int(value.Int64)
+				_m.RevisionID = int(value.Int64)
 			}
 		case deck.FieldNameJa:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_ja", values[i])
 			} else if value.Valid {
-				d.NameJa = value.String
+				_m.NameJa = value.String
 			}
 		case deck.FieldNameEn:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_en", values[i])
 			} else if value.Valid {
-				d.NameEn = value.String
+				_m.NameEn = value.String
 			}
 		default:
-			d.selectValues.Set(columns[i], values[i])
+			_m.selectValues.Set(columns[i], values[i])
 		}
 	}
 	return nil
@@ -129,79 +129,79 @@ func (d *Deck) assignValues(columns []string, values []any) error {
 
 // Value returns the ent.Value that was dynamically selected and assigned to the Deck.
 // This includes values selected through modifiers, order, etc.
-func (d *Deck) Value(name string) (ent.Value, error) {
-	return d.selectValues.Get(name)
+func (_m *Deck) Value(name string) (ent.Value, error) {
+	return _m.selectValues.Get(name)
 }
 
 // QueryCards queries the "cards" edge of the Deck entity.
-func (d *Deck) QueryCards() *CardQuery {
-	return NewDeckClient(d.config).QueryCards(d)
+func (_m *Deck) QueryCards() *CardQuery {
+	return NewDeckClient(_m.config).QueryCards(_m)
 }
 
 // QueryRevision queries the "revision" edge of the Deck entity.
-func (d *Deck) QueryRevision() *RevisionQuery {
-	return NewDeckClient(d.config).QueryRevision(d)
+func (_m *Deck) QueryRevision() *RevisionQuery {
+	return NewDeckClient(_m.config).QueryRevision(_m)
 }
 
 // Update returns a builder for updating this Deck.
 // Note that you need to call Deck.Unwrap() before calling this method if this Deck
 // was returned from a transaction, and the transaction was committed or rolled back.
-func (d *Deck) Update() *DeckUpdateOne {
-	return NewDeckClient(d.config).UpdateOne(d)
+func (_m *Deck) Update() *DeckUpdateOne {
+	return NewDeckClient(_m.config).UpdateOne(_m)
 }
 
 // Unwrap unwraps the Deck entity that was returned from a transaction after it was closed,
 // so that all future queries will be executed through the driver which created the transaction.
-func (d *Deck) Unwrap() *Deck {
-	_tx, ok := d.config.driver.(*txDriver)
+func (_m *Deck) Unwrap() *Deck {
+	_tx, ok := _m.config.driver.(*txDriver)
 	if !ok {
 		panic("ent: Deck is not a transactional entity")
 	}
-	d.config.driver = _tx.drv
-	return d
+	_m.config.driver = _tx.drv
+	return _m
 }
 
 // String implements the fmt.Stringer.
-func (d *Deck) String() string {
+func (_m *Deck) String() string {
 	var builder strings.Builder
 	builder.WriteString("Deck(")
-	builder.WriteString(fmt.Sprintf("id=%v, ", d.ID))
+	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("key=")
-	builder.WriteString(d.Key)
+	builder.WriteString(_m.Key)
 	builder.WriteString(", ")
 	builder.WriteString("revision_id=")
-	builder.WriteString(fmt.Sprintf("%v", d.RevisionID))
+	builder.WriteString(fmt.Sprintf("%v", _m.RevisionID))
 	builder.WriteString(", ")
 	builder.WriteString("name_ja=")
-	builder.WriteString(d.NameJa)
+	builder.WriteString(_m.NameJa)
 	builder.WriteString(", ")
 	builder.WriteString("name_en=")
-	builder.WriteString(d.NameEn)
+	builder.WriteString(_m.NameEn)
 	builder.WriteByte(')')
 	return builder.String()
 }
 
 // NamedCards returns the Cards named value or an error if the edge was not
 // loaded in eager-loading with this name.
-func (d *Deck) NamedCards(name string) ([]*Card, error) {
-	if d.Edges.namedCards == nil {
+func (_m *Deck) NamedCards(name string) ([]*Card, error) {
+	if _m.Edges.namedCards == nil {
 		return nil, &NotLoadedError{edge: name}
 	}
-	nodes, ok := d.Edges.namedCards[name]
+	nodes, ok := _m.Edges.namedCards[name]
 	if !ok {
 		return nil, &NotLoadedError{edge: name}
 	}
 	return nodes, nil
 }
 
-func (d *Deck) appendNamedCards(name string, edges ...*Card) {
-	if d.Edges.namedCards == nil {
-		d.Edges.namedCards = make(map[string][]*Card)
+func (_m *Deck) appendNamedCards(name string, edges ...*Card) {
+	if _m.Edges.namedCards == nil {
+		_m.Edges.namedCards = make(map[string][]*Card)
 	}
 	if len(edges) == 0 {
-		d.Edges.namedCards[name] = []*Card{}
+		_m.Edges.namedCards[name] = []*Card{}
 	} else {
-		d.Edges.namedCards[name] = append(d.Edges.namedCards[name], edges...)
+		_m.Edges.namedCards[name] = append(_m.Edges.namedCards[name], edges...)
 	}
 }
 

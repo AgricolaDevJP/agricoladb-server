@@ -24,98 +24,98 @@ type ProductCreate struct {
 }
 
 // SetRevisionID sets the "revision_id" field.
-func (pc *ProductCreate) SetRevisionID(i int) *ProductCreate {
-	pc.mutation.SetRevisionID(i)
-	return pc
+func (_c *ProductCreate) SetRevisionID(v int) *ProductCreate {
+	_c.mutation.SetRevisionID(v)
+	return _c
 }
 
 // SetIsOfficialJa sets the "is_official_ja" field.
-func (pc *ProductCreate) SetIsOfficialJa(b bool) *ProductCreate {
-	pc.mutation.SetIsOfficialJa(b)
-	return pc
+func (_c *ProductCreate) SetIsOfficialJa(v bool) *ProductCreate {
+	_c.mutation.SetIsOfficialJa(v)
+	return _c
 }
 
 // SetNameJa sets the "name_ja" field.
-func (pc *ProductCreate) SetNameJa(s string) *ProductCreate {
-	pc.mutation.SetNameJa(s)
-	return pc
+func (_c *ProductCreate) SetNameJa(v string) *ProductCreate {
+	_c.mutation.SetNameJa(v)
+	return _c
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (pc *ProductCreate) SetNillableNameJa(s *string) *ProductCreate {
-	if s != nil {
-		pc.SetNameJa(*s)
+func (_c *ProductCreate) SetNillableNameJa(v *string) *ProductCreate {
+	if v != nil {
+		_c.SetNameJa(*v)
 	}
-	return pc
+	return _c
 }
 
 // SetNameEn sets the "name_en" field.
-func (pc *ProductCreate) SetNameEn(s string) *ProductCreate {
-	pc.mutation.SetNameEn(s)
-	return pc
+func (_c *ProductCreate) SetNameEn(v string) *ProductCreate {
+	_c.mutation.SetNameEn(v)
+	return _c
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (pc *ProductCreate) SetNillableNameEn(s *string) *ProductCreate {
-	if s != nil {
-		pc.SetNameEn(*s)
+func (_c *ProductCreate) SetNillableNameEn(v *string) *ProductCreate {
+	if v != nil {
+		_c.SetNameEn(*v)
 	}
-	return pc
+	return _c
 }
 
 // SetPublishedYear sets the "published_year" field.
-func (pc *ProductCreate) SetPublishedYear(i int) *ProductCreate {
-	pc.mutation.SetPublishedYear(i)
-	return pc
+func (_c *ProductCreate) SetPublishedYear(v int) *ProductCreate {
+	_c.mutation.SetPublishedYear(v)
+	return _c
 }
 
 // SetNillablePublishedYear sets the "published_year" field if the given value is not nil.
-func (pc *ProductCreate) SetNillablePublishedYear(i *int) *ProductCreate {
-	if i != nil {
-		pc.SetPublishedYear(*i)
+func (_c *ProductCreate) SetNillablePublishedYear(v *int) *ProductCreate {
+	if v != nil {
+		_c.SetPublishedYear(*v)
 	}
-	return pc
+	return _c
 }
 
 // SetID sets the "id" field.
-func (pc *ProductCreate) SetID(i int) *ProductCreate {
-	pc.mutation.SetID(i)
-	return pc
+func (_c *ProductCreate) SetID(v int) *ProductCreate {
+	_c.mutation.SetID(v)
+	return _c
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (pc *ProductCreate) AddCardIDs(ids ...int) *ProductCreate {
-	pc.mutation.AddCardIDs(ids...)
-	return pc
+func (_c *ProductCreate) AddCardIDs(ids ...int) *ProductCreate {
+	_c.mutation.AddCardIDs(ids...)
+	return _c
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (pc *ProductCreate) AddCards(c ...*Card) *ProductCreate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_c *ProductCreate) AddCards(v ...*Card) *ProductCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return pc.AddCardIDs(ids...)
+	return _c.AddCardIDs(ids...)
 }
 
 // SetRevision sets the "revision" edge to the Revision entity.
-func (pc *ProductCreate) SetRevision(r *Revision) *ProductCreate {
-	return pc.SetRevisionID(r.ID)
+func (_c *ProductCreate) SetRevision(v *Revision) *ProductCreate {
+	return _c.SetRevisionID(v.ID)
 }
 
 // Mutation returns the ProductMutation object of the builder.
-func (pc *ProductCreate) Mutation() *ProductMutation {
-	return pc.mutation
+func (_c *ProductCreate) Mutation() *ProductMutation {
+	return _c.mutation
 }
 
 // Save creates the Product in the database.
-func (pc *ProductCreate) Save(ctx context.Context) (*Product, error) {
-	return withHooks(ctx, pc.sqlSave, pc.mutation, pc.hooks)
+func (_c *ProductCreate) Save(ctx context.Context) (*Product, error) {
+	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
 // SaveX calls Save and panics if Save returns an error.
-func (pc *ProductCreate) SaveX(ctx context.Context) *Product {
-	v, err := pc.Save(ctx)
+func (_c *ProductCreate) SaveX(ctx context.Context) *Product {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -123,38 +123,38 @@ func (pc *ProductCreate) SaveX(ctx context.Context) *Product {
 }
 
 // Exec executes the query.
-func (pc *ProductCreate) Exec(ctx context.Context) error {
-	_, err := pc.Save(ctx)
+func (_c *ProductCreate) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (pc *ProductCreate) ExecX(ctx context.Context) {
-	if err := pc.Exec(ctx); err != nil {
+func (_c *ProductCreate) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (pc *ProductCreate) check() error {
-	if _, ok := pc.mutation.RevisionID(); !ok {
+func (_c *ProductCreate) check() error {
+	if _, ok := _c.mutation.RevisionID(); !ok {
 		return &ValidationError{Name: "revision_id", err: errors.New(`ent: missing required field "Product.revision_id"`)}
 	}
-	if _, ok := pc.mutation.IsOfficialJa(); !ok {
+	if _, ok := _c.mutation.IsOfficialJa(); !ok {
 		return &ValidationError{Name: "is_official_ja", err: errors.New(`ent: missing required field "Product.is_official_ja"`)}
 	}
-	if len(pc.mutation.RevisionIDs()) == 0 {
+	if len(_c.mutation.RevisionIDs()) == 0 {
 		return &ValidationError{Name: "revision", err: errors.New(`ent: missing required edge "Product.revision"`)}
 	}
 	return nil
 }
 
-func (pc *ProductCreate) sqlSave(ctx context.Context) (*Product, error) {
-	if err := pc.check(); err != nil {
+func (_c *ProductCreate) sqlSave(ctx context.Context) (*Product, error) {
+	if err := _c.check(); err != nil {
 		return nil, err
 	}
-	_node, _spec := pc.createSpec()
-	if err := sqlgraph.CreateNode(ctx, pc.driver, _spec); err != nil {
+	_node, _spec := _c.createSpec()
+	if err := sqlgraph.CreateNode(ctx, _c.driver, _spec); err != nil {
 		if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -164,38 +164,38 @@ func (pc *ProductCreate) sqlSave(ctx context.Context) (*Product, error) {
 		id := _spec.ID.Value.(int64)
 		_node.ID = int(id)
 	}
-	pc.mutation.id = &_node.ID
-	pc.mutation.done = true
+	_c.mutation.id = &_node.ID
+	_c.mutation.done = true
 	return _node, nil
 }
 
-func (pc *ProductCreate) createSpec() (*Product, *sqlgraph.CreateSpec) {
+func (_c *ProductCreate) createSpec() (*Product, *sqlgraph.CreateSpec) {
 	var (
-		_node = &Product{config: pc.config}
+		_node = &Product{config: _c.config}
 		_spec = sqlgraph.NewCreateSpec(product.Table, sqlgraph.NewFieldSpec(product.FieldID, field.TypeInt))
 	)
-	_spec.OnConflict = pc.conflict
-	if id, ok := pc.mutation.ID(); ok {
+	_spec.OnConflict = _c.conflict
+	if id, ok := _c.mutation.ID(); ok {
 		_node.ID = id
 		_spec.ID.Value = id
 	}
-	if value, ok := pc.mutation.IsOfficialJa(); ok {
+	if value, ok := _c.mutation.IsOfficialJa(); ok {
 		_spec.SetField(product.FieldIsOfficialJa, field.TypeBool, value)
 		_node.IsOfficialJa = value
 	}
-	if value, ok := pc.mutation.NameJa(); ok {
+	if value, ok := _c.mutation.NameJa(); ok {
 		_spec.SetField(product.FieldNameJa, field.TypeString, value)
 		_node.NameJa = value
 	}
-	if value, ok := pc.mutation.NameEn(); ok {
+	if value, ok := _c.mutation.NameEn(); ok {
 		_spec.SetField(product.FieldNameEn, field.TypeString, value)
 		_node.NameEn = value
 	}
-	if value, ok := pc.mutation.PublishedYear(); ok {
+	if value, ok := _c.mutation.PublishedYear(); ok {
 		_spec.SetField(product.FieldPublishedYear, field.TypeInt, value)
 		_node.PublishedYear = value
 	}
-	if nodes := pc.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -211,7 +211,7 @@ func (pc *ProductCreate) createSpec() (*Product, *sqlgraph.CreateSpec) {
 		}
 		_spec.Edges = append(_spec.Edges, edge)
 	}
-	if nodes := pc.mutation.RevisionIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.RevisionIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -247,10 +247,10 @@ func (pc *ProductCreate) createSpec() (*Product, *sqlgraph.CreateSpec) {
 //			SetRevisionID(v+v).
 //		}).
 //		Exec(ctx)
-func (pc *ProductCreate) OnConflict(opts ...sql.ConflictOption) *ProductUpsertOne {
-	pc.conflict = opts
+func (_c *ProductCreate) OnConflict(opts ...sql.ConflictOption) *ProductUpsertOne {
+	_c.conflict = opts
 	return &ProductUpsertOne{
-		create: pc,
+		create: _c,
 	}
 }
 
@@ -260,10 +260,10 @@ func (pc *ProductCreate) OnConflict(opts ...sql.ConflictOption) *ProductUpsertOn
 //	client.Product.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (pc *ProductCreate) OnConflictColumns(columns ...string) *ProductUpsertOne {
-	pc.conflict = append(pc.conflict, sql.ConflictColumns(columns...))
+func (_c *ProductCreate) OnConflictColumns(columns ...string) *ProductUpsertOne {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &ProductUpsertOne{
-		create: pc,
+		create: _c,
 	}
 }
 
@@ -529,16 +529,16 @@ type ProductCreateBulk struct {
 }
 
 // Save creates the Product entities in the database.
-func (pcb *ProductCreateBulk) Save(ctx context.Context) ([]*Product, error) {
-	if pcb.err != nil {
-		return nil, pcb.err
+func (_c *ProductCreateBulk) Save(ctx context.Context) ([]*Product, error) {
+	if _c.err != nil {
+		return nil, _c.err
 	}
-	specs := make([]*sqlgraph.CreateSpec, len(pcb.builders))
-	nodes := make([]*Product, len(pcb.builders))
-	mutators := make([]Mutator, len(pcb.builders))
-	for i := range pcb.builders {
+	specs := make([]*sqlgraph.CreateSpec, len(_c.builders))
+	nodes := make([]*Product, len(_c.builders))
+	mutators := make([]Mutator, len(_c.builders))
+	for i := range _c.builders {
 		func(i int, root context.Context) {
-			builder := pcb.builders[i]
+			builder := _c.builders[i]
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
 				mutation, ok := m.(*ProductMutation)
 				if !ok {
@@ -551,12 +551,12 @@ func (pcb *ProductCreateBulk) Save(ctx context.Context) ([]*Product, error) {
 				var err error
 				nodes[i], specs[i] = builder.createSpec()
 				if i < len(mutators)-1 {
-					_, err = mutators[i+1].Mutate(root, pcb.builders[i+1].mutation)
+					_, err = mutators[i+1].Mutate(root, _c.builders[i+1].mutation)
 				} else {
 					spec := &sqlgraph.BatchCreateSpec{Nodes: specs}
-					spec.OnConflict = pcb.conflict
+					spec.OnConflict = _c.conflict
 					// Invoke the actual operation on the latest mutation in the chain.
-					if err = sqlgraph.BatchCreate(ctx, pcb.driver, spec); err != nil {
+					if err = sqlgraph.BatchCreate(ctx, _c.driver, spec); err != nil {
 						if sqlgraph.IsConstraintError(err) {
 							err = &ConstraintError{msg: err.Error(), wrap: err}
 						}
@@ -580,7 +580,7 @@ func (pcb *ProductCreateBulk) Save(ctx context.Context) ([]*Product, error) {
 		}(i, ctx)
 	}
 	if len(mutators) > 0 {
-		if _, err := mutators[0].Mutate(ctx, pcb.builders[0].mutation); err != nil {
+		if _, err := mutators[0].Mutate(ctx, _c.builders[0].mutation); err != nil {
 			return nil, err
 		}
 	}
@@ -588,8 +588,8 @@ func (pcb *ProductCreateBulk) Save(ctx context.Context) ([]*Product, error) {
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (pcb *ProductCreateBulk) SaveX(ctx context.Context) []*Product {
-	v, err := pcb.Save(ctx)
+func (_c *ProductCreateBulk) SaveX(ctx context.Context) []*Product {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -597,14 +597,14 @@ func (pcb *ProductCreateBulk) SaveX(ctx context.Context) []*Product {
 }
 
 // Exec executes the query.
-func (pcb *ProductCreateBulk) Exec(ctx context.Context) error {
-	_, err := pcb.Save(ctx)
+func (_c *ProductCreateBulk) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (pcb *ProductCreateBulk) ExecX(ctx context.Context) {
-	if err := pcb.Exec(ctx); err != nil {
+func (_c *ProductCreateBulk) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
@@ -624,10 +624,10 @@ func (pcb *ProductCreateBulk) ExecX(ctx context.Context) {
 //			SetRevisionID(v+v).
 //		}).
 //		Exec(ctx)
-func (pcb *ProductCreateBulk) OnConflict(opts ...sql.ConflictOption) *ProductUpsertBulk {
-	pcb.conflict = opts
+func (_c *ProductCreateBulk) OnConflict(opts ...sql.ConflictOption) *ProductUpsertBulk {
+	_c.conflict = opts
 	return &ProductUpsertBulk{
-		create: pcb,
+		create: _c,
 	}
 }
 
@@ -637,10 +637,10 @@ func (pcb *ProductCreateBulk) OnConflict(opts ...sql.ConflictOption) *ProductUps
 //	client.Product.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (pcb *ProductCreateBulk) OnConflictColumns(columns ...string) *ProductUpsertBulk {
-	pcb.conflict = append(pcb.conflict, sql.ConflictColumns(columns...))
+func (_c *ProductCreateBulk) OnConflictColumns(columns ...string) *ProductUpsertBulk {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &ProductUpsertBulk{
-		create: pcb,
+		create: _c,
 	}
 }
 

@@ -20,56 +20,56 @@ type CardSpecialColorDelete struct {
 }
 
 // Where appends a list predicates to the CardSpecialColorDelete builder.
-func (cscd *CardSpecialColorDelete) Where(ps ...predicate.CardSpecialColor) *CardSpecialColorDelete {
-	cscd.mutation.Where(ps...)
-	return cscd
+func (_d *CardSpecialColorDelete) Where(ps ...predicate.CardSpecialColor) *CardSpecialColorDelete {
+	_d.mutation.Where(ps...)
+	return _d
 }
 
 // Exec executes the deletion query and returns how many vertices were deleted.
-func (cscd *CardSpecialColorDelete) Exec(ctx context.Context) (int, error) {
-	return withHooks(ctx, cscd.sqlExec, cscd.mutation, cscd.hooks)
+func (_d *CardSpecialColorDelete) Exec(ctx context.Context) (int, error) {
+	return withHooks(ctx, _d.sqlExec, _d.mutation, _d.hooks)
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cscd *CardSpecialColorDelete) ExecX(ctx context.Context) int {
-	n, err := cscd.Exec(ctx)
+func (_d *CardSpecialColorDelete) ExecX(ctx context.Context) int {
+	n, err := _d.Exec(ctx)
 	if err != nil {
 		panic(err)
 	}
 	return n
 }
 
-func (cscd *CardSpecialColorDelete) sqlExec(ctx context.Context) (int, error) {
+func (_d *CardSpecialColorDelete) sqlExec(ctx context.Context) (int, error) {
 	_spec := sqlgraph.NewDeleteSpec(cardspecialcolor.Table, sqlgraph.NewFieldSpec(cardspecialcolor.FieldID, field.TypeInt))
-	if ps := cscd.mutation.predicates; len(ps) > 0 {
+	if ps := _d.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	affected, err := sqlgraph.DeleteNodes(ctx, cscd.driver, _spec)
+	affected, err := sqlgraph.DeleteNodes(ctx, _d.driver, _spec)
 	if err != nil && sqlgraph.IsConstraintError(err) {
 		err = &ConstraintError{msg: err.Error(), wrap: err}
 	}
-	cscd.mutation.done = true
+	_d.mutation.done = true
 	return affected, err
 }
 
 // CardSpecialColorDeleteOne is the builder for deleting a single CardSpecialColor entity.
 type CardSpecialColorDeleteOne struct {
-	cscd *CardSpecialColorDelete
+	_d *CardSpecialColorDelete
 }
 
 // Where appends a list predicates to the CardSpecialColorDelete builder.
-func (cscdo *CardSpecialColorDeleteOne) Where(ps ...predicate.CardSpecialColor) *CardSpecialColorDeleteOne {
-	cscdo.cscd.mutation.Where(ps...)
-	return cscdo
+func (_d *CardSpecialColorDeleteOne) Where(ps ...predicate.CardSpecialColor) *CardSpecialColorDeleteOne {
+	_d._d.mutation.Where(ps...)
+	return _d
 }
 
 // Exec executes the deletion query.
-func (cscdo *CardSpecialColorDeleteOne) Exec(ctx context.Context) error {
-	n, err := cscdo.cscd.Exec(ctx)
+func (_d *CardSpecialColorDeleteOne) Exec(ctx context.Context) error {
+	n, err := _d._d.Exec(ctx)
 	switch {
 	case err != nil:
 		return err
@@ -81,8 +81,8 @@ func (cscdo *CardSpecialColorDeleteOne) Exec(ctx context.Context) error {
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cscdo *CardSpecialColorDeleteOne) ExecX(ctx context.Context) {
-	if err := cscdo.Exec(ctx); err != nil {
+func (_d *CardSpecialColorDeleteOne) ExecX(ctx context.Context) {
+	if err := _d.Exec(ctx); err != nil {
 		panic(err)
 	}
 }

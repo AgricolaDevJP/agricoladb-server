@@ -27,397 +27,397 @@ type CardCreate struct {
 }
 
 // SetLiteralID sets the "literal_id" field.
-func (cc *CardCreate) SetLiteralID(s string) *CardCreate {
-	cc.mutation.SetLiteralID(s)
-	return cc
+func (_c *CardCreate) SetLiteralID(v string) *CardCreate {
+	_c.mutation.SetLiteralID(v)
+	return _c
 }
 
 // SetRevisionID sets the "revision_id" field.
-func (cc *CardCreate) SetRevisionID(i int) *CardCreate {
-	cc.mutation.SetRevisionID(i)
-	return cc
+func (_c *CardCreate) SetRevisionID(v int) *CardCreate {
+	_c.mutation.SetRevisionID(v)
+	return _c
 }
 
 // SetPrintedID sets the "printed_id" field.
-func (cc *CardCreate) SetPrintedID(s string) *CardCreate {
-	cc.mutation.SetPrintedID(s)
-	return cc
+func (_c *CardCreate) SetPrintedID(v string) *CardCreate {
+	_c.mutation.SetPrintedID(v)
+	return _c
 }
 
 // SetNillablePrintedID sets the "printed_id" field if the given value is not nil.
-func (cc *CardCreate) SetNillablePrintedID(s *string) *CardCreate {
-	if s != nil {
-		cc.SetPrintedID(*s)
+func (_c *CardCreate) SetNillablePrintedID(v *string) *CardCreate {
+	if v != nil {
+		_c.SetPrintedID(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetPlayAgricolaCardID sets the "play_agricola_card_id" field.
-func (cc *CardCreate) SetPlayAgricolaCardID(s string) *CardCreate {
-	cc.mutation.SetPlayAgricolaCardID(s)
-	return cc
+func (_c *CardCreate) SetPlayAgricolaCardID(v string) *CardCreate {
+	_c.mutation.SetPlayAgricolaCardID(v)
+	return _c
 }
 
 // SetNillablePlayAgricolaCardID sets the "play_agricola_card_id" field if the given value is not nil.
-func (cc *CardCreate) SetNillablePlayAgricolaCardID(s *string) *CardCreate {
-	if s != nil {
-		cc.SetPlayAgricolaCardID(*s)
+func (_c *CardCreate) SetNillablePlayAgricolaCardID(v *string) *CardCreate {
+	if v != nil {
+		_c.SetPlayAgricolaCardID(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetDeckID sets the "deck_id" field.
-func (cc *CardCreate) SetDeckID(i int) *CardCreate {
-	cc.mutation.SetDeckID(i)
-	return cc
+func (_c *CardCreate) SetDeckID(v int) *CardCreate {
+	_c.mutation.SetDeckID(v)
+	return _c
 }
 
 // SetNillableDeckID sets the "deck_id" field if the given value is not nil.
-func (cc *CardCreate) SetNillableDeckID(i *int) *CardCreate {
-	if i != nil {
-		cc.SetDeckID(*i)
+func (_c *CardCreate) SetNillableDeckID(v *int) *CardCreate {
+	if v != nil {
+		_c.SetDeckID(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetCardTypeID sets the "card_type_id" field.
-func (cc *CardCreate) SetCardTypeID(i int) *CardCreate {
-	cc.mutation.SetCardTypeID(i)
-	return cc
+func (_c *CardCreate) SetCardTypeID(v int) *CardCreate {
+	_c.mutation.SetCardTypeID(v)
+	return _c
 }
 
 // SetCardSpecialColorID sets the "card_special_color_id" field.
-func (cc *CardCreate) SetCardSpecialColorID(i int) *CardCreate {
-	cc.mutation.SetCardSpecialColorID(i)
-	return cc
+func (_c *CardCreate) SetCardSpecialColorID(v int) *CardCreate {
+	_c.mutation.SetCardSpecialColorID(v)
+	return _c
 }
 
 // SetNillableCardSpecialColorID sets the "card_special_color_id" field if the given value is not nil.
-func (cc *CardCreate) SetNillableCardSpecialColorID(i *int) *CardCreate {
-	if i != nil {
-		cc.SetCardSpecialColorID(*i)
+func (_c *CardCreate) SetNillableCardSpecialColorID(v *int) *CardCreate {
+	if v != nil {
+		_c.SetCardSpecialColorID(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetNameJa sets the "name_ja" field.
-func (cc *CardCreate) SetNameJa(s string) *CardCreate {
-	cc.mutation.SetNameJa(s)
-	return cc
+func (_c *CardCreate) SetNameJa(v string) *CardCreate {
+	_c.mutation.SetNameJa(v)
+	return _c
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (cc *CardCreate) SetNillableNameJa(s *string) *CardCreate {
-	if s != nil {
-		cc.SetNameJa(*s)
+func (_c *CardCreate) SetNillableNameJa(v *string) *CardCreate {
+	if v != nil {
+		_c.SetNameJa(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetNameEn sets the "name_en" field.
-func (cc *CardCreate) SetNameEn(s string) *CardCreate {
-	cc.mutation.SetNameEn(s)
-	return cc
+func (_c *CardCreate) SetNameEn(v string) *CardCreate {
+	_c.mutation.SetNameEn(v)
+	return _c
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (cc *CardCreate) SetNillableNameEn(s *string) *CardCreate {
-	if s != nil {
-		cc.SetNameEn(*s)
+func (_c *CardCreate) SetNillableNameEn(v *string) *CardCreate {
+	if v != nil {
+		_c.SetNameEn(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetMinPlayersNumber sets the "min_players_number" field.
-func (cc *CardCreate) SetMinPlayersNumber(i int) *CardCreate {
-	cc.mutation.SetMinPlayersNumber(i)
-	return cc
+func (_c *CardCreate) SetMinPlayersNumber(v int) *CardCreate {
+	_c.mutation.SetMinPlayersNumber(v)
+	return _c
 }
 
 // SetNillableMinPlayersNumber sets the "min_players_number" field if the given value is not nil.
-func (cc *CardCreate) SetNillableMinPlayersNumber(i *int) *CardCreate {
-	if i != nil {
-		cc.SetMinPlayersNumber(*i)
+func (_c *CardCreate) SetNillableMinPlayersNumber(v *int) *CardCreate {
+	if v != nil {
+		_c.SetMinPlayersNumber(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetPrerequisite sets the "prerequisite" field.
-func (cc *CardCreate) SetPrerequisite(s string) *CardCreate {
-	cc.mutation.SetPrerequisite(s)
-	return cc
+func (_c *CardCreate) SetPrerequisite(v string) *CardCreate {
+	_c.mutation.SetPrerequisite(v)
+	return _c
 }
 
 // SetNillablePrerequisite sets the "prerequisite" field if the given value is not nil.
-func (cc *CardCreate) SetNillablePrerequisite(s *string) *CardCreate {
-	if s != nil {
-		cc.SetPrerequisite(*s)
+func (_c *CardCreate) SetNillablePrerequisite(v *string) *CardCreate {
+	if v != nil {
+		_c.SetPrerequisite(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetCost sets the "cost" field.
-func (cc *CardCreate) SetCost(s string) *CardCreate {
-	cc.mutation.SetCost(s)
-	return cc
+func (_c *CardCreate) SetCost(v string) *CardCreate {
+	_c.mutation.SetCost(v)
+	return _c
 }
 
 // SetNillableCost sets the "cost" field if the given value is not nil.
-func (cc *CardCreate) SetNillableCost(s *string) *CardCreate {
-	if s != nil {
-		cc.SetCost(*s)
+func (_c *CardCreate) SetNillableCost(v *string) *CardCreate {
+	if v != nil {
+		_c.SetCost(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetDescription sets the "description" field.
-func (cc *CardCreate) SetDescription(s string) *CardCreate {
-	cc.mutation.SetDescription(s)
-	return cc
+func (_c *CardCreate) SetDescription(v string) *CardCreate {
+	_c.mutation.SetDescription(v)
+	return _c
 }
 
 // SetNillableDescription sets the "description" field if the given value is not nil.
-func (cc *CardCreate) SetNillableDescription(s *string) *CardCreate {
-	if s != nil {
-		cc.SetDescription(*s)
+func (_c *CardCreate) SetNillableDescription(v *string) *CardCreate {
+	if v != nil {
+		_c.SetDescription(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetNote sets the "note" field.
-func (cc *CardCreate) SetNote(s string) *CardCreate {
-	cc.mutation.SetNote(s)
-	return cc
+func (_c *CardCreate) SetNote(v string) *CardCreate {
+	_c.mutation.SetNote(v)
+	return _c
 }
 
 // SetNillableNote sets the "note" field if the given value is not nil.
-func (cc *CardCreate) SetNillableNote(s *string) *CardCreate {
-	if s != nil {
-		cc.SetNote(*s)
+func (_c *CardCreate) SetNillableNote(v *string) *CardCreate {
+	if v != nil {
+		_c.SetNote(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetIsOfficialJa sets the "is_official_ja" field.
-func (cc *CardCreate) SetIsOfficialJa(b bool) *CardCreate {
-	cc.mutation.SetIsOfficialJa(b)
-	return cc
+func (_c *CardCreate) SetIsOfficialJa(v bool) *CardCreate {
+	_c.mutation.SetIsOfficialJa(v)
+	return _c
 }
 
 // SetVictoryPoint sets the "victory_point" field.
-func (cc *CardCreate) SetVictoryPoint(i int) *CardCreate {
-	cc.mutation.SetVictoryPoint(i)
-	return cc
+func (_c *CardCreate) SetVictoryPoint(v int) *CardCreate {
+	_c.mutation.SetVictoryPoint(v)
+	return _c
 }
 
 // SetNillableVictoryPoint sets the "victory_point" field if the given value is not nil.
-func (cc *CardCreate) SetNillableVictoryPoint(i *int) *CardCreate {
-	if i != nil {
-		cc.SetVictoryPoint(*i)
+func (_c *CardCreate) SetNillableVictoryPoint(v *int) *CardCreate {
+	if v != nil {
+		_c.SetVictoryPoint(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetSpecialVictoryPoint sets the "special_victory_point" field.
-func (cc *CardCreate) SetSpecialVictoryPoint(s string) *CardCreate {
-	cc.mutation.SetSpecialVictoryPoint(s)
-	return cc
+func (_c *CardCreate) SetSpecialVictoryPoint(v string) *CardCreate {
+	_c.mutation.SetSpecialVictoryPoint(v)
+	return _c
 }
 
 // SetNillableSpecialVictoryPoint sets the "special_victory_point" field if the given value is not nil.
-func (cc *CardCreate) SetNillableSpecialVictoryPoint(s *string) *CardCreate {
-	if s != nil {
-		cc.SetSpecialVictoryPoint(*s)
+func (_c *CardCreate) SetNillableSpecialVictoryPoint(v *string) *CardCreate {
+	if v != nil {
+		_c.SetSpecialVictoryPoint(*v)
 	}
-	return cc
+	return _c
 }
 
 // SetHasArrow sets the "has_arrow" field.
-func (cc *CardCreate) SetHasArrow(b bool) *CardCreate {
-	cc.mutation.SetHasArrow(b)
-	return cc
+func (_c *CardCreate) SetHasArrow(v bool) *CardCreate {
+	_c.mutation.SetHasArrow(v)
+	return _c
 }
 
 // SetHasBonusPointIcon sets the "has_bonus_point_icon" field.
-func (cc *CardCreate) SetHasBonusPointIcon(b bool) *CardCreate {
-	cc.mutation.SetHasBonusPointIcon(b)
-	return cc
+func (_c *CardCreate) SetHasBonusPointIcon(v bool) *CardCreate {
+	_c.mutation.SetHasBonusPointIcon(v)
+	return _c
 }
 
 // SetHasNegativeBonusPointIcon sets the "has_negative_bonus_point_icon" field.
-func (cc *CardCreate) SetHasNegativeBonusPointIcon(b bool) *CardCreate {
-	cc.mutation.SetHasNegativeBonusPointIcon(b)
-	return cc
+func (_c *CardCreate) SetHasNegativeBonusPointIcon(v bool) *CardCreate {
+	_c.mutation.SetHasNegativeBonusPointIcon(v)
+	return _c
 }
 
 // SetHasPanIcon sets the "has_pan_icon" field.
-func (cc *CardCreate) SetHasPanIcon(b bool) *CardCreate {
-	cc.mutation.SetHasPanIcon(b)
-	return cc
+func (_c *CardCreate) SetHasPanIcon(v bool) *CardCreate {
+	_c.mutation.SetHasPanIcon(v)
+	return _c
 }
 
 // SetHasBreadIcon sets the "has_bread_icon" field.
-func (cc *CardCreate) SetHasBreadIcon(b bool) *CardCreate {
-	cc.mutation.SetHasBreadIcon(b)
-	return cc
+func (_c *CardCreate) SetHasBreadIcon(v bool) *CardCreate {
+	_c.mutation.SetHasBreadIcon(v)
+	return _c
 }
 
 // SetHasFarmPlannerIcon sets the "has_farm_planner_icon" field.
-func (cc *CardCreate) SetHasFarmPlannerIcon(b bool) *CardCreate {
-	cc.mutation.SetHasFarmPlannerIcon(b)
-	return cc
+func (_c *CardCreate) SetHasFarmPlannerIcon(v bool) *CardCreate {
+	_c.mutation.SetHasFarmPlannerIcon(v)
+	return _c
 }
 
 // SetHasActionsBoosterIcon sets the "has_actions_booster_icon" field.
-func (cc *CardCreate) SetHasActionsBoosterIcon(b bool) *CardCreate {
-	cc.mutation.SetHasActionsBoosterIcon(b)
-	return cc
+func (_c *CardCreate) SetHasActionsBoosterIcon(v bool) *CardCreate {
+	_c.mutation.SetHasActionsBoosterIcon(v)
+	return _c
 }
 
 // SetHasPointsProviderIcon sets the "has_points_provider_icon" field.
-func (cc *CardCreate) SetHasPointsProviderIcon(b bool) *CardCreate {
-	cc.mutation.SetHasPointsProviderIcon(b)
-	return cc
+func (_c *CardCreate) SetHasPointsProviderIcon(v bool) *CardCreate {
+	_c.mutation.SetHasPointsProviderIcon(v)
+	return _c
 }
 
 // SetHasGoodsProviderIcon sets the "has_goods_provider_icon" field.
-func (cc *CardCreate) SetHasGoodsProviderIcon(b bool) *CardCreate {
-	cc.mutation.SetHasGoodsProviderIcon(b)
-	return cc
+func (_c *CardCreate) SetHasGoodsProviderIcon(v bool) *CardCreate {
+	_c.mutation.SetHasGoodsProviderIcon(v)
+	return _c
 }
 
 // SetHasFoodProviderIcon sets the "has_food_provider_icon" field.
-func (cc *CardCreate) SetHasFoodProviderIcon(b bool) *CardCreate {
-	cc.mutation.SetHasFoodProviderIcon(b)
-	return cc
+func (_c *CardCreate) SetHasFoodProviderIcon(v bool) *CardCreate {
+	_c.mutation.SetHasFoodProviderIcon(v)
+	return _c
 }
 
 // SetHasCropProviderIcon sets the "has_crop_provider_icon" field.
-func (cc *CardCreate) SetHasCropProviderIcon(b bool) *CardCreate {
-	cc.mutation.SetHasCropProviderIcon(b)
-	return cc
+func (_c *CardCreate) SetHasCropProviderIcon(v bool) *CardCreate {
+	_c.mutation.SetHasCropProviderIcon(v)
+	return _c
 }
 
 // SetHasBuildingResourceProviderIcon sets the "has_building_resource_provider_icon" field.
-func (cc *CardCreate) SetHasBuildingResourceProviderIcon(b bool) *CardCreate {
-	cc.mutation.SetHasBuildingResourceProviderIcon(b)
-	return cc
+func (_c *CardCreate) SetHasBuildingResourceProviderIcon(v bool) *CardCreate {
+	_c.mutation.SetHasBuildingResourceProviderIcon(v)
+	return _c
 }
 
 // SetHasLivestockProviderIcon sets the "has_livestock_provider_icon" field.
-func (cc *CardCreate) SetHasLivestockProviderIcon(b bool) *CardCreate {
-	cc.mutation.SetHasLivestockProviderIcon(b)
-	return cc
+func (_c *CardCreate) SetHasLivestockProviderIcon(v bool) *CardCreate {
+	_c.mutation.SetHasLivestockProviderIcon(v)
+	return _c
 }
 
 // SetHasCutPeatIcon sets the "has_cut_peat_icon" field.
-func (cc *CardCreate) SetHasCutPeatIcon(b bool) *CardCreate {
-	cc.mutation.SetHasCutPeatIcon(b)
-	return cc
+func (_c *CardCreate) SetHasCutPeatIcon(v bool) *CardCreate {
+	_c.mutation.SetHasCutPeatIcon(v)
+	return _c
 }
 
 // SetHasFellTreesIcon sets the "has_fell_trees_icon" field.
-func (cc *CardCreate) SetHasFellTreesIcon(b bool) *CardCreate {
-	cc.mutation.SetHasFellTreesIcon(b)
-	return cc
+func (_c *CardCreate) SetHasFellTreesIcon(v bool) *CardCreate {
+	_c.mutation.SetHasFellTreesIcon(v)
+	return _c
 }
 
 // SetHasSlashAndBurnIcon sets the "has_slash_and_burn_icon" field.
-func (cc *CardCreate) SetHasSlashAndBurnIcon(b bool) *CardCreate {
-	cc.mutation.SetHasSlashAndBurnIcon(b)
-	return cc
+func (_c *CardCreate) SetHasSlashAndBurnIcon(v bool) *CardCreate {
+	_c.mutation.SetHasSlashAndBurnIcon(v)
+	return _c
 }
 
 // SetHasHiringFareIcon sets the "has_hiring_fare_icon" field.
-func (cc *CardCreate) SetHasHiringFareIcon(b bool) *CardCreate {
-	cc.mutation.SetHasHiringFareIcon(b)
-	return cc
+func (_c *CardCreate) SetHasHiringFareIcon(v bool) *CardCreate {
+	_c.mutation.SetHasHiringFareIcon(v)
+	return _c
 }
 
 // SetID sets the "id" field.
-func (cc *CardCreate) SetID(i int) *CardCreate {
-	cc.mutation.SetID(i)
-	return cc
+func (_c *CardCreate) SetID(v int) *CardCreate {
+	_c.mutation.SetID(v)
+	return _c
 }
 
 // SetRevision sets the "revision" edge to the Revision entity.
-func (cc *CardCreate) SetRevision(r *Revision) *CardCreate {
-	return cc.SetRevisionID(r.ID)
+func (_c *CardCreate) SetRevision(v *Revision) *CardCreate {
+	return _c.SetRevisionID(v.ID)
 }
 
 // AddProductIDs adds the "products" edge to the Product entity by IDs.
-func (cc *CardCreate) AddProductIDs(ids ...int) *CardCreate {
-	cc.mutation.AddProductIDs(ids...)
-	return cc
+func (_c *CardCreate) AddProductIDs(ids ...int) *CardCreate {
+	_c.mutation.AddProductIDs(ids...)
+	return _c
 }
 
 // AddProducts adds the "products" edges to the Product entity.
-func (cc *CardCreate) AddProducts(p ...*Product) *CardCreate {
-	ids := make([]int, len(p))
-	for i := range p {
-		ids[i] = p[i].ID
+func (_c *CardCreate) AddProducts(v ...*Product) *CardCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cc.AddProductIDs(ids...)
+	return _c.AddProductIDs(ids...)
 }
 
 // SetDeck sets the "deck" edge to the Deck entity.
-func (cc *CardCreate) SetDeck(d *Deck) *CardCreate {
-	return cc.SetDeckID(d.ID)
+func (_c *CardCreate) SetDeck(v *Deck) *CardCreate {
+	return _c.SetDeckID(v.ID)
 }
 
 // SetCardType sets the "card_type" edge to the CardType entity.
-func (cc *CardCreate) SetCardType(c *CardType) *CardCreate {
-	return cc.SetCardTypeID(c.ID)
+func (_c *CardCreate) SetCardType(v *CardType) *CardCreate {
+	return _c.SetCardTypeID(v.ID)
 }
 
 // SetCardSpecialColor sets the "card_special_color" edge to the CardSpecialColor entity.
-func (cc *CardCreate) SetCardSpecialColor(c *CardSpecialColor) *CardCreate {
-	return cc.SetCardSpecialColorID(c.ID)
+func (_c *CardCreate) SetCardSpecialColor(v *CardSpecialColor) *CardCreate {
+	return _c.SetCardSpecialColorID(v.ID)
 }
 
 // AddChildIDs adds the "children" edge to the Card entity by IDs.
-func (cc *CardCreate) AddChildIDs(ids ...int) *CardCreate {
-	cc.mutation.AddChildIDs(ids...)
-	return cc
+func (_c *CardCreate) AddChildIDs(ids ...int) *CardCreate {
+	_c.mutation.AddChildIDs(ids...)
+	return _c
 }
 
 // AddChildren adds the "children" edges to the Card entity.
-func (cc *CardCreate) AddChildren(c ...*Card) *CardCreate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_c *CardCreate) AddChildren(v ...*Card) *CardCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cc.AddChildIDs(ids...)
+	return _c.AddChildIDs(ids...)
 }
 
 // AddAncestorIDs adds the "ancestors" edge to the Card entity by IDs.
-func (cc *CardCreate) AddAncestorIDs(ids ...int) *CardCreate {
-	cc.mutation.AddAncestorIDs(ids...)
-	return cc
+func (_c *CardCreate) AddAncestorIDs(ids ...int) *CardCreate {
+	_c.mutation.AddAncestorIDs(ids...)
+	return _c
 }
 
 // AddAncestors adds the "ancestors" edges to the Card entity.
-func (cc *CardCreate) AddAncestors(c ...*Card) *CardCreate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_c *CardCreate) AddAncestors(v ...*Card) *CardCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return cc.AddAncestorIDs(ids...)
+	return _c.AddAncestorIDs(ids...)
 }
 
 // Mutation returns the CardMutation object of the builder.
-func (cc *CardCreate) Mutation() *CardMutation {
-	return cc.mutation
+func (_c *CardCreate) Mutation() *CardMutation {
+	return _c.mutation
 }
 
 // Save creates the Card in the database.
-func (cc *CardCreate) Save(ctx context.Context) (*Card, error) {
-	return withHooks(ctx, cc.sqlSave, cc.mutation, cc.hooks)
+func (_c *CardCreate) Save(ctx context.Context) (*Card, error) {
+	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
 // SaveX calls Save and panics if Save returns an error.
-func (cc *CardCreate) SaveX(ctx context.Context) *Card {
-	v, err := cc.Save(ctx)
+func (_c *CardCreate) SaveX(ctx context.Context) *Card {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -425,103 +425,103 @@ func (cc *CardCreate) SaveX(ctx context.Context) *Card {
 }
 
 // Exec executes the query.
-func (cc *CardCreate) Exec(ctx context.Context) error {
-	_, err := cc.Save(ctx)
+func (_c *CardCreate) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (cc *CardCreate) ExecX(ctx context.Context) {
-	if err := cc.Exec(ctx); err != nil {
+func (_c *CardCreate) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (cc *CardCreate) check() error {
-	if _, ok := cc.mutation.LiteralID(); !ok {
+func (_c *CardCreate) check() error {
+	if _, ok := _c.mutation.LiteralID(); !ok {
 		return &ValidationError{Name: "literal_id", err: errors.New(`ent: missing required field "Card.literal_id"`)}
 	}
-	if v, ok := cc.mutation.LiteralID(); ok {
+	if v, ok := _c.mutation.LiteralID(); ok {
 		if err := card.LiteralIDValidator(v); err != nil {
 			return &ValidationError{Name: "literal_id", err: fmt.Errorf(`ent: validator failed for field "Card.literal_id": %w`, err)}
 		}
 	}
-	if _, ok := cc.mutation.RevisionID(); !ok {
+	if _, ok := _c.mutation.RevisionID(); !ok {
 		return &ValidationError{Name: "revision_id", err: errors.New(`ent: missing required field "Card.revision_id"`)}
 	}
-	if _, ok := cc.mutation.CardTypeID(); !ok {
+	if _, ok := _c.mutation.CardTypeID(); !ok {
 		return &ValidationError{Name: "card_type_id", err: errors.New(`ent: missing required field "Card.card_type_id"`)}
 	}
-	if _, ok := cc.mutation.IsOfficialJa(); !ok {
+	if _, ok := _c.mutation.IsOfficialJa(); !ok {
 		return &ValidationError{Name: "is_official_ja", err: errors.New(`ent: missing required field "Card.is_official_ja"`)}
 	}
-	if _, ok := cc.mutation.HasArrow(); !ok {
+	if _, ok := _c.mutation.HasArrow(); !ok {
 		return &ValidationError{Name: "has_arrow", err: errors.New(`ent: missing required field "Card.has_arrow"`)}
 	}
-	if _, ok := cc.mutation.HasBonusPointIcon(); !ok {
+	if _, ok := _c.mutation.HasBonusPointIcon(); !ok {
 		return &ValidationError{Name: "has_bonus_point_icon", err: errors.New(`ent: missing required field "Card.has_bonus_point_icon"`)}
 	}
-	if _, ok := cc.mutation.HasNegativeBonusPointIcon(); !ok {
+	if _, ok := _c.mutation.HasNegativeBonusPointIcon(); !ok {
 		return &ValidationError{Name: "has_negative_bonus_point_icon", err: errors.New(`ent: missing required field "Card.has_negative_bonus_point_icon"`)}
 	}
-	if _, ok := cc.mutation.HasPanIcon(); !ok {
+	if _, ok := _c.mutation.HasPanIcon(); !ok {
 		return &ValidationError{Name: "has_pan_icon", err: errors.New(`ent: missing required field "Card.has_pan_icon"`)}
 	}
-	if _, ok := cc.mutation.HasBreadIcon(); !ok {
+	if _, ok := _c.mutation.HasBreadIcon(); !ok {
 		return &ValidationError{Name: "has_bread_icon", err: errors.New(`ent: missing required field "Card.has_bread_icon"`)}
 	}
-	if _, ok := cc.mutation.HasFarmPlannerIcon(); !ok {
+	if _, ok := _c.mutation.HasFarmPlannerIcon(); !ok {
 		return &ValidationError{Name: "has_farm_planner_icon", err: errors.New(`ent: missing required field "Card.has_farm_planner_icon"`)}
 	}
-	if _, ok := cc.mutation.HasActionsBoosterIcon(); !ok {
+	if _, ok := _c.mutation.HasActionsBoosterIcon(); !ok {
 		return &ValidationError{Name: "has_actions_booster_icon", err: errors.New(`ent: missing required field "Card.has_actions_booster_icon"`)}
 	}
-	if _, ok := cc.mutation.HasPointsProviderIcon(); !ok {
+	if _, ok := _c.mutation.HasPointsProviderIcon(); !ok {
 		return &ValidationError{Name: "has_points_provider_icon", err: errors.New(`ent: missing required field "Card.has_points_provider_icon"`)}
 	}
-	if _, ok := cc.mutation.HasGoodsProviderIcon(); !ok {
+	if _, ok := _c.mutation.HasGoodsProviderIcon(); !ok {
 		return &ValidationError{Name: "has_goods_provider_icon", err: errors.New(`ent: missing required field "Card.has_goods_provider_icon"`)}
 	}
-	if _, ok := cc.mutation.HasFoodProviderIcon(); !ok {
+	if _, ok := _c.mutation.HasFoodProviderIcon(); !ok {
 		return &ValidationError{Name: "has_food_provider_icon", err: errors.New(`ent: missing required field "Card.has_food_provider_icon"`)}
 	}
-	if _, ok := cc.mutation.HasCropProviderIcon(); !ok {
+	if _, ok := _c.mutation.HasCropProviderIcon(); !ok {
 		return &ValidationError{Name: "has_crop_provider_icon", err: errors.New(`ent: missing required field "Card.has_crop_provider_icon"`)}
 	}
-	if _, ok := cc.mutation.HasBuildingResourceProviderIcon(); !ok {
+	if _, ok := _c.mutation.HasBuildingResourceProviderIcon(); !ok {
 		return &ValidationError{Name: "has_building_resource_provider_icon", err: errors.New(`ent: missing required field "Card.has_building_resource_provider_icon"`)}
 	}
-	if _, ok := cc.mutation.HasLivestockProviderIcon(); !ok {
+	if _, ok := _c.mutation.HasLivestockProviderIcon(); !ok {
 		return &ValidationError{Name: "has_livestock_provider_icon", err: errors.New(`ent: missing required field "Card.has_livestock_provider_icon"`)}
 	}
-	if _, ok := cc.mutation.HasCutPeatIcon(); !ok {
+	if _, ok := _c.mutation.HasCutPeatIcon(); !ok {
 		return &ValidationError{Name: "has_cut_peat_icon", err: errors.New(`ent: missing required field "Card.has_cut_peat_icon"`)}
 	}
-	if _, ok := cc.mutation.HasFellTreesIcon(); !ok {
+	if _, ok := _c.mutation.HasFellTreesIcon(); !ok {
 		return &ValidationError{Name: "has_fell_trees_icon", err: errors.New(`ent: missing required field "Card.has_fell_trees_icon"`)}
 	}
-	if _, ok := cc.mutation.HasSlashAndBurnIcon(); !ok {
+	if _, ok := _c.mutation.HasSlashAndBurnIcon(); !ok {
 		return &ValidationError{Name: "has_slash_and_burn_icon", err: errors.New(`ent: missing required field "Card.has_slash_and_burn_icon"`)}
 	}
-	if _, ok := cc.mutation.HasHiringFareIcon(); !ok {
+	if _, ok := _c.mutation.HasHiringFareIcon(); !ok {
 		return &ValidationError{Name: "has_hiring_fare_icon", err: errors.New(`ent: missing required field "Card.has_hiring_fare_icon"`)}
 	}
-	if len(cc.mutation.RevisionIDs()) == 0 {
+	if len(_c.mutation.RevisionIDs()) == 0 {
 		return &ValidationError{Name: "revision", err: errors.New(`ent: missing required edge "Card.revision"`)}
 	}
-	if len(cc.mutation.CardTypeIDs()) == 0 {
+	if len(_c.mutation.CardTypeIDs()) == 0 {
 		return &ValidationError{Name: "card_type", err: errors.New(`ent: missing required edge "Card.card_type"`)}
 	}
 	return nil
 }
 
-func (cc *CardCreate) sqlSave(ctx context.Context) (*Card, error) {
-	if err := cc.check(); err != nil {
+func (_c *CardCreate) sqlSave(ctx context.Context) (*Card, error) {
+	if err := _c.check(); err != nil {
 		return nil, err
 	}
-	_node, _spec := cc.createSpec()
-	if err := sqlgraph.CreateNode(ctx, cc.driver, _spec); err != nil {
+	_node, _spec := _c.createSpec()
+	if err := sqlgraph.CreateNode(ctx, _c.driver, _spec); err != nil {
 		if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -531,142 +531,142 @@ func (cc *CardCreate) sqlSave(ctx context.Context) (*Card, error) {
 		id := _spec.ID.Value.(int64)
 		_node.ID = int(id)
 	}
-	cc.mutation.id = &_node.ID
-	cc.mutation.done = true
+	_c.mutation.id = &_node.ID
+	_c.mutation.done = true
 	return _node, nil
 }
 
-func (cc *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
+func (_c *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 	var (
-		_node = &Card{config: cc.config}
+		_node = &Card{config: _c.config}
 		_spec = sqlgraph.NewCreateSpec(card.Table, sqlgraph.NewFieldSpec(card.FieldID, field.TypeInt))
 	)
-	_spec.OnConflict = cc.conflict
-	if id, ok := cc.mutation.ID(); ok {
+	_spec.OnConflict = _c.conflict
+	if id, ok := _c.mutation.ID(); ok {
 		_node.ID = id
 		_spec.ID.Value = id
 	}
-	if value, ok := cc.mutation.LiteralID(); ok {
+	if value, ok := _c.mutation.LiteralID(); ok {
 		_spec.SetField(card.FieldLiteralID, field.TypeString, value)
 		_node.LiteralID = value
 	}
-	if value, ok := cc.mutation.PrintedID(); ok {
+	if value, ok := _c.mutation.PrintedID(); ok {
 		_spec.SetField(card.FieldPrintedID, field.TypeString, value)
 		_node.PrintedID = &value
 	}
-	if value, ok := cc.mutation.PlayAgricolaCardID(); ok {
+	if value, ok := _c.mutation.PlayAgricolaCardID(); ok {
 		_spec.SetField(card.FieldPlayAgricolaCardID, field.TypeString, value)
 		_node.PlayAgricolaCardID = &value
 	}
-	if value, ok := cc.mutation.NameJa(); ok {
+	if value, ok := _c.mutation.NameJa(); ok {
 		_spec.SetField(card.FieldNameJa, field.TypeString, value)
 		_node.NameJa = &value
 	}
-	if value, ok := cc.mutation.NameEn(); ok {
+	if value, ok := _c.mutation.NameEn(); ok {
 		_spec.SetField(card.FieldNameEn, field.TypeString, value)
 		_node.NameEn = &value
 	}
-	if value, ok := cc.mutation.MinPlayersNumber(); ok {
+	if value, ok := _c.mutation.MinPlayersNumber(); ok {
 		_spec.SetField(card.FieldMinPlayersNumber, field.TypeInt, value)
 		_node.MinPlayersNumber = &value
 	}
-	if value, ok := cc.mutation.Prerequisite(); ok {
+	if value, ok := _c.mutation.Prerequisite(); ok {
 		_spec.SetField(card.FieldPrerequisite, field.TypeString, value)
 		_node.Prerequisite = &value
 	}
-	if value, ok := cc.mutation.Cost(); ok {
+	if value, ok := _c.mutation.Cost(); ok {
 		_spec.SetField(card.FieldCost, field.TypeString, value)
 		_node.Cost = &value
 	}
-	if value, ok := cc.mutation.Description(); ok {
+	if value, ok := _c.mutation.Description(); ok {
 		_spec.SetField(card.FieldDescription, field.TypeString, value)
 		_node.Description = &value
 	}
-	if value, ok := cc.mutation.Note(); ok {
+	if value, ok := _c.mutation.Note(); ok {
 		_spec.SetField(card.FieldNote, field.TypeString, value)
 		_node.Note = &value
 	}
-	if value, ok := cc.mutation.IsOfficialJa(); ok {
+	if value, ok := _c.mutation.IsOfficialJa(); ok {
 		_spec.SetField(card.FieldIsOfficialJa, field.TypeBool, value)
 		_node.IsOfficialJa = value
 	}
-	if value, ok := cc.mutation.VictoryPoint(); ok {
+	if value, ok := _c.mutation.VictoryPoint(); ok {
 		_spec.SetField(card.FieldVictoryPoint, field.TypeInt, value)
 		_node.VictoryPoint = &value
 	}
-	if value, ok := cc.mutation.SpecialVictoryPoint(); ok {
+	if value, ok := _c.mutation.SpecialVictoryPoint(); ok {
 		_spec.SetField(card.FieldSpecialVictoryPoint, field.TypeString, value)
 		_node.SpecialVictoryPoint = &value
 	}
-	if value, ok := cc.mutation.HasArrow(); ok {
+	if value, ok := _c.mutation.HasArrow(); ok {
 		_spec.SetField(card.FieldHasArrow, field.TypeBool, value)
 		_node.HasArrow = value
 	}
-	if value, ok := cc.mutation.HasBonusPointIcon(); ok {
+	if value, ok := _c.mutation.HasBonusPointIcon(); ok {
 		_spec.SetField(card.FieldHasBonusPointIcon, field.TypeBool, value)
 		_node.HasBonusPointIcon = value
 	}
-	if value, ok := cc.mutation.HasNegativeBonusPointIcon(); ok {
+	if value, ok := _c.mutation.HasNegativeBonusPointIcon(); ok {
 		_spec.SetField(card.FieldHasNegativeBonusPointIcon, field.TypeBool, value)
 		_node.HasNegativeBonusPointIcon = value
 	}
-	if value, ok := cc.mutation.HasPanIcon(); ok {
+	if value, ok := _c.mutation.HasPanIcon(); ok {
 		_spec.SetField(card.FieldHasPanIcon, field.TypeBool, value)
 		_node.HasPanIcon = value
 	}
-	if value, ok := cc.mutation.HasBreadIcon(); ok {
+	if value, ok := _c.mutation.HasBreadIcon(); ok {
 		_spec.SetField(card.FieldHasBreadIcon, field.TypeBool, value)
 		_node.HasBreadIcon = value
 	}
-	if value, ok := cc.mutation.HasFarmPlannerIcon(); ok {
+	if value, ok := _c.mutation.HasFarmPlannerIcon(); ok {
 		_spec.SetField(card.FieldHasFarmPlannerIcon, field.TypeBool, value)
 		_node.HasFarmPlannerIcon = value
 	}
-	if value, ok := cc.mutation.HasActionsBoosterIcon(); ok {
+	if value, ok := _c.mutation.HasActionsBoosterIcon(); ok {
 		_spec.SetField(card.FieldHasActionsBoosterIcon, field.TypeBool, value)
 		_node.HasActionsBoosterIcon = value
 	}
-	if value, ok := cc.mutation.HasPointsProviderIcon(); ok {
+	if value, ok := _c.mutation.HasPointsProviderIcon(); ok {
 		_spec.SetField(card.FieldHasPointsProviderIcon, field.TypeBool, value)
 		_node.HasPointsProviderIcon = value
 	}
-	if value, ok := cc.mutation.HasGoodsProviderIcon(); ok {
+	if value, ok := _c.mutation.HasGoodsProviderIcon(); ok {
 		_spec.SetField(card.FieldHasGoodsProviderIcon, field.TypeBool, value)
 		_node.HasGoodsProviderIcon = value
 	}
-	if value, ok := cc.mutation.HasFoodProviderIcon(); ok {
+	if value, ok := _c.mutation.HasFoodProviderIcon(); ok {
 		_spec.SetField(card.FieldHasFoodProviderIcon, field.TypeBool, value)
 		_node.HasFoodProviderIcon = value
 	}
-	if value, ok := cc.mutation.HasCropProviderIcon(); ok {
+	if value, ok := _c.mutation.HasCropProviderIcon(); ok {
 		_spec.SetField(card.FieldHasCropProviderIcon, field.TypeBool, value)
 		_node.HasCropProviderIcon = value
 	}
-	if value, ok := cc.mutation.HasBuildingResourceProviderIcon(); ok {
+	if value, ok := _c.mutation.HasBuildingResourceProviderIcon(); ok {
 		_spec.SetField(card.FieldHasBuildingResourceProviderIcon, field.TypeBool, value)
 		_node.HasBuildingResourceProviderIcon = value
 	}
-	if value, ok := cc.mutation.HasLivestockProviderIcon(); ok {
+	if value, ok := _c.mutation.HasLivestockProviderIcon(); ok {
 		_spec.SetField(card.FieldHasLivestockProviderIcon, field.TypeBool, value)
 		_node.HasLivestockProviderIcon = value
 	}
-	if value, ok := cc.mutation.HasCutPeatIcon(); ok {
+	if value, ok := _c.mutation.HasCutPeatIcon(); ok {
 		_spec.SetField(card.FieldHasCutPeatIcon, field.TypeBool, value)
 		_node.HasCutPeatIcon = value
 	}
-	if value, ok := cc.mutation.HasFellTreesIcon(); ok {
+	if value, ok := _c.mutation.HasFellTreesIcon(); ok {
 		_spec.SetField(card.FieldHasFellTreesIcon, field.TypeBool, value)
 		_node.HasFellTreesIcon = value
 	}
-	if value, ok := cc.mutation.HasSlashAndBurnIcon(); ok {
+	if value, ok := _c.mutation.HasSlashAndBurnIcon(); ok {
 		_spec.SetField(card.FieldHasSlashAndBurnIcon, field.TypeBool, value)
 		_node.HasSlashAndBurnIcon = value
 	}
-	if value, ok := cc.mutation.HasHiringFareIcon(); ok {
+	if value, ok := _c.mutation.HasHiringFareIcon(); ok {
 		_spec.SetField(card.FieldHasHiringFareIcon, field.TypeBool, value)
 		_node.HasHiringFareIcon = value
 	}
-	if nodes := cc.mutation.RevisionIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.RevisionIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -683,7 +683,7 @@ func (cc *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 		_node.RevisionID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
-	if nodes := cc.mutation.ProductsIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.ProductsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -699,7 +699,7 @@ func (cc *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 		}
 		_spec.Edges = append(_spec.Edges, edge)
 	}
-	if nodes := cc.mutation.DeckIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.DeckIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -716,7 +716,7 @@ func (cc *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 		_node.DeckID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
-	if nodes := cc.mutation.CardTypeIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.CardTypeIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -733,7 +733,7 @@ func (cc *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 		_node.CardTypeID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
-	if nodes := cc.mutation.CardSpecialColorIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.CardSpecialColorIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: true,
@@ -750,7 +750,7 @@ func (cc *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 		_node.CardSpecialColorID = nodes[0]
 		_spec.Edges = append(_spec.Edges, edge)
 	}
-	if nodes := cc.mutation.ChildrenIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.ChildrenIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: true,
@@ -766,7 +766,7 @@ func (cc *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 		}
 		_spec.Edges = append(_spec.Edges, edge)
 	}
-	if nodes := cc.mutation.AncestorsIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.AncestorsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2M,
 			Inverse: false,
@@ -801,10 +801,10 @@ func (cc *CardCreate) createSpec() (*Card, *sqlgraph.CreateSpec) {
 //			SetLiteralID(v+v).
 //		}).
 //		Exec(ctx)
-func (cc *CardCreate) OnConflict(opts ...sql.ConflictOption) *CardUpsertOne {
-	cc.conflict = opts
+func (_c *CardCreate) OnConflict(opts ...sql.ConflictOption) *CardUpsertOne {
+	_c.conflict = opts
 	return &CardUpsertOne{
-		create: cc,
+		create: _c,
 	}
 }
 
@@ -814,10 +814,10 @@ func (cc *CardCreate) OnConflict(opts ...sql.ConflictOption) *CardUpsertOne {
 //	client.Card.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (cc *CardCreate) OnConflictColumns(columns ...string) *CardUpsertOne {
-	cc.conflict = append(cc.conflict, sql.ConflictColumns(columns...))
+func (_c *CardCreate) OnConflictColumns(columns ...string) *CardUpsertOne {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &CardUpsertOne{
-		create: cc,
+		create: _c,
 	}
 }
 
@@ -1957,16 +1957,16 @@ type CardCreateBulk struct {
 }
 
 // Save creates the Card entities in the database.
-func (ccb *CardCreateBulk) Save(ctx context.Context) ([]*Card, error) {
-	if ccb.err != nil {
-		return nil, ccb.err
+func (_c *CardCreateBulk) Save(ctx context.Context) ([]*Card, error) {
+	if _c.err != nil {
+		return nil, _c.err
 	}
-	specs := make([]*sqlgraph.CreateSpec, len(ccb.builders))
-	nodes := make([]*Card, len(ccb.builders))
-	mutators := make([]Mutator, len(ccb.builders))
-	for i := range ccb.builders {
+	specs := make([]*sqlgraph.CreateSpec, len(_c.builders))
+	nodes := make([]*Card, len(_c.builders))
+	mutators := make([]Mutator, len(_c.builders))
+	for i := range _c.builders {
 		func(i int, root context.Context) {
-			builder := ccb.builders[i]
+			builder := _c.builders[i]
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
 				mutation, ok := m.(*CardMutation)
 				if !ok {
@@ -1979,12 +1979,12 @@ func (ccb *CardCreateBulk) Save(ctx context.Context) ([]*Card, error) {
 				var err error
 				nodes[i], specs[i] = builder.createSpec()
 				if i < len(mutators)-1 {
-					_, err = mutators[i+1].Mutate(root, ccb.builders[i+1].mutation)
+					_, err = mutators[i+1].Mutate(root, _c.builders[i+1].mutation)
 				} else {
 					spec := &sqlgraph.BatchCreateSpec{Nodes: specs}
-					spec.OnConflict = ccb.conflict
+					spec.OnConflict = _c.conflict
 					// Invoke the actual operation on the latest mutation in the chain.
-					if err = sqlgraph.BatchCreate(ctx, ccb.driver, spec); err != nil {
+					if err = sqlgraph.BatchCreate(ctx, _c.driver, spec); err != nil {
 						if sqlgraph.IsConstraintError(err) {
 							err = &ConstraintError{msg: err.Error(), wrap: err}
 						}
@@ -2008,7 +2008,7 @@ func (ccb *CardCreateBulk) Save(ctx context.Context) ([]*Card, error) {
 		}(i, ctx)
 	}
 	if len(mutators) > 0 {
-		if _, err := mutators[0].Mutate(ctx, ccb.builders[0].mutation); err != nil {
+		if _, err := mutators[0].Mutate(ctx, _c.builders[0].mutation); err != nil {
 			return nil, err
 		}
 	}
@@ -2016,8 +2016,8 @@ func (ccb *CardCreateBulk) Save(ctx context.Context) ([]*Card, error) {
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (ccb *CardCreateBulk) SaveX(ctx context.Context) []*Card {
-	v, err := ccb.Save(ctx)
+func (_c *CardCreateBulk) SaveX(ctx context.Context) []*Card {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -2025,14 +2025,14 @@ func (ccb *CardCreateBulk) SaveX(ctx context.Context) []*Card {
 }
 
 // Exec executes the query.
-func (ccb *CardCreateBulk) Exec(ctx context.Context) error {
-	_, err := ccb.Save(ctx)
+func (_c *CardCreateBulk) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (ccb *CardCreateBulk) ExecX(ctx context.Context) {
-	if err := ccb.Exec(ctx); err != nil {
+func (_c *CardCreateBulk) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
@@ -2052,10 +2052,10 @@ func (ccb *CardCreateBulk) ExecX(ctx context.Context) {
 //			SetLiteralID(v+v).
 //		}).
 //		Exec(ctx)
-func (ccb *CardCreateBulk) OnConflict(opts ...sql.ConflictOption) *CardUpsertBulk {
-	ccb.conflict = opts
+func (_c *CardCreateBulk) OnConflict(opts ...sql.ConflictOption) *CardUpsertBulk {
+	_c.conflict = opts
 	return &CardUpsertBulk{
-		create: ccb,
+		create: _c,
 	}
 }
 
@@ -2065,10 +2065,10 @@ func (ccb *CardCreateBulk) OnConflict(opts ...sql.ConflictOption) *CardUpsertBul
 //	client.Card.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (ccb *CardCreateBulk) OnConflictColumns(columns ...string) *CardUpsertBulk {
-	ccb.conflict = append(ccb.conflict, sql.ConflictColumns(columns...))
+func (_c *CardCreateBulk) OnConflictColumns(columns ...string) *CardUpsertBulk {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &CardUpsertBulk{
-		create: ccb,
+		create: _c,
 	}
 }
 

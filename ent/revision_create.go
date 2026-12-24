@@ -25,103 +25,103 @@ type RevisionCreate struct {
 }
 
 // SetKey sets the "key" field.
-func (rc *RevisionCreate) SetKey(s string) *RevisionCreate {
-	rc.mutation.SetKey(s)
-	return rc
+func (_c *RevisionCreate) SetKey(v string) *RevisionCreate {
+	_c.mutation.SetKey(v)
+	return _c
 }
 
 // SetNameJa sets the "name_ja" field.
-func (rc *RevisionCreate) SetNameJa(s string) *RevisionCreate {
-	rc.mutation.SetNameJa(s)
-	return rc
+func (_c *RevisionCreate) SetNameJa(v string) *RevisionCreate {
+	_c.mutation.SetNameJa(v)
+	return _c
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (rc *RevisionCreate) SetNillableNameJa(s *string) *RevisionCreate {
-	if s != nil {
-		rc.SetNameJa(*s)
+func (_c *RevisionCreate) SetNillableNameJa(v *string) *RevisionCreate {
+	if v != nil {
+		_c.SetNameJa(*v)
 	}
-	return rc
+	return _c
 }
 
 // SetNameEn sets the "name_en" field.
-func (rc *RevisionCreate) SetNameEn(s string) *RevisionCreate {
-	rc.mutation.SetNameEn(s)
-	return rc
+func (_c *RevisionCreate) SetNameEn(v string) *RevisionCreate {
+	_c.mutation.SetNameEn(v)
+	return _c
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (rc *RevisionCreate) SetNillableNameEn(s *string) *RevisionCreate {
-	if s != nil {
-		rc.SetNameEn(*s)
+func (_c *RevisionCreate) SetNillableNameEn(v *string) *RevisionCreate {
+	if v != nil {
+		_c.SetNameEn(*v)
 	}
-	return rc
+	return _c
 }
 
 // SetID sets the "id" field.
-func (rc *RevisionCreate) SetID(i int) *RevisionCreate {
-	rc.mutation.SetID(i)
-	return rc
+func (_c *RevisionCreate) SetID(v int) *RevisionCreate {
+	_c.mutation.SetID(v)
+	return _c
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (rc *RevisionCreate) AddCardIDs(ids ...int) *RevisionCreate {
-	rc.mutation.AddCardIDs(ids...)
-	return rc
+func (_c *RevisionCreate) AddCardIDs(ids ...int) *RevisionCreate {
+	_c.mutation.AddCardIDs(ids...)
+	return _c
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (rc *RevisionCreate) AddCards(c ...*Card) *RevisionCreate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_c *RevisionCreate) AddCards(v ...*Card) *RevisionCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return rc.AddCardIDs(ids...)
+	return _c.AddCardIDs(ids...)
 }
 
 // AddProductIDs adds the "products" edge to the Product entity by IDs.
-func (rc *RevisionCreate) AddProductIDs(ids ...int) *RevisionCreate {
-	rc.mutation.AddProductIDs(ids...)
-	return rc
+func (_c *RevisionCreate) AddProductIDs(ids ...int) *RevisionCreate {
+	_c.mutation.AddProductIDs(ids...)
+	return _c
 }
 
 // AddProducts adds the "products" edges to the Product entity.
-func (rc *RevisionCreate) AddProducts(p ...*Product) *RevisionCreate {
-	ids := make([]int, len(p))
-	for i := range p {
-		ids[i] = p[i].ID
+func (_c *RevisionCreate) AddProducts(v ...*Product) *RevisionCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return rc.AddProductIDs(ids...)
+	return _c.AddProductIDs(ids...)
 }
 
 // AddDeckIDs adds the "decks" edge to the Deck entity by IDs.
-func (rc *RevisionCreate) AddDeckIDs(ids ...int) *RevisionCreate {
-	rc.mutation.AddDeckIDs(ids...)
-	return rc
+func (_c *RevisionCreate) AddDeckIDs(ids ...int) *RevisionCreate {
+	_c.mutation.AddDeckIDs(ids...)
+	return _c
 }
 
 // AddDecks adds the "decks" edges to the Deck entity.
-func (rc *RevisionCreate) AddDecks(d ...*Deck) *RevisionCreate {
-	ids := make([]int, len(d))
-	for i := range d {
-		ids[i] = d[i].ID
+func (_c *RevisionCreate) AddDecks(v ...*Deck) *RevisionCreate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return rc.AddDeckIDs(ids...)
+	return _c.AddDeckIDs(ids...)
 }
 
 // Mutation returns the RevisionMutation object of the builder.
-func (rc *RevisionCreate) Mutation() *RevisionMutation {
-	return rc.mutation
+func (_c *RevisionCreate) Mutation() *RevisionMutation {
+	return _c.mutation
 }
 
 // Save creates the Revision in the database.
-func (rc *RevisionCreate) Save(ctx context.Context) (*Revision, error) {
-	return withHooks(ctx, rc.sqlSave, rc.mutation, rc.hooks)
+func (_c *RevisionCreate) Save(ctx context.Context) (*Revision, error) {
+	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
 // SaveX calls Save and panics if Save returns an error.
-func (rc *RevisionCreate) SaveX(ctx context.Context) *Revision {
-	v, err := rc.Save(ctx)
+func (_c *RevisionCreate) SaveX(ctx context.Context) *Revision {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -129,24 +129,24 @@ func (rc *RevisionCreate) SaveX(ctx context.Context) *Revision {
 }
 
 // Exec executes the query.
-func (rc *RevisionCreate) Exec(ctx context.Context) error {
-	_, err := rc.Save(ctx)
+func (_c *RevisionCreate) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (rc *RevisionCreate) ExecX(ctx context.Context) {
-	if err := rc.Exec(ctx); err != nil {
+func (_c *RevisionCreate) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
 // check runs all checks and user-defined validators on the builder.
-func (rc *RevisionCreate) check() error {
-	if _, ok := rc.mutation.Key(); !ok {
+func (_c *RevisionCreate) check() error {
+	if _, ok := _c.mutation.Key(); !ok {
 		return &ValidationError{Name: "key", err: errors.New(`ent: missing required field "Revision.key"`)}
 	}
-	if v, ok := rc.mutation.Key(); ok {
+	if v, ok := _c.mutation.Key(); ok {
 		if err := revision.KeyValidator(v); err != nil {
 			return &ValidationError{Name: "key", err: fmt.Errorf(`ent: validator failed for field "Revision.key": %w`, err)}
 		}
@@ -154,12 +154,12 @@ func (rc *RevisionCreate) check() error {
 	return nil
 }
 
-func (rc *RevisionCreate) sqlSave(ctx context.Context) (*Revision, error) {
-	if err := rc.check(); err != nil {
+func (_c *RevisionCreate) sqlSave(ctx context.Context) (*Revision, error) {
+	if err := _c.check(); err != nil {
 		return nil, err
 	}
-	_node, _spec := rc.createSpec()
-	if err := sqlgraph.CreateNode(ctx, rc.driver, _spec); err != nil {
+	_node, _spec := _c.createSpec()
+	if err := sqlgraph.CreateNode(ctx, _c.driver, _spec); err != nil {
 		if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -169,34 +169,34 @@ func (rc *RevisionCreate) sqlSave(ctx context.Context) (*Revision, error) {
 		id := _spec.ID.Value.(int64)
 		_node.ID = int(id)
 	}
-	rc.mutation.id = &_node.ID
-	rc.mutation.done = true
+	_c.mutation.id = &_node.ID
+	_c.mutation.done = true
 	return _node, nil
 }
 
-func (rc *RevisionCreate) createSpec() (*Revision, *sqlgraph.CreateSpec) {
+func (_c *RevisionCreate) createSpec() (*Revision, *sqlgraph.CreateSpec) {
 	var (
-		_node = &Revision{config: rc.config}
+		_node = &Revision{config: _c.config}
 		_spec = sqlgraph.NewCreateSpec(revision.Table, sqlgraph.NewFieldSpec(revision.FieldID, field.TypeInt))
 	)
-	_spec.OnConflict = rc.conflict
-	if id, ok := rc.mutation.ID(); ok {
+	_spec.OnConflict = _c.conflict
+	if id, ok := _c.mutation.ID(); ok {
 		_node.ID = id
 		_spec.ID.Value = id
 	}
-	if value, ok := rc.mutation.Key(); ok {
+	if value, ok := _c.mutation.Key(); ok {
 		_spec.SetField(revision.FieldKey, field.TypeString, value)
 		_node.Key = value
 	}
-	if value, ok := rc.mutation.NameJa(); ok {
+	if value, ok := _c.mutation.NameJa(); ok {
 		_spec.SetField(revision.FieldNameJa, field.TypeString, value)
 		_node.NameJa = value
 	}
-	if value, ok := rc.mutation.NameEn(); ok {
+	if value, ok := _c.mutation.NameEn(); ok {
 		_spec.SetField(revision.FieldNameEn, field.TypeString, value)
 		_node.NameEn = value
 	}
-	if nodes := rc.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -212,7 +212,7 @@ func (rc *RevisionCreate) createSpec() (*Revision, *sqlgraph.CreateSpec) {
 		}
 		_spec.Edges = append(_spec.Edges, edge)
 	}
-	if nodes := rc.mutation.ProductsIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.ProductsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -228,7 +228,7 @@ func (rc *RevisionCreate) createSpec() (*Revision, *sqlgraph.CreateSpec) {
 		}
 		_spec.Edges = append(_spec.Edges, edge)
 	}
-	if nodes := rc.mutation.DecksIDs(); len(nodes) > 0 {
+	if nodes := _c.mutation.DecksIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -263,10 +263,10 @@ func (rc *RevisionCreate) createSpec() (*Revision, *sqlgraph.CreateSpec) {
 //			SetKey(v+v).
 //		}).
 //		Exec(ctx)
-func (rc *RevisionCreate) OnConflict(opts ...sql.ConflictOption) *RevisionUpsertOne {
-	rc.conflict = opts
+func (_c *RevisionCreate) OnConflict(opts ...sql.ConflictOption) *RevisionUpsertOne {
+	_c.conflict = opts
 	return &RevisionUpsertOne{
-		create: rc,
+		create: _c,
 	}
 }
 
@@ -276,10 +276,10 @@ func (rc *RevisionCreate) OnConflict(opts ...sql.ConflictOption) *RevisionUpsert
 //	client.Revision.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (rc *RevisionCreate) OnConflictColumns(columns ...string) *RevisionUpsertOne {
-	rc.conflict = append(rc.conflict, sql.ConflictColumns(columns...))
+func (_c *RevisionCreate) OnConflictColumns(columns ...string) *RevisionUpsertOne {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &RevisionUpsertOne{
-		create: rc,
+		create: _c,
 	}
 }
 
@@ -467,16 +467,16 @@ type RevisionCreateBulk struct {
 }
 
 // Save creates the Revision entities in the database.
-func (rcb *RevisionCreateBulk) Save(ctx context.Context) ([]*Revision, error) {
-	if rcb.err != nil {
-		return nil, rcb.err
+func (_c *RevisionCreateBulk) Save(ctx context.Context) ([]*Revision, error) {
+	if _c.err != nil {
+		return nil, _c.err
 	}
-	specs := make([]*sqlgraph.CreateSpec, len(rcb.builders))
-	nodes := make([]*Revision, len(rcb.builders))
-	mutators := make([]Mutator, len(rcb.builders))
-	for i := range rcb.builders {
+	specs := make([]*sqlgraph.CreateSpec, len(_c.builders))
+	nodes := make([]*Revision, len(_c.builders))
+	mutators := make([]Mutator, len(_c.builders))
+	for i := range _c.builders {
 		func(i int, root context.Context) {
-			builder := rcb.builders[i]
+			builder := _c.builders[i]
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
 				mutation, ok := m.(*RevisionMutation)
 				if !ok {
@@ -489,12 +489,12 @@ func (rcb *RevisionCreateBulk) Save(ctx context.Context) ([]*Revision, error) {
 				var err error
 				nodes[i], specs[i] = builder.createSpec()
 				if i < len(mutators)-1 {
-					_, err = mutators[i+1].Mutate(root, rcb.builders[i+1].mutation)
+					_, err = mutators[i+1].Mutate(root, _c.builders[i+1].mutation)
 				} else {
 					spec := &sqlgraph.BatchCreateSpec{Nodes: specs}
-					spec.OnConflict = rcb.conflict
+					spec.OnConflict = _c.conflict
 					// Invoke the actual operation on the latest mutation in the chain.
-					if err = sqlgraph.BatchCreate(ctx, rcb.driver, spec); err != nil {
+					if err = sqlgraph.BatchCreate(ctx, _c.driver, spec); err != nil {
 						if sqlgraph.IsConstraintError(err) {
 							err = &ConstraintError{msg: err.Error(), wrap: err}
 						}
@@ -518,7 +518,7 @@ func (rcb *RevisionCreateBulk) Save(ctx context.Context) ([]*Revision, error) {
 		}(i, ctx)
 	}
 	if len(mutators) > 0 {
-		if _, err := mutators[0].Mutate(ctx, rcb.builders[0].mutation); err != nil {
+		if _, err := mutators[0].Mutate(ctx, _c.builders[0].mutation); err != nil {
 			return nil, err
 		}
 	}
@@ -526,8 +526,8 @@ func (rcb *RevisionCreateBulk) Save(ctx context.Context) ([]*Revision, error) {
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (rcb *RevisionCreateBulk) SaveX(ctx context.Context) []*Revision {
-	v, err := rcb.Save(ctx)
+func (_c *RevisionCreateBulk) SaveX(ctx context.Context) []*Revision {
+	v, err := _c.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -535,14 +535,14 @@ func (rcb *RevisionCreateBulk) SaveX(ctx context.Context) []*Revision {
 }
 
 // Exec executes the query.
-func (rcb *RevisionCreateBulk) Exec(ctx context.Context) error {
-	_, err := rcb.Save(ctx)
+func (_c *RevisionCreateBulk) Exec(ctx context.Context) error {
+	_, err := _c.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (rcb *RevisionCreateBulk) ExecX(ctx context.Context) {
-	if err := rcb.Exec(ctx); err != nil {
+func (_c *RevisionCreateBulk) ExecX(ctx context.Context) {
+	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
@@ -562,10 +562,10 @@ func (rcb *RevisionCreateBulk) ExecX(ctx context.Context) {
 //			SetKey(v+v).
 //		}).
 //		Exec(ctx)
-func (rcb *RevisionCreateBulk) OnConflict(opts ...sql.ConflictOption) *RevisionUpsertBulk {
-	rcb.conflict = opts
+func (_c *RevisionCreateBulk) OnConflict(opts ...sql.ConflictOption) *RevisionUpsertBulk {
+	_c.conflict = opts
 	return &RevisionUpsertBulk{
-		create: rcb,
+		create: _c,
 	}
 }
 
@@ -575,10 +575,10 @@ func (rcb *RevisionCreateBulk) OnConflict(opts ...sql.ConflictOption) *RevisionU
 //	client.Revision.Create().
 //		OnConflict(sql.ConflictColumns(columns...)).
 //		Exec(ctx)
-func (rcb *RevisionCreateBulk) OnConflictColumns(columns ...string) *RevisionUpsertBulk {
-	rcb.conflict = append(rcb.conflict, sql.ConflictColumns(columns...))
+func (_c *RevisionCreateBulk) OnConflictColumns(columns ...string) *RevisionUpsertBulk {
+	_c.conflict = append(_c.conflict, sql.ConflictColumns(columns...))
 	return &RevisionUpsertBulk{
-		create: rcb,
+		create: _c,
 	}
 }
 

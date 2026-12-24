@@ -23,100 +23,100 @@ type CardTypeUpdate struct {
 }
 
 // Where appends a list predicates to the CardTypeUpdate builder.
-func (ctu *CardTypeUpdate) Where(ps ...predicate.CardType) *CardTypeUpdate {
-	ctu.mutation.Where(ps...)
-	return ctu
+func (_u *CardTypeUpdate) Where(ps ...predicate.CardType) *CardTypeUpdate {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // SetNameJa sets the "name_ja" field.
-func (ctu *CardTypeUpdate) SetNameJa(s string) *CardTypeUpdate {
-	ctu.mutation.SetNameJa(s)
-	return ctu
+func (_u *CardTypeUpdate) SetNameJa(v string) *CardTypeUpdate {
+	_u.mutation.SetNameJa(v)
+	return _u
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (ctu *CardTypeUpdate) SetNillableNameJa(s *string) *CardTypeUpdate {
-	if s != nil {
-		ctu.SetNameJa(*s)
+func (_u *CardTypeUpdate) SetNillableNameJa(v *string) *CardTypeUpdate {
+	if v != nil {
+		_u.SetNameJa(*v)
 	}
-	return ctu
+	return _u
 }
 
 // ClearNameJa clears the value of the "name_ja" field.
-func (ctu *CardTypeUpdate) ClearNameJa() *CardTypeUpdate {
-	ctu.mutation.ClearNameJa()
-	return ctu
+func (_u *CardTypeUpdate) ClearNameJa() *CardTypeUpdate {
+	_u.mutation.ClearNameJa()
+	return _u
 }
 
 // SetNameEn sets the "name_en" field.
-func (ctu *CardTypeUpdate) SetNameEn(s string) *CardTypeUpdate {
-	ctu.mutation.SetNameEn(s)
-	return ctu
+func (_u *CardTypeUpdate) SetNameEn(v string) *CardTypeUpdate {
+	_u.mutation.SetNameEn(v)
+	return _u
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (ctu *CardTypeUpdate) SetNillableNameEn(s *string) *CardTypeUpdate {
-	if s != nil {
-		ctu.SetNameEn(*s)
+func (_u *CardTypeUpdate) SetNillableNameEn(v *string) *CardTypeUpdate {
+	if v != nil {
+		_u.SetNameEn(*v)
 	}
-	return ctu
+	return _u
 }
 
 // ClearNameEn clears the value of the "name_en" field.
-func (ctu *CardTypeUpdate) ClearNameEn() *CardTypeUpdate {
-	ctu.mutation.ClearNameEn()
-	return ctu
+func (_u *CardTypeUpdate) ClearNameEn() *CardTypeUpdate {
+	_u.mutation.ClearNameEn()
+	return _u
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (ctu *CardTypeUpdate) AddCardIDs(ids ...int) *CardTypeUpdate {
-	ctu.mutation.AddCardIDs(ids...)
-	return ctu
+func (_u *CardTypeUpdate) AddCardIDs(ids ...int) *CardTypeUpdate {
+	_u.mutation.AddCardIDs(ids...)
+	return _u
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (ctu *CardTypeUpdate) AddCards(c ...*Card) *CardTypeUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardTypeUpdate) AddCards(v ...*Card) *CardTypeUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return ctu.AddCardIDs(ids...)
+	return _u.AddCardIDs(ids...)
 }
 
 // Mutation returns the CardTypeMutation object of the builder.
-func (ctu *CardTypeUpdate) Mutation() *CardTypeMutation {
-	return ctu.mutation
+func (_u *CardTypeUpdate) Mutation() *CardTypeMutation {
+	return _u.mutation
 }
 
 // ClearCards clears all "cards" edges to the Card entity.
-func (ctu *CardTypeUpdate) ClearCards() *CardTypeUpdate {
-	ctu.mutation.ClearCards()
-	return ctu
+func (_u *CardTypeUpdate) ClearCards() *CardTypeUpdate {
+	_u.mutation.ClearCards()
+	return _u
 }
 
 // RemoveCardIDs removes the "cards" edge to Card entities by IDs.
-func (ctu *CardTypeUpdate) RemoveCardIDs(ids ...int) *CardTypeUpdate {
-	ctu.mutation.RemoveCardIDs(ids...)
-	return ctu
+func (_u *CardTypeUpdate) RemoveCardIDs(ids ...int) *CardTypeUpdate {
+	_u.mutation.RemoveCardIDs(ids...)
+	return _u
 }
 
 // RemoveCards removes "cards" edges to Card entities.
-func (ctu *CardTypeUpdate) RemoveCards(c ...*Card) *CardTypeUpdate {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardTypeUpdate) RemoveCards(v ...*Card) *CardTypeUpdate {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return ctu.RemoveCardIDs(ids...)
+	return _u.RemoveCardIDs(ids...)
 }
 
 // Save executes the query and returns the number of nodes affected by the update operation.
-func (ctu *CardTypeUpdate) Save(ctx context.Context) (int, error) {
-	return withHooks(ctx, ctu.sqlSave, ctu.mutation, ctu.hooks)
+func (_u *CardTypeUpdate) Save(ctx context.Context) (int, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (ctu *CardTypeUpdate) SaveX(ctx context.Context) int {
-	affected, err := ctu.Save(ctx)
+func (_u *CardTypeUpdate) SaveX(ctx context.Context) int {
+	affected, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -124,40 +124,40 @@ func (ctu *CardTypeUpdate) SaveX(ctx context.Context) int {
 }
 
 // Exec executes the query.
-func (ctu *CardTypeUpdate) Exec(ctx context.Context) error {
-	_, err := ctu.Save(ctx)
+func (_u *CardTypeUpdate) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (ctu *CardTypeUpdate) ExecX(ctx context.Context) {
-	if err := ctu.Exec(ctx); err != nil {
+func (_u *CardTypeUpdate) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
-func (ctu *CardTypeUpdate) sqlSave(ctx context.Context) (n int, err error) {
+func (_u *CardTypeUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	_spec := sqlgraph.NewUpdateSpec(cardtype.Table, cardtype.Columns, sqlgraph.NewFieldSpec(cardtype.FieldID, field.TypeInt))
-	if ps := ctu.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := ctu.mutation.NameJa(); ok {
+	if value, ok := _u.mutation.NameJa(); ok {
 		_spec.SetField(cardtype.FieldNameJa, field.TypeString, value)
 	}
-	if ctu.mutation.NameJaCleared() {
+	if _u.mutation.NameJaCleared() {
 		_spec.ClearField(cardtype.FieldNameJa, field.TypeString)
 	}
-	if value, ok := ctu.mutation.NameEn(); ok {
+	if value, ok := _u.mutation.NameEn(); ok {
 		_spec.SetField(cardtype.FieldNameEn, field.TypeString, value)
 	}
-	if ctu.mutation.NameEnCleared() {
+	if _u.mutation.NameEnCleared() {
 		_spec.ClearField(cardtype.FieldNameEn, field.TypeString)
 	}
-	if ctu.mutation.CardsCleared() {
+	if _u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -170,7 +170,7 @@ func (ctu *CardTypeUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := ctu.mutation.RemovedCardsIDs(); len(nodes) > 0 && !ctu.mutation.CardsCleared() {
+	if nodes := _u.mutation.RemovedCardsIDs(); len(nodes) > 0 && !_u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -186,7 +186,7 @@ func (ctu *CardTypeUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := ctu.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -202,7 +202,7 @@ func (ctu *CardTypeUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	if n, err = sqlgraph.UpdateNodes(ctx, ctu.driver, _spec); err != nil {
+	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{cardtype.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -210,8 +210,8 @@ func (ctu *CardTypeUpdate) sqlSave(ctx context.Context) (n int, err error) {
 		}
 		return 0, err
 	}
-	ctu.mutation.done = true
-	return n, nil
+	_u.mutation.done = true
+	return _node, nil
 }
 
 // CardTypeUpdateOne is the builder for updating a single CardType entity.
@@ -223,107 +223,107 @@ type CardTypeUpdateOne struct {
 }
 
 // SetNameJa sets the "name_ja" field.
-func (ctuo *CardTypeUpdateOne) SetNameJa(s string) *CardTypeUpdateOne {
-	ctuo.mutation.SetNameJa(s)
-	return ctuo
+func (_u *CardTypeUpdateOne) SetNameJa(v string) *CardTypeUpdateOne {
+	_u.mutation.SetNameJa(v)
+	return _u
 }
 
 // SetNillableNameJa sets the "name_ja" field if the given value is not nil.
-func (ctuo *CardTypeUpdateOne) SetNillableNameJa(s *string) *CardTypeUpdateOne {
-	if s != nil {
-		ctuo.SetNameJa(*s)
+func (_u *CardTypeUpdateOne) SetNillableNameJa(v *string) *CardTypeUpdateOne {
+	if v != nil {
+		_u.SetNameJa(*v)
 	}
-	return ctuo
+	return _u
 }
 
 // ClearNameJa clears the value of the "name_ja" field.
-func (ctuo *CardTypeUpdateOne) ClearNameJa() *CardTypeUpdateOne {
-	ctuo.mutation.ClearNameJa()
-	return ctuo
+func (_u *CardTypeUpdateOne) ClearNameJa() *CardTypeUpdateOne {
+	_u.mutation.ClearNameJa()
+	return _u
 }
 
 // SetNameEn sets the "name_en" field.
-func (ctuo *CardTypeUpdateOne) SetNameEn(s string) *CardTypeUpdateOne {
-	ctuo.mutation.SetNameEn(s)
-	return ctuo
+func (_u *CardTypeUpdateOne) SetNameEn(v string) *CardTypeUpdateOne {
+	_u.mutation.SetNameEn(v)
+	return _u
 }
 
 // SetNillableNameEn sets the "name_en" field if the given value is not nil.
-func (ctuo *CardTypeUpdateOne) SetNillableNameEn(s *string) *CardTypeUpdateOne {
-	if s != nil {
-		ctuo.SetNameEn(*s)
+func (_u *CardTypeUpdateOne) SetNillableNameEn(v *string) *CardTypeUpdateOne {
+	if v != nil {
+		_u.SetNameEn(*v)
 	}
-	return ctuo
+	return _u
 }
 
 // ClearNameEn clears the value of the "name_en" field.
-func (ctuo *CardTypeUpdateOne) ClearNameEn() *CardTypeUpdateOne {
-	ctuo.mutation.ClearNameEn()
-	return ctuo
+func (_u *CardTypeUpdateOne) ClearNameEn() *CardTypeUpdateOne {
+	_u.mutation.ClearNameEn()
+	return _u
 }
 
 // AddCardIDs adds the "cards" edge to the Card entity by IDs.
-func (ctuo *CardTypeUpdateOne) AddCardIDs(ids ...int) *CardTypeUpdateOne {
-	ctuo.mutation.AddCardIDs(ids...)
-	return ctuo
+func (_u *CardTypeUpdateOne) AddCardIDs(ids ...int) *CardTypeUpdateOne {
+	_u.mutation.AddCardIDs(ids...)
+	return _u
 }
 
 // AddCards adds the "cards" edges to the Card entity.
-func (ctuo *CardTypeUpdateOne) AddCards(c ...*Card) *CardTypeUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardTypeUpdateOne) AddCards(v ...*Card) *CardTypeUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return ctuo.AddCardIDs(ids...)
+	return _u.AddCardIDs(ids...)
 }
 
 // Mutation returns the CardTypeMutation object of the builder.
-func (ctuo *CardTypeUpdateOne) Mutation() *CardTypeMutation {
-	return ctuo.mutation
+func (_u *CardTypeUpdateOne) Mutation() *CardTypeMutation {
+	return _u.mutation
 }
 
 // ClearCards clears all "cards" edges to the Card entity.
-func (ctuo *CardTypeUpdateOne) ClearCards() *CardTypeUpdateOne {
-	ctuo.mutation.ClearCards()
-	return ctuo
+func (_u *CardTypeUpdateOne) ClearCards() *CardTypeUpdateOne {
+	_u.mutation.ClearCards()
+	return _u
 }
 
 // RemoveCardIDs removes the "cards" edge to Card entities by IDs.
-func (ctuo *CardTypeUpdateOne) RemoveCardIDs(ids ...int) *CardTypeUpdateOne {
-	ctuo.mutation.RemoveCardIDs(ids...)
-	return ctuo
+func (_u *CardTypeUpdateOne) RemoveCardIDs(ids ...int) *CardTypeUpdateOne {
+	_u.mutation.RemoveCardIDs(ids...)
+	return _u
 }
 
 // RemoveCards removes "cards" edges to Card entities.
-func (ctuo *CardTypeUpdateOne) RemoveCards(c ...*Card) *CardTypeUpdateOne {
-	ids := make([]int, len(c))
-	for i := range c {
-		ids[i] = c[i].ID
+func (_u *CardTypeUpdateOne) RemoveCards(v ...*Card) *CardTypeUpdateOne {
+	ids := make([]int, len(v))
+	for i := range v {
+		ids[i] = v[i].ID
 	}
-	return ctuo.RemoveCardIDs(ids...)
+	return _u.RemoveCardIDs(ids...)
 }
 
 // Where appends a list predicates to the CardTypeUpdate builder.
-func (ctuo *CardTypeUpdateOne) Where(ps ...predicate.CardType) *CardTypeUpdateOne {
-	ctuo.mutation.Where(ps...)
-	return ctuo
+func (_u *CardTypeUpdateOne) Where(ps ...predicate.CardType) *CardTypeUpdateOne {
+	_u.mutation.Where(ps...)
+	return _u
 }
 
 // Select allows selecting one or more fields (columns) of the returned entity.
 // The default is selecting all fields defined in the entity schema.
-func (ctuo *CardTypeUpdateOne) Select(field string, fields ...string) *CardTypeUpdateOne {
-	ctuo.fields = append([]string{field}, fields...)
-	return ctuo
+func (_u *CardTypeUpdateOne) Select(field string, fields ...string) *CardTypeUpdateOne {
+	_u.fields = append([]string{field}, fields...)
+	return _u
 }
 
 // Save executes the query and returns the updated CardType entity.
-func (ctuo *CardTypeUpdateOne) Save(ctx context.Context) (*CardType, error) {
-	return withHooks(ctx, ctuo.sqlSave, ctuo.mutation, ctuo.hooks)
+func (_u *CardTypeUpdateOne) Save(ctx context.Context) (*CardType, error) {
+	return withHooks(ctx, _u.sqlSave, _u.mutation, _u.hooks)
 }
 
 // SaveX is like Save, but panics if an error occurs.
-func (ctuo *CardTypeUpdateOne) SaveX(ctx context.Context) *CardType {
-	node, err := ctuo.Save(ctx)
+func (_u *CardTypeUpdateOne) SaveX(ctx context.Context) *CardType {
+	node, err := _u.Save(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -331,26 +331,26 @@ func (ctuo *CardTypeUpdateOne) SaveX(ctx context.Context) *CardType {
 }
 
 // Exec executes the query on the entity.
-func (ctuo *CardTypeUpdateOne) Exec(ctx context.Context) error {
-	_, err := ctuo.Save(ctx)
+func (_u *CardTypeUpdateOne) Exec(ctx context.Context) error {
+	_, err := _u.Save(ctx)
 	return err
 }
 
 // ExecX is like Exec, but panics if an error occurs.
-func (ctuo *CardTypeUpdateOne) ExecX(ctx context.Context) {
-	if err := ctuo.Exec(ctx); err != nil {
+func (_u *CardTypeUpdateOne) ExecX(ctx context.Context) {
+	if err := _u.Exec(ctx); err != nil {
 		panic(err)
 	}
 }
 
-func (ctuo *CardTypeUpdateOne) sqlSave(ctx context.Context) (_node *CardType, err error) {
+func (_u *CardTypeUpdateOne) sqlSave(ctx context.Context) (_node *CardType, err error) {
 	_spec := sqlgraph.NewUpdateSpec(cardtype.Table, cardtype.Columns, sqlgraph.NewFieldSpec(cardtype.FieldID, field.TypeInt))
-	id, ok := ctuo.mutation.ID()
+	id, ok := _u.mutation.ID()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "CardType.id" for update`)}
 	}
 	_spec.Node.ID.Value = id
-	if fields := ctuo.fields; len(fields) > 0 {
+	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
 		_spec.Node.Columns = append(_spec.Node.Columns, cardtype.FieldID)
 		for _, f := range fields {
@@ -362,26 +362,26 @@ func (ctuo *CardTypeUpdateOne) sqlSave(ctx context.Context) (_node *CardType, er
 			}
 		}
 	}
-	if ps := ctuo.mutation.predicates; len(ps) > 0 {
+	if ps := _u.mutation.predicates; len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
 				ps[i](selector)
 			}
 		}
 	}
-	if value, ok := ctuo.mutation.NameJa(); ok {
+	if value, ok := _u.mutation.NameJa(); ok {
 		_spec.SetField(cardtype.FieldNameJa, field.TypeString, value)
 	}
-	if ctuo.mutation.NameJaCleared() {
+	if _u.mutation.NameJaCleared() {
 		_spec.ClearField(cardtype.FieldNameJa, field.TypeString)
 	}
-	if value, ok := ctuo.mutation.NameEn(); ok {
+	if value, ok := _u.mutation.NameEn(); ok {
 		_spec.SetField(cardtype.FieldNameEn, field.TypeString, value)
 	}
-	if ctuo.mutation.NameEnCleared() {
+	if _u.mutation.NameEnCleared() {
 		_spec.ClearField(cardtype.FieldNameEn, field.TypeString)
 	}
-	if ctuo.mutation.CardsCleared() {
+	if _u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -394,7 +394,7 @@ func (ctuo *CardTypeUpdateOne) sqlSave(ctx context.Context) (_node *CardType, er
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := ctuo.mutation.RemovedCardsIDs(); len(nodes) > 0 && !ctuo.mutation.CardsCleared() {
+	if nodes := _u.mutation.RemovedCardsIDs(); len(nodes) > 0 && !_u.mutation.CardsCleared() {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -410,7 +410,7 @@ func (ctuo *CardTypeUpdateOne) sqlSave(ctx context.Context) (_node *CardType, er
 		}
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
-	if nodes := ctuo.mutation.CardsIDs(); len(nodes) > 0 {
+	if nodes := _u.mutation.CardsIDs(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.O2M,
 			Inverse: false,
@@ -426,10 +426,10 @@ func (ctuo *CardTypeUpdateOne) sqlSave(ctx context.Context) (_node *CardType, er
 		}
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
-	_node = &CardType{config: ctuo.config}
+	_node = &CardType{config: _u.config}
 	_spec.Assign = _node.assignValues
 	_spec.ScanValues = _node.scanValues
-	if err = sqlgraph.UpdateNode(ctx, ctuo.driver, _spec); err != nil {
+	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
 			err = &NotFoundError{cardtype.Label}
 		} else if sqlgraph.IsConstraintError(err) {
@@ -437,6 +437,6 @@ func (ctuo *CardTypeUpdateOne) sqlSave(ctx context.Context) (_node *CardType, er
 		}
 		return nil, err
 	}
-	ctuo.mutation.done = true
+	_u.mutation.done = true
 	return _node, nil
 }

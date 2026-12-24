@@ -88,7 +88,7 @@ func (*Product) scanValues(columns []string) ([]any, error) {
 
 // assignValues assigns the values that were returned from sql.Rows (after scanning)
 // to the Product fields.
-func (pr *Product) assignValues(columns []string, values []any) error {
+func (_m *Product) assignValues(columns []string, values []any) error {
 	if m, n := len(values), len(columns); m < n {
 		return fmt.Errorf("mismatch number of scan values: %d != %d", m, n)
 	}
@@ -99,39 +99,39 @@ func (pr *Product) assignValues(columns []string, values []any) error {
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
-			pr.ID = int(value.Int64)
+			_m.ID = int(value.Int64)
 		case product.FieldRevisionID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field revision_id", values[i])
 			} else if value.Valid {
-				pr.RevisionID = int(value.Int64)
+				_m.RevisionID = int(value.Int64)
 			}
 		case product.FieldIsOfficialJa:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field is_official_ja", values[i])
 			} else if value.Valid {
-				pr.IsOfficialJa = value.Bool
+				_m.IsOfficialJa = value.Bool
 			}
 		case product.FieldNameJa:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_ja", values[i])
 			} else if value.Valid {
-				pr.NameJa = value.String
+				_m.NameJa = value.String
 			}
 		case product.FieldNameEn:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_en", values[i])
 			} else if value.Valid {
-				pr.NameEn = value.String
+				_m.NameEn = value.String
 			}
 		case product.FieldPublishedYear:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field published_year", values[i])
 			} else if value.Valid {
-				pr.PublishedYear = int(value.Int64)
+				_m.PublishedYear = int(value.Int64)
 			}
 		default:
-			pr.selectValues.Set(columns[i], values[i])
+			_m.selectValues.Set(columns[i], values[i])
 		}
 	}
 	return nil
@@ -139,82 +139,82 @@ func (pr *Product) assignValues(columns []string, values []any) error {
 
 // Value returns the ent.Value that was dynamically selected and assigned to the Product.
 // This includes values selected through modifiers, order, etc.
-func (pr *Product) Value(name string) (ent.Value, error) {
-	return pr.selectValues.Get(name)
+func (_m *Product) Value(name string) (ent.Value, error) {
+	return _m.selectValues.Get(name)
 }
 
 // QueryCards queries the "cards" edge of the Product entity.
-func (pr *Product) QueryCards() *CardQuery {
-	return NewProductClient(pr.config).QueryCards(pr)
+func (_m *Product) QueryCards() *CardQuery {
+	return NewProductClient(_m.config).QueryCards(_m)
 }
 
 // QueryRevision queries the "revision" edge of the Product entity.
-func (pr *Product) QueryRevision() *RevisionQuery {
-	return NewProductClient(pr.config).QueryRevision(pr)
+func (_m *Product) QueryRevision() *RevisionQuery {
+	return NewProductClient(_m.config).QueryRevision(_m)
 }
 
 // Update returns a builder for updating this Product.
 // Note that you need to call Product.Unwrap() before calling this method if this Product
 // was returned from a transaction, and the transaction was committed or rolled back.
-func (pr *Product) Update() *ProductUpdateOne {
-	return NewProductClient(pr.config).UpdateOne(pr)
+func (_m *Product) Update() *ProductUpdateOne {
+	return NewProductClient(_m.config).UpdateOne(_m)
 }
 
 // Unwrap unwraps the Product entity that was returned from a transaction after it was closed,
 // so that all future queries will be executed through the driver which created the transaction.
-func (pr *Product) Unwrap() *Product {
-	_tx, ok := pr.config.driver.(*txDriver)
+func (_m *Product) Unwrap() *Product {
+	_tx, ok := _m.config.driver.(*txDriver)
 	if !ok {
 		panic("ent: Product is not a transactional entity")
 	}
-	pr.config.driver = _tx.drv
-	return pr
+	_m.config.driver = _tx.drv
+	return _m
 }
 
 // String implements the fmt.Stringer.
-func (pr *Product) String() string {
+func (_m *Product) String() string {
 	var builder strings.Builder
 	builder.WriteString("Product(")
-	builder.WriteString(fmt.Sprintf("id=%v, ", pr.ID))
+	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("revision_id=")
-	builder.WriteString(fmt.Sprintf("%v", pr.RevisionID))
+	builder.WriteString(fmt.Sprintf("%v", _m.RevisionID))
 	builder.WriteString(", ")
 	builder.WriteString("is_official_ja=")
-	builder.WriteString(fmt.Sprintf("%v", pr.IsOfficialJa))
+	builder.WriteString(fmt.Sprintf("%v", _m.IsOfficialJa))
 	builder.WriteString(", ")
 	builder.WriteString("name_ja=")
-	builder.WriteString(pr.NameJa)
+	builder.WriteString(_m.NameJa)
 	builder.WriteString(", ")
 	builder.WriteString("name_en=")
-	builder.WriteString(pr.NameEn)
+	builder.WriteString(_m.NameEn)
 	builder.WriteString(", ")
 	builder.WriteString("published_year=")
-	builder.WriteString(fmt.Sprintf("%v", pr.PublishedYear))
+	builder.WriteString(fmt.Sprintf("%v", _m.PublishedYear))
 	builder.WriteByte(')')
 	return builder.String()
 }
 
 // NamedCards returns the Cards named value or an error if the edge was not
 // loaded in eager-loading with this name.
-func (pr *Product) NamedCards(name string) ([]*Card, error) {
-	if pr.Edges.namedCards == nil {
+func (_m *Product) NamedCards(name string) ([]*Card, error) {
+	if _m.Edges.namedCards == nil {
 		return nil, &NotLoadedError{edge: name}
 	}
-	nodes, ok := pr.Edges.namedCards[name]
+	nodes, ok := _m.Edges.namedCards[name]
 	if !ok {
 		return nil, &NotLoadedError{edge: name}
 	}
 	return nodes, nil
 }
 
-func (pr *Product) appendNamedCards(name string, edges ...*Card) {
-	if pr.Edges.namedCards == nil {
-		pr.Edges.namedCards = make(map[string][]*Card)
+func (_m *Product) appendNamedCards(name string, edges ...*Card) {
+	if _m.Edges.namedCards == nil {
+		_m.Edges.namedCards = make(map[string][]*Card)
 	}
 	if len(edges) == 0 {
-		pr.Edges.namedCards[name] = []*Card{}
+		_m.Edges.namedCards[name] = []*Card{}
 	} else {
-		pr.Edges.namedCards[name] = append(pr.Edges.namedCards[name], edges...)
+		_m.Edges.namedCards[name] = append(_m.Edges.namedCards[name], edges...)
 	}
 }
 

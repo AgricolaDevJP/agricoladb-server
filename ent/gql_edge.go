@@ -8,83 +8,83 @@ import (
 	"github.com/99designs/gqlgen/graphql"
 )
 
-func (c *Card) Revision(ctx context.Context) (*Revision, error) {
-	result, err := c.Edges.RevisionOrErr()
+func (_m *Card) Revision(ctx context.Context) (*Revision, error) {
+	result, err := _m.Edges.RevisionOrErr()
 	if IsNotLoaded(err) {
-		result, err = c.QueryRevision().Only(ctx)
+		result, err = _m.QueryRevision().Only(ctx)
 	}
 	return result, err
 }
 
-func (c *Card) Products(ctx context.Context) (result []*Product, err error) {
+func (_m *Card) Products(ctx context.Context) (result []*Product, err error) {
 	if fc := graphql.GetFieldContext(ctx); fc != nil && fc.Field.Alias != "" {
-		result, err = c.NamedProducts(graphql.GetFieldContext(ctx).Field.Alias)
+		result, err = _m.NamedProducts(graphql.GetFieldContext(ctx).Field.Alias)
 	} else {
-		result, err = c.Edges.ProductsOrErr()
+		result, err = _m.Edges.ProductsOrErr()
 	}
 	if IsNotLoaded(err) {
-		result, err = c.QueryProducts().All(ctx)
+		result, err = _m.QueryProducts().All(ctx)
 	}
 	return result, err
 }
 
-func (c *Card) Deck(ctx context.Context) (*Deck, error) {
-	result, err := c.Edges.DeckOrErr()
+func (_m *Card) Deck(ctx context.Context) (*Deck, error) {
+	result, err := _m.Edges.DeckOrErr()
 	if IsNotLoaded(err) {
-		result, err = c.QueryDeck().Only(ctx)
+		result, err = _m.QueryDeck().Only(ctx)
 	}
 	return result, MaskNotFound(err)
 }
 
-func (c *Card) CardType(ctx context.Context) (*CardType, error) {
-	result, err := c.Edges.CardTypeOrErr()
+func (_m *Card) CardType(ctx context.Context) (*CardType, error) {
+	result, err := _m.Edges.CardTypeOrErr()
 	if IsNotLoaded(err) {
-		result, err = c.QueryCardType().Only(ctx)
+		result, err = _m.QueryCardType().Only(ctx)
 	}
 	return result, err
 }
 
-func (c *Card) CardSpecialColor(ctx context.Context) (*CardSpecialColor, error) {
-	result, err := c.Edges.CardSpecialColorOrErr()
+func (_m *Card) CardSpecialColor(ctx context.Context) (*CardSpecialColor, error) {
+	result, err := _m.Edges.CardSpecialColorOrErr()
 	if IsNotLoaded(err) {
-		result, err = c.QueryCardSpecialColor().Only(ctx)
+		result, err = _m.QueryCardSpecialColor().Only(ctx)
 	}
 	return result, MaskNotFound(err)
 }
 
-func (c *Card) Children(ctx context.Context) (result []*Card, err error) {
+func (_m *Card) Children(ctx context.Context) (result []*Card, err error) {
 	if fc := graphql.GetFieldContext(ctx); fc != nil && fc.Field.Alias != "" {
-		result, err = c.NamedChildren(graphql.GetFieldContext(ctx).Field.Alias)
+		result, err = _m.NamedChildren(graphql.GetFieldContext(ctx).Field.Alias)
 	} else {
-		result, err = c.Edges.ChildrenOrErr()
+		result, err = _m.Edges.ChildrenOrErr()
 	}
 	if IsNotLoaded(err) {
-		result, err = c.QueryChildren().All(ctx)
+		result, err = _m.QueryChildren().All(ctx)
 	}
 	return result, err
 }
 
-func (c *Card) Ancestors(ctx context.Context) (result []*Card, err error) {
+func (_m *Card) Ancestors(ctx context.Context) (result []*Card, err error) {
 	if fc := graphql.GetFieldContext(ctx); fc != nil && fc.Field.Alias != "" {
-		result, err = c.NamedAncestors(graphql.GetFieldContext(ctx).Field.Alias)
+		result, err = _m.NamedAncestors(graphql.GetFieldContext(ctx).Field.Alias)
 	} else {
-		result, err = c.Edges.AncestorsOrErr()
+		result, err = _m.Edges.AncestorsOrErr()
 	}
 	if IsNotLoaded(err) {
-		result, err = c.QueryAncestors().All(ctx)
+		result, err = _m.QueryAncestors().All(ctx)
 	}
 	return result, err
 }
 
-func (csc *CardSpecialColor) Cards(
+func (_m *CardSpecialColor) Cards(
 	ctx context.Context, after *Cursor, first *int, before *Cursor, last *int, where *CardWhereInput,
 ) (*CardConnection, error) {
 	opts := []CardPaginateOption{
 		WithCardFilter(where.Filter),
 	}
 	alias := graphql.GetFieldContext(ctx).Field.Alias
-	totalCount, hasTotalCount := csc.Edges.totalCount[0][alias]
-	if nodes, err := csc.NamedCards(alias); err == nil || hasTotalCount {
+	totalCount, hasTotalCount := _m.Edges.totalCount[0][alias]
+	if nodes, err := _m.NamedCards(alias); err == nil || hasTotalCount {
 		pager, err := newCardPager(opts, last != nil)
 		if err != nil {
 			return nil, err
@@ -93,18 +93,18 @@ func (csc *CardSpecialColor) Cards(
 		conn.build(nodes, pager, after, first, before, last)
 		return conn, nil
 	}
-	return csc.QueryCards().Paginate(ctx, after, first, before, last, opts...)
+	return _m.QueryCards().Paginate(ctx, after, first, before, last, opts...)
 }
 
-func (ct *CardType) Cards(
+func (_m *CardType) Cards(
 	ctx context.Context, after *Cursor, first *int, before *Cursor, last *int, where *CardWhereInput,
 ) (*CardConnection, error) {
 	opts := []CardPaginateOption{
 		WithCardFilter(where.Filter),
 	}
 	alias := graphql.GetFieldContext(ctx).Field.Alias
-	totalCount, hasTotalCount := ct.Edges.totalCount[0][alias]
-	if nodes, err := ct.NamedCards(alias); err == nil || hasTotalCount {
+	totalCount, hasTotalCount := _m.Edges.totalCount[0][alias]
+	if nodes, err := _m.NamedCards(alias); err == nil || hasTotalCount {
 		pager, err := newCardPager(opts, last != nil)
 		if err != nil {
 			return nil, err
@@ -113,18 +113,18 @@ func (ct *CardType) Cards(
 		conn.build(nodes, pager, after, first, before, last)
 		return conn, nil
 	}
-	return ct.QueryCards().Paginate(ctx, after, first, before, last, opts...)
+	return _m.QueryCards().Paginate(ctx, after, first, before, last, opts...)
 }
 
-func (d *Deck) Cards(
+func (_m *Deck) Cards(
 	ctx context.Context, after *Cursor, first *int, before *Cursor, last *int, where *CardWhereInput,
 ) (*CardConnection, error) {
 	opts := []CardPaginateOption{
 		WithCardFilter(where.Filter),
 	}
 	alias := graphql.GetFieldContext(ctx).Field.Alias
-	totalCount, hasTotalCount := d.Edges.totalCount[0][alias]
-	if nodes, err := d.NamedCards(alias); err == nil || hasTotalCount {
+	totalCount, hasTotalCount := _m.Edges.totalCount[0][alias]
+	if nodes, err := _m.NamedCards(alias); err == nil || hasTotalCount {
 		pager, err := newCardPager(opts, last != nil)
 		if err != nil {
 			return nil, err
@@ -133,26 +133,26 @@ func (d *Deck) Cards(
 		conn.build(nodes, pager, after, first, before, last)
 		return conn, nil
 	}
-	return d.QueryCards().Paginate(ctx, after, first, before, last, opts...)
+	return _m.QueryCards().Paginate(ctx, after, first, before, last, opts...)
 }
 
-func (d *Deck) Revision(ctx context.Context) (*Revision, error) {
-	result, err := d.Edges.RevisionOrErr()
+func (_m *Deck) Revision(ctx context.Context) (*Revision, error) {
+	result, err := _m.Edges.RevisionOrErr()
 	if IsNotLoaded(err) {
-		result, err = d.QueryRevision().Only(ctx)
+		result, err = _m.QueryRevision().Only(ctx)
 	}
 	return result, err
 }
 
-func (pr *Product) Cards(
+func (_m *Product) Cards(
 	ctx context.Context, after *Cursor, first *int, before *Cursor, last *int, where *CardWhereInput,
 ) (*CardConnection, error) {
 	opts := []CardPaginateOption{
 		WithCardFilter(where.Filter),
 	}
 	alias := graphql.GetFieldContext(ctx).Field.Alias
-	totalCount, hasTotalCount := pr.Edges.totalCount[0][alias]
-	if nodes, err := pr.NamedCards(alias); err == nil || hasTotalCount {
+	totalCount, hasTotalCount := _m.Edges.totalCount[0][alias]
+	if nodes, err := _m.NamedCards(alias); err == nil || hasTotalCount {
 		pager, err := newCardPager(opts, last != nil)
 		if err != nil {
 			return nil, err
@@ -161,26 +161,26 @@ func (pr *Product) Cards(
 		conn.build(nodes, pager, after, first, before, last)
 		return conn, nil
 	}
-	return pr.QueryCards().Paginate(ctx, after, first, before, last, opts...)
+	return _m.QueryCards().Paginate(ctx, after, first, before, last, opts...)
 }
 
-func (pr *Product) Revision(ctx context.Context) (*Revision, error) {
-	result, err := pr.Edges.RevisionOrErr()
+func (_m *Product) Revision(ctx context.Context) (*Revision, error) {
+	result, err := _m.Edges.RevisionOrErr()
 	if IsNotLoaded(err) {
-		result, err = pr.QueryRevision().Only(ctx)
+		result, err = _m.QueryRevision().Only(ctx)
 	}
 	return result, err
 }
 
-func (r *Revision) Cards(
+func (_m *Revision) Cards(
 	ctx context.Context, after *Cursor, first *int, before *Cursor, last *int, where *CardWhereInput,
 ) (*CardConnection, error) {
 	opts := []CardPaginateOption{
 		WithCardFilter(where.Filter),
 	}
 	alias := graphql.GetFieldContext(ctx).Field.Alias
-	totalCount, hasTotalCount := r.Edges.totalCount[0][alias]
-	if nodes, err := r.NamedCards(alias); err == nil || hasTotalCount {
+	totalCount, hasTotalCount := _m.Edges.totalCount[0][alias]
+	if nodes, err := _m.NamedCards(alias); err == nil || hasTotalCount {
 		pager, err := newCardPager(opts, last != nil)
 		if err != nil {
 			return nil, err
@@ -189,29 +189,29 @@ func (r *Revision) Cards(
 		conn.build(nodes, pager, after, first, before, last)
 		return conn, nil
 	}
-	return r.QueryCards().Paginate(ctx, after, first, before, last, opts...)
+	return _m.QueryCards().Paginate(ctx, after, first, before, last, opts...)
 }
 
-func (r *Revision) Products(ctx context.Context) (result []*Product, err error) {
+func (_m *Revision) Products(ctx context.Context) (result []*Product, err error) {
 	if fc := graphql.GetFieldContext(ctx); fc != nil && fc.Field.Alias != "" {
-		result, err = r.NamedProducts(graphql.GetFieldContext(ctx).Field.Alias)
+		result, err = _m.NamedProducts(graphql.GetFieldContext(ctx).Field.Alias)
 	} else {
-		result, err = r.Edges.ProductsOrErr()
+		result, err = _m.Edges.ProductsOrErr()
 	}
 	if IsNotLoaded(err) {
-		result, err = r.QueryProducts().All(ctx)
+		result, err = _m.QueryProducts().All(ctx)
 	}
 	return result, err
 }
 
-func (r *Revision) Decks(ctx context.Context) (result []*Deck, err error) {
+func (_m *Revision) Decks(ctx context.Context) (result []*Deck, err error) {
 	if fc := graphql.GetFieldContext(ctx); fc != nil && fc.Field.Alias != "" {
-		result, err = r.NamedDecks(graphql.GetFieldContext(ctx).Field.Alias)
+		result, err = _m.NamedDecks(graphql.GetFieldContext(ctx).Field.Alias)
 	} else {
-		result, err = r.Edges.DecksOrErr()
+		result, err = _m.Edges.DecksOrErr()
 	}
 	if IsNotLoaded(err) {
-		result, err = r.QueryDecks().All(ctx)
+		result, err = _m.QueryDecks().All(ctx)
 	}
 	return result, err
 }

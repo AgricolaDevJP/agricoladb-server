@@ -212,7 +212,7 @@ func (*Card) scanValues(columns []string) ([]any, error) {
 
 // assignValues assigns the values that were returned from sql.Rows (after scanning)
 // to the Card fields.
-func (c *Card) assignValues(columns []string, values []any) error {
+func (_m *Card) assignValues(columns []string, values []any) error {
 	if m, n := len(values), len(columns); m < n {
 		return fmt.Errorf("mismatch number of scan values: %d != %d", m, n)
 	}
@@ -223,224 +223,224 @@ func (c *Card) assignValues(columns []string, values []any) error {
 			if !ok {
 				return fmt.Errorf("unexpected type %T for field id", value)
 			}
-			c.ID = int(value.Int64)
+			_m.ID = int(value.Int64)
 		case card.FieldLiteralID:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field literal_id", values[i])
 			} else if value.Valid {
-				c.LiteralID = value.String
+				_m.LiteralID = value.String
 			}
 		case card.FieldRevisionID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field revision_id", values[i])
 			} else if value.Valid {
-				c.RevisionID = int(value.Int64)
+				_m.RevisionID = int(value.Int64)
 			}
 		case card.FieldPrintedID:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field printed_id", values[i])
 			} else if value.Valid {
-				c.PrintedID = new(string)
-				*c.PrintedID = value.String
+				_m.PrintedID = new(string)
+				*_m.PrintedID = value.String
 			}
 		case card.FieldPlayAgricolaCardID:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field play_agricola_card_id", values[i])
 			} else if value.Valid {
-				c.PlayAgricolaCardID = new(string)
-				*c.PlayAgricolaCardID = value.String
+				_m.PlayAgricolaCardID = new(string)
+				*_m.PlayAgricolaCardID = value.String
 			}
 		case card.FieldDeckID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field deck_id", values[i])
 			} else if value.Valid {
-				c.DeckID = int(value.Int64)
+				_m.DeckID = int(value.Int64)
 			}
 		case card.FieldCardTypeID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field card_type_id", values[i])
 			} else if value.Valid {
-				c.CardTypeID = int(value.Int64)
+				_m.CardTypeID = int(value.Int64)
 			}
 		case card.FieldCardSpecialColorID:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field card_special_color_id", values[i])
 			} else if value.Valid {
-				c.CardSpecialColorID = int(value.Int64)
+				_m.CardSpecialColorID = int(value.Int64)
 			}
 		case card.FieldNameJa:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_ja", values[i])
 			} else if value.Valid {
-				c.NameJa = new(string)
-				*c.NameJa = value.String
+				_m.NameJa = new(string)
+				*_m.NameJa = value.String
 			}
 		case card.FieldNameEn:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name_en", values[i])
 			} else if value.Valid {
-				c.NameEn = new(string)
-				*c.NameEn = value.String
+				_m.NameEn = new(string)
+				*_m.NameEn = value.String
 			}
 		case card.FieldMinPlayersNumber:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field min_players_number", values[i])
 			} else if value.Valid {
-				c.MinPlayersNumber = new(int)
-				*c.MinPlayersNumber = int(value.Int64)
+				_m.MinPlayersNumber = new(int)
+				*_m.MinPlayersNumber = int(value.Int64)
 			}
 		case card.FieldPrerequisite:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field prerequisite", values[i])
 			} else if value.Valid {
-				c.Prerequisite = new(string)
-				*c.Prerequisite = value.String
+				_m.Prerequisite = new(string)
+				*_m.Prerequisite = value.String
 			}
 		case card.FieldCost:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field cost", values[i])
 			} else if value.Valid {
-				c.Cost = new(string)
-				*c.Cost = value.String
+				_m.Cost = new(string)
+				*_m.Cost = value.String
 			}
 		case card.FieldDescription:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field description", values[i])
 			} else if value.Valid {
-				c.Description = new(string)
-				*c.Description = value.String
+				_m.Description = new(string)
+				*_m.Description = value.String
 			}
 		case card.FieldNote:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field note", values[i])
 			} else if value.Valid {
-				c.Note = new(string)
-				*c.Note = value.String
+				_m.Note = new(string)
+				*_m.Note = value.String
 			}
 		case card.FieldIsOfficialJa:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field is_official_ja", values[i])
 			} else if value.Valid {
-				c.IsOfficialJa = value.Bool
+				_m.IsOfficialJa = value.Bool
 			}
 		case card.FieldVictoryPoint:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field victory_point", values[i])
 			} else if value.Valid {
-				c.VictoryPoint = new(int)
-				*c.VictoryPoint = int(value.Int64)
+				_m.VictoryPoint = new(int)
+				*_m.VictoryPoint = int(value.Int64)
 			}
 		case card.FieldSpecialVictoryPoint:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field special_victory_point", values[i])
 			} else if value.Valid {
-				c.SpecialVictoryPoint = new(string)
-				*c.SpecialVictoryPoint = value.String
+				_m.SpecialVictoryPoint = new(string)
+				*_m.SpecialVictoryPoint = value.String
 			}
 		case card.FieldHasArrow:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_arrow", values[i])
 			} else if value.Valid {
-				c.HasArrow = value.Bool
+				_m.HasArrow = value.Bool
 			}
 		case card.FieldHasBonusPointIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_bonus_point_icon", values[i])
 			} else if value.Valid {
-				c.HasBonusPointIcon = value.Bool
+				_m.HasBonusPointIcon = value.Bool
 			}
 		case card.FieldHasNegativeBonusPointIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_negative_bonus_point_icon", values[i])
 			} else if value.Valid {
-				c.HasNegativeBonusPointIcon = value.Bool
+				_m.HasNegativeBonusPointIcon = value.Bool
 			}
 		case card.FieldHasPanIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_pan_icon", values[i])
 			} else if value.Valid {
-				c.HasPanIcon = value.Bool
+				_m.HasPanIcon = value.Bool
 			}
 		case card.FieldHasBreadIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_bread_icon", values[i])
 			} else if value.Valid {
-				c.HasBreadIcon = value.Bool
+				_m.HasBreadIcon = value.Bool
 			}
 		case card.FieldHasFarmPlannerIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_farm_planner_icon", values[i])
 			} else if value.Valid {
-				c.HasFarmPlannerIcon = value.Bool
+				_m.HasFarmPlannerIcon = value.Bool
 			}
 		case card.FieldHasActionsBoosterIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_actions_booster_icon", values[i])
 			} else if value.Valid {
-				c.HasActionsBoosterIcon = value.Bool
+				_m.HasActionsBoosterIcon = value.Bool
 			}
 		case card.FieldHasPointsProviderIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_points_provider_icon", values[i])
 			} else if value.Valid {
-				c.HasPointsProviderIcon = value.Bool
+				_m.HasPointsProviderIcon = value.Bool
 			}
 		case card.FieldHasGoodsProviderIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_goods_provider_icon", values[i])
 			} else if value.Valid {
-				c.HasGoodsProviderIcon = value.Bool
+				_m.HasGoodsProviderIcon = value.Bool
 			}
 		case card.FieldHasFoodProviderIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_food_provider_icon", values[i])
 			} else if value.Valid {
-				c.HasFoodProviderIcon = value.Bool
+				_m.HasFoodProviderIcon = value.Bool
 			}
 		case card.FieldHasCropProviderIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_crop_provider_icon", values[i])
 			} else if value.Valid {
-				c.HasCropProviderIcon = value.Bool
+				_m.HasCropProviderIcon = value.Bool
 			}
 		case card.FieldHasBuildingResourceProviderIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_building_resource_provider_icon", values[i])
 			} else if value.Valid {
-				c.HasBuildingResourceProviderIcon = value.Bool
+				_m.HasBuildingResourceProviderIcon = value.Bool
 			}
 		case card.FieldHasLivestockProviderIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_livestock_provider_icon", values[i])
 			} else if value.Valid {
-				c.HasLivestockProviderIcon = value.Bool
+				_m.HasLivestockProviderIcon = value.Bool
 			}
 		case card.FieldHasCutPeatIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_cut_peat_icon", values[i])
 			} else if value.Valid {
-				c.HasCutPeatIcon = value.Bool
+				_m.HasCutPeatIcon = value.Bool
 			}
 		case card.FieldHasFellTreesIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_fell_trees_icon", values[i])
 			} else if value.Valid {
-				c.HasFellTreesIcon = value.Bool
+				_m.HasFellTreesIcon = value.Bool
 			}
 		case card.FieldHasSlashAndBurnIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_slash_and_burn_icon", values[i])
 			} else if value.Valid {
-				c.HasSlashAndBurnIcon = value.Bool
+				_m.HasSlashAndBurnIcon = value.Bool
 			}
 		case card.FieldHasHiringFareIcon:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field has_hiring_fare_icon", values[i])
 			} else if value.Valid {
-				c.HasHiringFareIcon = value.Bool
+				_m.HasHiringFareIcon = value.Bool
 			}
 		default:
-			c.selectValues.Set(columns[i], values[i])
+			_m.selectValues.Set(columns[i], values[i])
 		}
 	}
 	return nil
@@ -448,264 +448,264 @@ func (c *Card) assignValues(columns []string, values []any) error {
 
 // Value returns the ent.Value that was dynamically selected and assigned to the Card.
 // This includes values selected through modifiers, order, etc.
-func (c *Card) Value(name string) (ent.Value, error) {
-	return c.selectValues.Get(name)
+func (_m *Card) Value(name string) (ent.Value, error) {
+	return _m.selectValues.Get(name)
 }
 
 // QueryRevision queries the "revision" edge of the Card entity.
-func (c *Card) QueryRevision() *RevisionQuery {
-	return NewCardClient(c.config).QueryRevision(c)
+func (_m *Card) QueryRevision() *RevisionQuery {
+	return NewCardClient(_m.config).QueryRevision(_m)
 }
 
 // QueryProducts queries the "products" edge of the Card entity.
-func (c *Card) QueryProducts() *ProductQuery {
-	return NewCardClient(c.config).QueryProducts(c)
+func (_m *Card) QueryProducts() *ProductQuery {
+	return NewCardClient(_m.config).QueryProducts(_m)
 }
 
 // QueryDeck queries the "deck" edge of the Card entity.
-func (c *Card) QueryDeck() *DeckQuery {
-	return NewCardClient(c.config).QueryDeck(c)
+func (_m *Card) QueryDeck() *DeckQuery {
+	return NewCardClient(_m.config).QueryDeck(_m)
 }
 
 // QueryCardType queries the "card_type" edge of the Card entity.
-func (c *Card) QueryCardType() *CardTypeQuery {
-	return NewCardClient(c.config).QueryCardType(c)
+func (_m *Card) QueryCardType() *CardTypeQuery {
+	return NewCardClient(_m.config).QueryCardType(_m)
 }
 
 // QueryCardSpecialColor queries the "card_special_color" edge of the Card entity.
-func (c *Card) QueryCardSpecialColor() *CardSpecialColorQuery {
-	return NewCardClient(c.config).QueryCardSpecialColor(c)
+func (_m *Card) QueryCardSpecialColor() *CardSpecialColorQuery {
+	return NewCardClient(_m.config).QueryCardSpecialColor(_m)
 }
 
 // QueryChildren queries the "children" edge of the Card entity.
-func (c *Card) QueryChildren() *CardQuery {
-	return NewCardClient(c.config).QueryChildren(c)
+func (_m *Card) QueryChildren() *CardQuery {
+	return NewCardClient(_m.config).QueryChildren(_m)
 }
 
 // QueryAncestors queries the "ancestors" edge of the Card entity.
-func (c *Card) QueryAncestors() *CardQuery {
-	return NewCardClient(c.config).QueryAncestors(c)
+func (_m *Card) QueryAncestors() *CardQuery {
+	return NewCardClient(_m.config).QueryAncestors(_m)
 }
 
 // Update returns a builder for updating this Card.
 // Note that you need to call Card.Unwrap() before calling this method if this Card
 // was returned from a transaction, and the transaction was committed or rolled back.
-func (c *Card) Update() *CardUpdateOne {
-	return NewCardClient(c.config).UpdateOne(c)
+func (_m *Card) Update() *CardUpdateOne {
+	return NewCardClient(_m.config).UpdateOne(_m)
 }
 
 // Unwrap unwraps the Card entity that was returned from a transaction after it was closed,
 // so that all future queries will be executed through the driver which created the transaction.
-func (c *Card) Unwrap() *Card {
-	_tx, ok := c.config.driver.(*txDriver)
+func (_m *Card) Unwrap() *Card {
+	_tx, ok := _m.config.driver.(*txDriver)
 	if !ok {
 		panic("ent: Card is not a transactional entity")
 	}
-	c.config.driver = _tx.drv
-	return c
+	_m.config.driver = _tx.drv
+	return _m
 }
 
 // String implements the fmt.Stringer.
-func (c *Card) String() string {
+func (_m *Card) String() string {
 	var builder strings.Builder
 	builder.WriteString("Card(")
-	builder.WriteString(fmt.Sprintf("id=%v, ", c.ID))
+	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("literal_id=")
-	builder.WriteString(c.LiteralID)
+	builder.WriteString(_m.LiteralID)
 	builder.WriteString(", ")
 	builder.WriteString("revision_id=")
-	builder.WriteString(fmt.Sprintf("%v", c.RevisionID))
+	builder.WriteString(fmt.Sprintf("%v", _m.RevisionID))
 	builder.WriteString(", ")
-	if v := c.PrintedID; v != nil {
+	if v := _m.PrintedID; v != nil {
 		builder.WriteString("printed_id=")
 		builder.WriteString(*v)
 	}
 	builder.WriteString(", ")
-	if v := c.PlayAgricolaCardID; v != nil {
+	if v := _m.PlayAgricolaCardID; v != nil {
 		builder.WriteString("play_agricola_card_id=")
 		builder.WriteString(*v)
 	}
 	builder.WriteString(", ")
 	builder.WriteString("deck_id=")
-	builder.WriteString(fmt.Sprintf("%v", c.DeckID))
+	builder.WriteString(fmt.Sprintf("%v", _m.DeckID))
 	builder.WriteString(", ")
 	builder.WriteString("card_type_id=")
-	builder.WriteString(fmt.Sprintf("%v", c.CardTypeID))
+	builder.WriteString(fmt.Sprintf("%v", _m.CardTypeID))
 	builder.WriteString(", ")
 	builder.WriteString("card_special_color_id=")
-	builder.WriteString(fmt.Sprintf("%v", c.CardSpecialColorID))
+	builder.WriteString(fmt.Sprintf("%v", _m.CardSpecialColorID))
 	builder.WriteString(", ")
-	if v := c.NameJa; v != nil {
+	if v := _m.NameJa; v != nil {
 		builder.WriteString("name_ja=")
 		builder.WriteString(*v)
 	}
 	builder.WriteString(", ")
-	if v := c.NameEn; v != nil {
+	if v := _m.NameEn; v != nil {
 		builder.WriteString("name_en=")
 		builder.WriteString(*v)
 	}
 	builder.WriteString(", ")
-	if v := c.MinPlayersNumber; v != nil {
+	if v := _m.MinPlayersNumber; v != nil {
 		builder.WriteString("min_players_number=")
 		builder.WriteString(fmt.Sprintf("%v", *v))
 	}
 	builder.WriteString(", ")
-	if v := c.Prerequisite; v != nil {
+	if v := _m.Prerequisite; v != nil {
 		builder.WriteString("prerequisite=")
 		builder.WriteString(*v)
 	}
 	builder.WriteString(", ")
-	if v := c.Cost; v != nil {
+	if v := _m.Cost; v != nil {
 		builder.WriteString("cost=")
 		builder.WriteString(*v)
 	}
 	builder.WriteString(", ")
-	if v := c.Description; v != nil {
+	if v := _m.Description; v != nil {
 		builder.WriteString("description=")
 		builder.WriteString(*v)
 	}
 	builder.WriteString(", ")
-	if v := c.Note; v != nil {
+	if v := _m.Note; v != nil {
 		builder.WriteString("note=")
 		builder.WriteString(*v)
 	}
 	builder.WriteString(", ")
 	builder.WriteString("is_official_ja=")
-	builder.WriteString(fmt.Sprintf("%v", c.IsOfficialJa))
+	builder.WriteString(fmt.Sprintf("%v", _m.IsOfficialJa))
 	builder.WriteString(", ")
-	if v := c.VictoryPoint; v != nil {
+	if v := _m.VictoryPoint; v != nil {
 		builder.WriteString("victory_point=")
 		builder.WriteString(fmt.Sprintf("%v", *v))
 	}
 	builder.WriteString(", ")
-	if v := c.SpecialVictoryPoint; v != nil {
+	if v := _m.SpecialVictoryPoint; v != nil {
 		builder.WriteString("special_victory_point=")
 		builder.WriteString(*v)
 	}
 	builder.WriteString(", ")
 	builder.WriteString("has_arrow=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasArrow))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasArrow))
 	builder.WriteString(", ")
 	builder.WriteString("has_bonus_point_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasBonusPointIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasBonusPointIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_negative_bonus_point_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasNegativeBonusPointIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasNegativeBonusPointIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_pan_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasPanIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasPanIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_bread_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasBreadIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasBreadIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_farm_planner_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasFarmPlannerIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasFarmPlannerIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_actions_booster_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasActionsBoosterIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasActionsBoosterIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_points_provider_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasPointsProviderIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasPointsProviderIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_goods_provider_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasGoodsProviderIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasGoodsProviderIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_food_provider_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasFoodProviderIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasFoodProviderIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_crop_provider_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasCropProviderIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasCropProviderIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_building_resource_provider_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasBuildingResourceProviderIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasBuildingResourceProviderIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_livestock_provider_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasLivestockProviderIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasLivestockProviderIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_cut_peat_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasCutPeatIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasCutPeatIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_fell_trees_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasFellTreesIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasFellTreesIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_slash_and_burn_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasSlashAndBurnIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasSlashAndBurnIcon))
 	builder.WriteString(", ")
 	builder.WriteString("has_hiring_fare_icon=")
-	builder.WriteString(fmt.Sprintf("%v", c.HasHiringFareIcon))
+	builder.WriteString(fmt.Sprintf("%v", _m.HasHiringFareIcon))
 	builder.WriteByte(')')
 	return builder.String()
 }
 
 // NamedProducts returns the Products named value or an error if the edge was not
 // loaded in eager-loading with this name.
-func (c *Card) NamedProducts(name string) ([]*Product, error) {
-	if c.Edges.namedProducts == nil {
+func (_m *Card) NamedProducts(name string) ([]*Product, error) {
+	if _m.Edges.namedProducts == nil {
 		return nil, &NotLoadedError{edge: name}
 	}
-	nodes, ok := c.Edges.namedProducts[name]
+	nodes, ok := _m.Edges.namedProducts[name]
 	if !ok {
 		return nil, &NotLoadedError{edge: name}
 	}
 	return nodes, nil
 }
 
-func (c *Card) appendNamedProducts(name string, edges ...*Product) {
-	if c.Edges.namedProducts == nil {
-		c.Edges.namedProducts = make(map[string][]*Product)
+func (_m *Card) appendNamedProducts(name string, edges ...*Product) {
+	if _m.Edges.namedProducts == nil {
+		_m.Edges.namedProducts = make(map[string][]*Product)
 	}
 	if len(edges) == 0 {
-		c.Edges.namedProducts[name] = []*Product{}
+		_m.Edges.namedProducts[name] = []*Product{}
 	} else {
-		c.Edges.namedProducts[name] = append(c.Edges.namedProducts[name], edges...)
+		_m.Edges.namedProducts[name] = append(_m.Edges.namedProducts[name], edges...)
 	}
 }
 
 // NamedChildren returns the Children named value or an error if the edge was not
 // loaded in eager-loading with this name.
-func (c *Card) NamedChildren(name string) ([]*Card, error) {
-	if c.Edges.namedChildren == nil {
+func (_m *Card) NamedChildren(name string) ([]*Card, error) {
+	if _m.Edges.namedChildren == nil {
 		return nil, &NotLoadedError{edge: name}
 	}
-	nodes, ok := c.Edges.namedChildren[name]
+	nodes, ok := _m.Edges.namedChildren[name]
 	if !ok {
 		return nil, &NotLoadedError{edge: name}
 	}
 	return nodes, nil
 }
 
-func (c *Card) appendNamedChildren(name string, edges ...*Card) {
-	if c.Edges.namedChildren == nil {
-		c.Edges.namedChildren = make(map[string][]*Card)
+func (_m *Card) appendNamedChildren(name string, edges ...*Card) {
+	if _m.Edges.namedChildren == nil {
+		_m.Edges.namedChildren = make(map[string][]*Card)
 	}
 	if len(edges) == 0 {
-		c.Edges.namedChildren[name] = []*Card{}
+		_m.Edges.namedChildren[name] = []*Card{}
 	} else {
-		c.Edges.namedChildren[name] = append(c.Edges.namedChildren[name], edges...)
+		_m.Edges.namedChildren[name] = append(_m.Edges.namedChildren[name], edges...)
 	}
 }
 
 // NamedAncestors returns the Ancestors named value or an error if the edge was not
 // loaded in eager-loading with this name.
-func (c *Card) NamedAncestors(name string) ([]*Card, error) {
-	if c.Edges.namedAncestors == nil {
+func (_m *Card) NamedAncestors(name string) ([]*Card, error) {
+	if _m.Edges.namedAncestors == nil {
 		return nil, &NotLoadedError{edge: name}
 	}
-	nodes, ok := c.Edges.namedAncestors[name]
+	nodes, ok := _m.Edges.namedAncestors[name]
 	if !ok {
 		return nil, &NotLoadedError{edge: name}
 	}
 	return nodes, nil
 }
 
-func (c *Card) appendNamedAncestors(name string, edges ...*Card) {
-	if c.Edges.namedAncestors == nil {
-		c.Edges.namedAncestors = make(map[string][]*Card)
+func (_m *Card) appendNamedAncestors(name string, edges ...*Card) {
+	if _m.Edges.namedAncestors == nil {
+		_m.Edges.namedAncestors = make(map[string][]*Card)
 	}
 	if len(edges) == 0 {
-		c.Edges.namedAncestors[name] = []*Card{}
+		_m.Edges.namedAncestors[name] = []*Card{}
 	} else {
-		c.Edges.namedAncestors[name] = append(c.Edges.namedAncestors[name], edges...)
+		_m.Edges.namedAncestors[name] = append(_m.Edges.namedAncestors[name], edges...)
 	}
 }
 
