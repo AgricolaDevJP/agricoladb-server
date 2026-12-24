@@ -1,5 +1,16 @@
 # Changelog
 
+## [v2.1.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.0.18...v2.1.0) - 2026-12-24
+
+- #223 remove Overhaul from 15th by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/246
+- Update dependency hashicorp/terraform to v1.17.3 by @renovate[bot] in https://github.com/AgricolaDevJP/agricoladb-server/pull/221
+- replace goreleaser deprecated configs by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/248
+- Update actions/upload-artifact action to v7 by @renovate[bot] in https://github.com/AgricolaDevJP/agricoladb-server/pull/249
+- Update goreleaser/goreleaser-action action to v7 by @renovate[bot] in https://github.com/AgricolaDevJP/agricoladb-server/pull/250
+- Update Terraform aws to v5.100.0 by @renovate[bot] in https://github.com/AgricolaDevJP/agricoladb-server/pull/191
+- Update Terraform github to v6.13.0 by @renovate[bot] in https://github.com/AgricolaDevJP/agricoladb-server/pull/192
+- Upgrade github.com/go-chi/httplog/v2 to v3 by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/251
+
 ## [v2.0.18](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.0.17...v2.0.18) - 2026-12-24
 
 - upgrade go version to 1.27 & upgrade GitHub Actions by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/244
