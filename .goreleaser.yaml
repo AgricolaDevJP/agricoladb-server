@@ -35,9 +35,10 @@ builds:
 
 archives:
   - id: server
-    builds:
+    ids:
       - server
-    format: tar.gz
+    formats:
+      - tar.gz
     # this name template makes the OS and Arch compatible with the results of uname.
     name_template: >-
       agricoladb-server_
@@ -49,15 +50,17 @@ archives:
     # use zip for windows archives
     format_overrides:
       - goos: windows
-        format: zip
+        formats:
+          - zip
     files:
       - LICENSE*
       - README*
       - agricoladb.sqlite
   - id: server-lambda
-    builds:
+    ids:
       - server-lambda
-    format: zip
+    formats:
+      - zip
     name_template: >-
       agricoladb-server-lambda_
       {{- if eq .Arch "amd64" }}x86_64
@@ -69,7 +72,7 @@ archives:
 checksum:
   name_template: "checksums.txt"
 snapshot:
-  name_template: "{{ incpatch .Version }}-next"
+  version_template: "{{ incpatch .Version }}-next"
 changelog:
   sort: asc
   filters:
