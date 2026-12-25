@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.3.1](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.3.0...v2.3.1) - 2026-12-25
+
+- bugfix: set DB_PATH default value by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/264
+
 ## [v2.3.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.2.0...v2.3.0) - 2026-12-25
 
 - setting for immutable releases by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/257
