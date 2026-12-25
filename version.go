@@ -1,0 +1,8 @@
+package agricoladbserver
+
+var (
+	Version = "dev"
+	Commit  = "none"
+	Date    = "unknown"
+	BuiltBy = "unknown"
+)

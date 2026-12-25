@@ -20,6 +20,7 @@ require (
 	github.com/jszwec/csvutil v1.10.2
 	github.com/phsym/console-slog v0.3.1
 	github.com/rs/cors v1.11.1
+	github.com/stretchr/testify v1.12.1
 	github.com/unitsvc/browser v1.0.0
 	github.com/vektah/gqlparser/v2 v2.5.67
 	golang.org/x/oauth2 v0.38.0
@@ -78,6 +79,7 @@ require (
 	go.opentelemetry.io/otel/log v1.48.0 // indirect
 	go.opentelemetry.io/otel/metric v1.48.0 // indirect
 	go.opentelemetry.io/otel/trace v1.48.0 // indirect
+	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/crypto v0.61.0 // indirect
 	golang.org/x/exp v0.0.0-20261221221335-b60be12c2001 // indirect
 	golang.org/x/mod v0.44.0 // indirect

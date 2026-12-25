@@ -1,6 +1,7 @@
 package server
 
 import (
+	"encoding/json"
 	"log/slog"
 	"net/http"
 	"slices"
@@ -8,6 +9,7 @@ import (
 	"github.com/99designs/gqlgen/graphql/handler"
 	"github.com/99designs/gqlgen/graphql/handler/extension"
 	"github.com/99designs/gqlgen/graphql/playground"
+	agricoladbserver "github.com/AgricolaDevJP/agricoladb-server"
 	"github.com/AgricolaDevJP/agricoladb-server/ent"
 	"github.com/AgricolaDevJP/agricoladb-server/graph"
 	"github.com/AgricolaDevJP/agricoladb-server/graph/generated"
@@ -40,6 +42,7 @@ func (s *Server) Install(r *chi.Mux) {
 
 	r.Handle("/", s.handlerIndex())
 	r.Handle("/graphql", s.handleGraphql())
+	r.Get("/version.json", s.getVersionJSON())
 	r.Get("/robots.txt", s.getRobotsTxt())
 }
 
@@ -56,8 +59,22 @@ func (s *Server) handleGraphql() http.Handler {
 	return srv
 }
 
+func (s *Server) getVersionJSON() http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if err := json.NewEncoder(w).Encode(map[string]string{
+			"version": agricoladbserver.Version,
+			"commit":  agricoladbserver.Commit,
+			"date":    agricoladbserver.Date,
+			"buildBy": agricoladbserver.BuiltBy,
+		}); err != nil {
+			slog.Error("failed encoding version JSON", slog.Any("error", err))
+		}
+	}
+}
+
 func (s *Server) getRobotsTxt() http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("User-agent: *\nDisallow: /\n")) // nolint
+		_, _ = w.Write([]byte("User-agent: *\nDisallow: /\n"))
 	}
 }
