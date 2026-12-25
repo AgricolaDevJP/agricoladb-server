@@ -200,7 +200,7 @@ func (_q *CardQuery) QueryChildren() *CardQuery {
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, selector),
 			sqlgraph.To(card.Table, card.FieldID),
-			sqlgraph.Edge(sqlgraph.M2M, true, card.ChildrenTable, card.ChildrenPrimaryKey...),
+			sqlgraph.Edge(sqlgraph.M2M, false, card.ChildrenTable, card.ChildrenPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -222,7 +222,7 @@ func (_q *CardQuery) QueryAncestors() *CardQuery {
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, selector),
 			sqlgraph.To(card.Table, card.FieldID),
-			sqlgraph.Edge(sqlgraph.M2M, false, card.AncestorsTable, card.AncestorsPrimaryKey...),
+			sqlgraph.Edge(sqlgraph.M2M, true, card.AncestorsTable, card.AncestorsPrimaryKey...),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -885,10 +885,10 @@ func (_q *CardQuery) loadChildren(ctx context.Context, query *CardQuery, nodes [
 	}
 	query.Where(func(s *sql.Selector) {
 		joinT := sql.Table(card.ChildrenTable)
-		s.Join(joinT).On(s.C(card.FieldID), joinT.C(card.ChildrenPrimaryKey[0]))
-		s.Where(sql.InValues(joinT.C(card.ChildrenPrimaryKey[1]), edgeIDs...))
+		s.Join(joinT).On(s.C(card.FieldID), joinT.C(card.ChildrenPrimaryKey[1]))
+		s.Where(sql.InValues(joinT.C(card.ChildrenPrimaryKey[0]), edgeIDs...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(card.ChildrenPrimaryKey[1]))
+		s.Select(joinT.C(card.ChildrenPrimaryKey[0]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})
@@ -946,10 +946,10 @@ func (_q *CardQuery) loadAncestors(ctx context.Context, query *CardQuery, nodes 
 	}
 	query.Where(func(s *sql.Selector) {
 		joinT := sql.Table(card.AncestorsTable)
-		s.Join(joinT).On(s.C(card.FieldID), joinT.C(card.AncestorsPrimaryKey[1]))
-		s.Where(sql.InValues(joinT.C(card.AncestorsPrimaryKey[0]), edgeIDs...))
+		s.Join(joinT).On(s.C(card.FieldID), joinT.C(card.AncestorsPrimaryKey[0]))
+		s.Where(sql.InValues(joinT.C(card.AncestorsPrimaryKey[1]), edgeIDs...))
 		columns := s.SelectedColumns()
-		s.Select(joinT.C(card.AncestorsPrimaryKey[0]))
+		s.Select(joinT.C(card.AncestorsPrimaryKey[1]))
 		s.AppendSelect(columns...)
 		s.SetDistinct(false)
 	})

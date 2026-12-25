@@ -60,7 +60,9 @@ func (Card) Edges() []ent.Edge {
 		edge.From("deck", Deck.Type).Ref("cards").Unique().Field("deck_id"),
 		edge.From("card_type", CardType.Type).Ref("cards").Unique().Field("card_type_id").Required(),
 		edge.From("card_special_color", CardSpecialColor.Type).Ref("cards").Unique().Field("card_special_color_id"),
-		edge.To("ancestors", Card.Type).From("children"),
+		edge.To("children", Card.Type).
+			StorageKey(edge.Table("card_ancestors"), edge.Columns("card_id", "child_id")),
+		edge.From("ancestors", Card.Type).Ref("children"),
 	}
 }
 
