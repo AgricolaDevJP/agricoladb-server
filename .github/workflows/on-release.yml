@@ -9,37 +9,34 @@ jobs:
   test-go:
     uses: ./.github/workflows/wf-test-go.yml
 
-  test-ent:
-    uses: ./.github/workflows/wf-test-ent.yml
-
   test-actions:
     uses: ./.github/workflows/wf-test-actions.yml
 
   test-integration:
     uses: ./.github/workflows/wf-test-integration.yml
 
-  build-containers:
-    needs:
-      - test-go
-      - test-ent
-      - test-actions
-      - test-integration
-    uses: ./.github/workflows/wf-build-containers.yml
-    with:
-      needs-push: true
-
-  build-release-binaries:
-    needs:
-      - test-go
-      - test-ent
-      - test-actions
-      - test-integration
-    uses: ./.github/workflows/wf-build-release-binaries.yml
+  test-terraform:
+    uses: ./.github/workflows/wf-test-terraform.yml
   
+  test-goreleaser:
+    uses: ./.github/workflows/wf-test-goreleaser.yml
+
+  test-docker:
+    uses: ./.github/workflows/wf-test-docker.yml
+
+  release:
+    needs:
+      - test-go
+      - test-actions
+      - test-integration
+      - test-terraform
+      - test-goreleaser
+      - test-docker
+    uses: ./.github/workflows/wf-release.yml
+
   dispatch-deploy:
     needs:
-      - build-containers
-      - build-release-binaries
+      - release
     uses: ./.github/workflows/wf-dispatch-deploy.yml
     secrets: inherit
   

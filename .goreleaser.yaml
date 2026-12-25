@@ -92,6 +92,28 @@ changelog:
 release:
   prerelease: auto
   use_existing_draft: true
+
+dockers_v2:
+  - id: server
+    dockerfile: docker/production/server/Dockerfile
+    ids:
+      - server
+    images:
+      - ghcr.io/agricoladevjp/agricoladb-server/server
+    tags:
+      - "{{.Version}}"
+      - "{{.Major}}.{{.Minor}}"
+      - "{{.ShortCommit}}"
+      - latest
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    extra_files:
+      - agricoladb.sqlite
+
+docker_digest:
+  name_template: "digests.txt"
+
 # The lines beneath this are called `modelines`. See `:help modeline`
 # Feel free to remove those if you don't want/use them.
 # yaml-language-server: $schema=https://goreleaser.com/static/schema.json

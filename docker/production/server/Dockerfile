@@ -1,24 +1,14 @@
-FROM --platform=$BUILDPLATFORM golang:1.27-trixie as builder
-ARG TARGETARCH
-
-ENV GOTOOLCHAIN=auto
-
-WORKDIR /opt/app
-
-COPY go.mod go.sum ./
-RUN go mod download
-
-COPY . .
-RUN CGO_ENABLED=0 GOARCH=${TARGETARCH} go build -ldflags="-s -w" -o agricoladb-server ./cmd/server && \
-  CGO_ENABLED=0 go run ./cmd/migration
+# Build with GoReleaser
+# cf.) https://goreleaser.com/customization/dockers_v2/
 
 FROM gcr.io/distroless/base-debian13:nonroot
 
-COPY --from=builder --chown=nonroot:nonroot /opt/app/agricoladb-server /agricoladb-server
-COPY --from=builder --chown=nonroot:nonroot /opt/app/agricoladb.sqlite /agricoladb.sqlite
+ARG TARGETPLATFORM
 
-ENV PORT 8000
+COPY --chown=nonroot:nonroot $TARGETPLATFORM/agricoladb-server /agricoladb-server
+COPY --chown=nonroot:nonroot agricoladb.sqlite /agricoladb.sqlite
+
+ENV PORT=8000
 EXPOSE $PORT
-ENV DB_PATH /agricoladb.sqlite
 
 ENTRYPOINT ["/agricoladb-server"]

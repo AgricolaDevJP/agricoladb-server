@@ -9,9 +9,6 @@ jobs:
   test-go:
     uses: ./.github/workflows/wf-test-go.yml
 
-  test-ent:
-    uses: ./.github/workflows/wf-test-ent.yml
-
   test-actions:
     uses: ./.github/workflows/wf-test-actions.yml
 
@@ -27,8 +24,8 @@ jobs:
   test-docker:
     uses: ./.github/workflows/wf-test-docker.yml
 
-  build-binaries:
-    uses: ./.github/workflows/wf-build-binaries.yml
+  build:
+    uses: ./.github/workflows/wf-build.yml
   
   tagpr:
     runs-on: ubuntu-latest

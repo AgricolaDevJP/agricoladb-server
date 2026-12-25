@@ -13,7 +13,3 @@ jobs:
           dockerfile: Dockerfile
           recursive: true
   
-  build:
-    uses: ./.github/workflows/wf-build-containers.yml
-    with:
-      needs-push: false
