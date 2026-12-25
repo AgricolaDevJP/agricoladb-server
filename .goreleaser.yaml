@@ -22,6 +22,10 @@ builds:
       - arm64
     ldflags:
       - -s -w
+      - -X github.com/AgricolaDevJP/agricoladb-server.Version={{ .Version }}
+      - -X github.com/AgricolaDevJP/agricoladb-server.Commit={{ .Commit }}
+      - -X github.com/AgricolaDevJP/agricoladb-server.Date={{ .Date }}
+      - -X github.com/AgricolaDevJP/agricoladb-server.BuiltBy=goreleaser
   - id: server-lambda
     main: ./cmd/server-lambda
     binary: bootstrap
@@ -32,6 +36,12 @@ builds:
     goarch:
       - arm64
       - amd64
+    ldflags:
+      - -s -w
+      - -X github.com/AgricolaDevJP/agricoladb-server.Version={{ .Version }}
+      - -X github.com/AgricolaDevJP/agricoladb-server.Commit={{ .Commit }}
+      - -X github.com/AgricolaDevJP/agricoladb-server.Date={{ .Date }}
+      - -X github.com/AgricolaDevJP/agricoladb-server.BuiltBy=goreleaser
 
 archives:
   - id: server
