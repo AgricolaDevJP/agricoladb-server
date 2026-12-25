@@ -1,5 +1,10 @@
 # Changelog
 
+## [v2.2.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.1.0...v2.2.0) - 2026-12-25
+
+- import masterdata command by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/253
+- add GET /version.json api by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/255
+
 ## [v2.1.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.0.18...v2.1.0) - 2026-12-24
 
 - #223 remove Overhaul from 15th by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/246
