@@ -24,10 +24,8 @@ jobs:
   test-goreleaser:
     uses: ./.github/workflows/wf-test-goreleaser.yml
 
-  build-containers:
-    uses: ./.github/workflows/wf-build-containers.yml
-    with:
-      needs-push: false
+  test-docker:
+    uses: ./.github/workflows/wf-test-docker.yml
 
   build-binaries:
     uses: ./.github/workflows/wf-build-binaries.yml

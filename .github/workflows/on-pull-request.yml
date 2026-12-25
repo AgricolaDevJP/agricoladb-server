@@ -57,8 +57,9 @@ jobs:
         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
           files: |
+            .github/workflows/wf-test-docker.yml
             .github/workflows/wf-build-containers.yml
-            docker/production/server/Dockerfile
+            docker/**/Dockerfile
       - id: needs-build-binaries
         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
@@ -103,9 +104,7 @@ jobs:
   test-docker:
     needs: judge-execute
     if: needs.judge-execute.outputs.needs-test-docker == 'true'
-    uses: ./.github/workflows/wf-build-containers.yml
-    with:
-      needs-push: false
+    uses: ./.github/workflows/wf-test-docker.yml
 
   build-binaries:
     needs: judge-execute
