@@ -20,6 +20,9 @@ jobs:
 
   test-terraform:
     uses: ./.github/workflows/wf-test-terraform.yml
+  
+  test-goreleaser:
+    uses: ./.github/workflows/wf-test-goreleaser.yml
 
   build-containers:
     uses: ./.github/workflows/wf-build-containers.yml
