@@ -445,7 +445,7 @@ func (c *CardClient) QueryChildren(_m *Card) *CardQuery {
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, id),
 			sqlgraph.To(card.Table, card.FieldID),
-			sqlgraph.Edge(sqlgraph.M2M, true, card.ChildrenTable, card.ChildrenPrimaryKey...),
+			sqlgraph.Edge(sqlgraph.M2M, false, card.ChildrenTable, card.ChildrenPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -461,7 +461,7 @@ func (c *CardClient) QueryAncestors(_m *Card) *CardQuery {
 		step := sqlgraph.NewStep(
 			sqlgraph.From(card.Table, card.FieldID, id),
 			sqlgraph.To(card.Table, card.FieldID),
-			sqlgraph.Edge(sqlgraph.M2M, false, card.AncestorsTable, card.AncestorsPrimaryKey...),
+			sqlgraph.Edge(sqlgraph.M2M, true, card.AncestorsTable, card.AncestorsPrimaryKey...),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil

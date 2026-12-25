@@ -1,4 +1,4 @@
-package sqlite
+package sqliteutil
 
 import (
 	"database/sql"
@@ -24,7 +24,7 @@ func (d sqliteDriver) Open(name string) (driver.Conn, error) {
 	})
 	if _, err := c.Exec("PRAGMA foreign_keys = on;", nil); err != nil {
 		_ = conn.Close()
-		return nil, fmt.Errorf("failed to enable enable foreign keys: %w", err)
+		return nil, fmt.Errorf("failed to enable foreign keys: %w", err)
 	}
 	return conn, nil
 }
