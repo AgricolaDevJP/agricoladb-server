@@ -6,12 +6,12 @@ import (
 
 	"entgo.io/ent/dialect"
 	"github.com/AgricolaDevJP/agricoladb-server/ent"
-	"github.com/AgricolaDevJP/agricoladb-server/initdb"
-	"github.com/AgricolaDevJP/agricoladb-server/sqlite"
+	"github.com/AgricolaDevJP/agricoladb-server/internal/initdb"
+	"github.com/AgricolaDevJP/agricoladb-server/internal/sqliteutil"
 )
 
 func init() {
-	sqlite.Init()
+	sqliteutil.Init()
 }
 
 func main() {

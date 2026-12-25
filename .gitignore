@@ -24,3 +24,5 @@ tmp/
 
 dist/
 agricoladb.sqlite
+
+credentials.json

@@ -11,13 +11,13 @@ import (
 	"github.com/AgricolaDevJP/agricoladb-server/ent"
 	"github.com/AgricolaDevJP/agricoladb-server/internal/logger"
 	"github.com/AgricolaDevJP/agricoladb-server/internal/server"
-	"github.com/AgricolaDevJP/agricoladb-server/sqlite"
+	"github.com/AgricolaDevJP/agricoladb-server/internal/sqliteutil"
 	"github.com/caarlos0/env/v11"
 	"github.com/go-chi/chi/v5"
 )
 
 func init() {
-	sqlite.Init()
+	sqliteutil.Init()
 }
 
 type config struct {
