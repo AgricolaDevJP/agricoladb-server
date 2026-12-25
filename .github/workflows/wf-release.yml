@@ -3,6 +3,13 @@ name: build-release-binaries
 on:
   workflow_call:
 
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+  attestations: write
+  artifact-metadata: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,3 +37,11 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: attest build artifacts
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: ./dist/checksums.txt
+      - name: attest container images
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1696aa569d6 # v4.2.2
+        with:
+          subject-checksums: ./dist/digests.txt
