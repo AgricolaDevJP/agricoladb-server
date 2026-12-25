@@ -7,13 +7,12 @@ jobs:
   judge-execute:
     outputs:
       needs-test-go: ${{ steps.needs-test-go.outputs.any_changed }}
-      needs-test-ent: ${{ steps.needs-test-ent.outputs.any_changed }}
       needs-test-actions: ${{ steps.needs-test-actions.outputs.any_changed }}
       needs-test-integration: "true"
       needs-test-terraform: ${{ steps.needs-test-terraform.outputs.any_changed }}
       needs-test-goreleaser: ${{ steps.needs-test-goreleaser.outputs.any_changed }}
       needs-test-docker: ${{ steps.needs-test-docker.outputs.any_changed }}
-      needs-build-binaries: ${{ steps.needs-build-binaries.outputs.any_changed }}
+      needs-build: ${{ steps.needs-build.outputs.any_changed }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,14 +25,6 @@ jobs:
             go.mod
             go.sum
             initdb/masterdata/*.csv
-      - id: needs-test-ent
-        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
-        with:
-          files: |
-            .github/workflows/wf-test-ent.yml
-            ent/**/*
-            go.mod
-            go.sum
             gqlgen.yml
       - id: needs-test-actions
         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
@@ -60,7 +51,7 @@ jobs:
             .github/workflows/wf-test-docker.yml
             .github/workflows/wf-build-containers.yml
             docker/**/Dockerfile
-      - id: needs-build-binaries
+      - id: needs-build
         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
           files: |
@@ -75,11 +66,6 @@ jobs:
     needs: judge-execute
     if: needs.judge-execute.outputs.needs-test-go == 'true'
     uses: ./.github/workflows/wf-test-go.yml
-
-  test-ent:
-    needs: judge-execute
-    if: needs.judge-execute.outputs.needs-test-ent == 'true'
-    uses: ./.github/workflows/wf-test-ent.yml
 
   test-actions:
     needs: judge-execute
@@ -106,7 +92,7 @@ jobs:
     if: needs.judge-execute.outputs.needs-test-docker == 'true'
     uses: ./.github/workflows/wf-test-docker.yml
 
-  build-binaries:
+  build:
     needs: judge-execute
-    if: needs.judge-execute.outputs.needs-build-binaries == 'true'
-    uses: ./.github/workflows/wf-build-binaries.yml
+    if: needs.judge-execute.outputs.needs-build == 'true'
+    uses: ./.github/workflows/wf-build.yml
