@@ -5,6 +5,13 @@
 - setting for immutable releases by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/257
 - hadolint on GitHub Actions by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/259
 - use GoReleaser to build Docker image by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/261
+- fix actions/attest hash by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/262
+
+## [v2.3.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.2.0...v2.3.0) - 2026-12-25
+
+- setting for immutable releases by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/257
+- hadolint on GitHub Actions by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/259
+- use GoReleaser to build Docker image by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/261
 
 ## [v2.2.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.1.0...v2.2.0) - 2026-12-25
 
