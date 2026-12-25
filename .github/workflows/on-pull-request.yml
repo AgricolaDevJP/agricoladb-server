@@ -11,6 +11,7 @@ jobs:
       needs-test-actions: ${{ steps.needs-test-actions.outputs.any_changed }}
       needs-test-integration: "true"
       needs-test-terraform: ${{ steps.needs-test-terraform.outputs.any_changed }}
+      needs-test-goreleaser: ${{ steps.needs-test-goreleaser.outputs.any_changed }}
       needs-test-docker: ${{ steps.needs-test-docker.outputs.any_changed }}
       needs-build-binaries: ${{ steps.needs-build-binaries.outputs.any_changed }}
     runs-on: ubuntu-latest
@@ -46,6 +47,12 @@ jobs:
           files: |
             .github/workflows/wf-test-terraform.yml
             terraform/**/*
+      - id: needs-test-goreleaser
+        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
+        with:
+          files: |
+            .github/workflows/wf-test-goreleaser.yml
+            .goreleaser.yaml
       - id: needs-test-docker
         uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
         with:
@@ -87,6 +94,11 @@ jobs:
     needs: judge-execute
     if: needs.judge-execute.outputs.needs-test-terraform == 'true'
     uses: ./.github/workflows/wf-test-terraform.yml
+  
+  test-goreleaser:
+    needs: judge-execute
+    if: needs.judge-execute.outputs.needs-test-goreleaser == 'true'
+    uses: ./.github/workflows/wf-test-goreleaser.yml
 
   test-docker:
     needs: judge-execute
