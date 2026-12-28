@@ -16,9 +16,15 @@ resource "terraform_data" "server_lambda_archive" {
   triggers_replace = timestamp()
 
   provisioner "local-exec" {
-    command = "wget \"$download_url\" -nv -O agricoladb-server-lambda.zip"
+    interpreter = ["bash", "-eu", "-o", "pipefail", "-c"]
+    command     = <<-EOT
+      archive="agricoladb-server-lambda.zip"
+      wget "$download_url" -nv -O "$archive"
+      gh attestation verify "$archive" --repo "$repository"
+    EOT
     environment = {
       download_url = local.archive_download_url
+      repository   = "AgricolaDevJP/agricoladb-server"
     }
   }
 }
