@@ -1,11 +1,3 @@
-data "http" "github_oidc_configuration" {
-  url = "https://token.actions.githubusercontent.com/.well-known/openid-configuration"
-}
-
-data "tls_certificate" "github_oidc" {
-  url = jsondecode(data.http.github_oidc_configuration.response_body).jwks_uri
-}
-
 data "aws_iam_openid_connect_provider" "github_oidc" {
   url = "https://token.actions.githubusercontent.com"
 }
