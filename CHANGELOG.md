@@ -1,5 +1,12 @@
 # Changelog
 
+## [v2.4.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.3.1...v2.4.0) - 2026-12-28
+
+- Update Terraform aws to v6 by @renovate[bot] in https://github.com/AgricolaDevJP/agricoladb-server/pull/252
+- Update module github.com/alecthomas/kong to v1 by @renovate[bot] in https://github.com/AgricolaDevJP/agricoladb-server/pull/266
+- tflint by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/269
+- verify attestation on terraform module by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/270
+
 ## [v2.3.1](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.3.0...v2.3.1) - 2026-12-25
 
 - bugfix: set DB_PATH default value by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/264
