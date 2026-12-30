@@ -9,6 +9,7 @@ before:
     # You may remove this if you don't use go modules.
     - go mod tidy
     - go run ./cmd/migration
+
 builds:
   - id: server
     main: ./cmd/server
@@ -79,10 +80,13 @@ archives:
       {{- if .Arm }}v{{ .Arm }}{{ end }}
     files:
       - agricoladb.sqlite
+
 checksum:
   name_template: "checksums.txt"
+
 snapshot:
   version_template: "{{ incpatch .Version }}-next"
+
 changelog:
   sort: asc
   filters:
@@ -92,6 +96,9 @@ changelog:
 release:
   prerelease: auto
   use_existing_draft: true
+
+sboms:
+  - artifacts: archive
 
 dockers_v2:
   - id: server
