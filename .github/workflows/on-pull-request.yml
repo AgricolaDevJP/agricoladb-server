@@ -13,7 +13,7 @@ jobs:
       needs-test-goreleaser: ${{ steps.needs-test-goreleaser.outputs.any_changed }}
       needs-test-docker: ${{ steps.needs-test-docker.outputs.any_changed }}
       needs-build: ${{ steps.needs-build.outputs.any_changed }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: needs-test-go
