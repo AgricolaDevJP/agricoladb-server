@@ -16,19 +16,20 @@ func (CardSpecialColor) Fields() []ent.Field {
 	return []ent.Field{
 		field.Int("id"),
 		field.String("key").Immutable().NotEmpty().Unique(),
-		field.String("name_ja").Optional(),
-		field.String("name_en").Optional(),
+		field.String("name_ja").Optional().Comment("色名（日本語）"),
+		field.String("name_en").Optional().Comment("色名（英語）"),
 	}
 }
 
 func (CardSpecialColor) Edges() []ent.Edge {
 	return []ent.Edge{
-		edge.To("cards", Card.Type).Annotations(entgql.RelayConnection()),
+		edge.To("cards", Card.Type).Annotations(entgql.RelayConnection()).Comment("カード"),
 	}
 }
 
 func (CardSpecialColor) Annotations() []schema.Annotation {
 	return []schema.Annotation{
 		entgql.QueryField(),
+		schema.Comment("カードの特殊な色"),
 	}
 }

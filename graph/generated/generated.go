@@ -868,27 +868,81 @@ var sources = []*ast.Source{
 directive @goModel(model: String, models: [String!], forceGenerate: Boolean) on OBJECT | INPUT_OBJECT | SCALAR | ENUM | INTERFACE | UNION
 type Card implements Node {
   id: ID!
+  """
+  URL向けのID
+  """
   literalID: String!
   revisionID: ID!
+  """
+  カードに印刷されたID
+  """
   printedID: String
+  """
+  http://playagricola.com/Agricola/Cards/index.php 上でのID
+  """
   playAgricolaCardID: String
   deckID: ID
   cardTypeID: ID!
   cardSpecialColorID: ID
+  """
+  カード名（日本語）
+  """
   nameJa: String
+  """
+  カード名（英語）
+  """
   nameEn: String
+  """
+  最小プレイ人数
+  """
   minPlayersNumber: Int
+  """
+  前提条件
+  """
   prerequisite: String
+  """
+  コスト
+  """
   cost: String
+  """
+  テキスト
+  """
   description: String
+  """
+  訳注
+  """
   note: String
+  """
+  公式日本語版のテキストかどうか
+  """
   isOfficialJa: Boolean!
+  """
+  得点
+  """
   victoryPoint: Int
+  """
+  特殊な得点表示
+  """
   specialVictoryPoint: String
+  """
+  矢印マークがついているか
+  """
   hasArrow: Boolean!
+  """
+  ボーナス点マークがあるか
+  """
   hasBonusPointIcon: Boolean!
+  """
+  負のボーナス点マークがあるか
+  """
   hasNegativeBonusPointIcon: Boolean!
+  """
+  鍋マークがあるか
+  """
   hasPanIcon: Boolean!
+  """
+  パンマークがあるか
+  """
   hasBreadIcon: Boolean!
   hasFarmPlannerIcon: Boolean!
   hasActionsBoosterIcon: Boolean!
@@ -902,12 +956,33 @@ type Card implements Node {
   hasFellTreesIcon: Boolean!
   hasSlashAndBurnIcon: Boolean!
   hasHiringFareIcon: Boolean!
+  """
+  版
+  """
   revision: Revision!
+  """
+  収録製品
+  """
   products: [Product!]
+  """
+  デッキ
+  """
   deck: Deck
+  """
+  カードの種類
+  """
   cardType: CardType!
+  """
+  特殊な色
+  """
   cardSpecialColor: CardSpecialColor
+  """
+  再録関係の子孫カード
+  """
   children: [Card!]
+  """
+  再録関係の先祖カード
+  """
   ancestors: [Card!]
 }
 """
@@ -943,7 +1018,13 @@ type CardEdge {
 type CardSpecialColor implements Node {
   id: ID!
   key: String!
+  """
+  色名（日本語）
+  """
   nameJa: String
+  """
+  色名（英語）
+  """
   nameEn: String
   cards(
     """
@@ -1048,7 +1129,13 @@ input CardSpecialColorWhereInput {
 type CardType implements Node {
   id: ID!
   key: String!
+  """
+  種類名（日本語）
+  """
   nameJa: String
+  """
+  種類名（英語）
+  """
   nameEn: String
   cards(
     """
@@ -1540,7 +1627,13 @@ type Deck implements Node {
   id: ID!
   key: String!
   revisionID: ID!
+  """
+  デッキ名（日本語）
+  """
   nameJa: String
+  """
+  デッキ名（英語）
+  """
   nameEn: String
   cards(
     """
@@ -1564,6 +1657,9 @@ type Deck implements Node {
     """
     where: CardWhereInput
   ): CardConnection!
+  """
+  版
+  """
   revision: Revision!
 }
 """
@@ -1703,9 +1799,21 @@ type PageInfo {
 type Product implements Node {
   id: ID!
   revisionID: ID!
+  """
+  公式日本語版製品があるか
+  """
   isOfficialJa: Boolean!
+  """
+  製品名（日本語）
+  """
   nameJa: String
+  """
+  製品名（英語）
+  """
   nameEn: String
+  """
+  発売年
+  """
   publishedYear: Int
   cards(
     """
@@ -1729,6 +1837,9 @@ type Product implements Node {
     """
     where: CardWhereInput
   ): CardConnection!
+  """
+  版
+  """
   revision: Revision!
 }
 """
@@ -1872,7 +1983,13 @@ type Query {
 type Revision implements Node {
   id: ID!
   key: String!
+  """
+  版名（日本語）
+  """
   nameJa: String
+  """
+  版名（英語）
+  """
   nameEn: String
   cards(
     """
@@ -1896,7 +2013,13 @@ type Revision implements Node {
     """
     where: CardWhereInput
   ): CardConnection!
+  """
+  製品
+  """
   products: [Product!]
+  """
+  デッキ
+  """
   decks: [Deck!]
 }
 """

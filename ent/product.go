@@ -12,20 +12,20 @@ import (
 	"github.com/AgricolaDevJP/agricoladb-server/ent/revision"
 )
 
-// Product is the model entity for the Product schema.
+// 製品
 type Product struct {
 	config `json:"-"`
 	// ID of the ent.
 	ID int `json:"id,omitempty"`
 	// RevisionID holds the value of the "revision_id" field.
 	RevisionID int `json:"revision_id,omitempty"`
-	// IsOfficialJa holds the value of the "is_official_ja" field.
+	// 公式日本語版製品があるか
 	IsOfficialJa bool `json:"is_official_ja,omitempty"`
-	// NameJa holds the value of the "name_ja" field.
+	// 製品名（日本語）
 	NameJa string `json:"name_ja,omitempty"`
-	// NameEn holds the value of the "name_en" field.
+	// 製品名（英語）
 	NameEn string `json:"name_en,omitempty"`
-	// PublishedYear holds the value of the "published_year" field.
+	// 発売年
 	PublishedYear int `json:"published_year,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the ProductQuery when eager-loading is set.
@@ -35,9 +35,9 @@ type Product struct {
 
 // ProductEdges holds the relations/edges for other nodes in the graph.
 type ProductEdges struct {
-	// Cards holds the value of the cards edge.
+	// カード
 	Cards []*Card `json:"cards,omitempty"`
-	// Revision holds the value of the revision edge.
+	// 版
 	Revision *Revision `json:"revision,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.
