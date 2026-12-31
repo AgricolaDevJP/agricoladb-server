@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.5.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.4.1...v2.5.0) - 2026-12-31
+
+- description for GraphQL schema by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/274
+
 ## [v2.4.1](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.4.0...v2.4.1) - 2026-12-31
 
 - generate SBOM by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/271
