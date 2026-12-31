@@ -15,18 +15,18 @@ import (
 	"github.com/AgricolaDevJP/agricoladb-server/ent/revision"
 )
 
-// Card is the model entity for the Card schema.
+// カード
 type Card struct {
 	config `json:"-"`
 	// ID of the ent.
 	ID int `json:"id,omitempty"`
-	// LiteralID holds the value of the "literal_id" field.
+	// URL向けのID
 	LiteralID string `json:"literal_id,omitempty"`
 	// RevisionID holds the value of the "revision_id" field.
 	RevisionID int `json:"revision_id,omitempty"`
-	// PrintedID holds the value of the "printed_id" field.
+	// カードに印刷されたID
 	PrintedID *string `json:"printed_id,omitempty"`
-	// PlayAgricolaCardID holds the value of the "play_agricola_card_id" field.
+	// http://playagricola.com/Agricola/Cards/index.php 上でのID
 	PlayAgricolaCardID *string `json:"play_agricola_card_id,omitempty"`
 	// DeckID holds the value of the "deck_id" field.
 	DeckID int `json:"deck_id,omitempty"`
@@ -34,35 +34,35 @@ type Card struct {
 	CardTypeID int `json:"card_type_id,omitempty"`
 	// CardSpecialColorID holds the value of the "card_special_color_id" field.
 	CardSpecialColorID int `json:"card_special_color_id,omitempty"`
-	// NameJa holds the value of the "name_ja" field.
+	// カード名（日本語）
 	NameJa *string `json:"name_ja,omitempty"`
-	// NameEn holds the value of the "name_en" field.
+	// カード名（英語）
 	NameEn *string `json:"name_en,omitempty"`
-	// MinPlayersNumber holds the value of the "min_players_number" field.
+	// 最小プレイ人数
 	MinPlayersNumber *int `json:"min_players_number,omitempty"`
-	// Prerequisite holds the value of the "prerequisite" field.
+	// 前提条件
 	Prerequisite *string `json:"prerequisite,omitempty"`
-	// Cost holds the value of the "cost" field.
+	// コスト
 	Cost *string `json:"cost,omitempty"`
-	// Description holds the value of the "description" field.
+	// テキスト
 	Description *string `json:"description,omitempty"`
-	// Note holds the value of the "note" field.
+	// 訳注
 	Note *string `json:"note,omitempty"`
-	// IsOfficialJa holds the value of the "is_official_ja" field.
+	// 公式日本語版のテキストかどうか
 	IsOfficialJa bool `json:"is_official_ja,omitempty"`
-	// VictoryPoint holds the value of the "victory_point" field.
+	// 得点
 	VictoryPoint *int `json:"victory_point,omitempty"`
-	// SpecialVictoryPoint holds the value of the "special_victory_point" field.
+	// 特殊な得点表示
 	SpecialVictoryPoint *string `json:"special_victory_point,omitempty"`
-	// HasArrow holds the value of the "has_arrow" field.
+	// 矢印マークがついているか
 	HasArrow bool `json:"has_arrow,omitempty"`
-	// HasBonusPointIcon holds the value of the "has_bonus_point_icon" field.
+	// ボーナス点マークがあるか
 	HasBonusPointIcon bool `json:"has_bonus_point_icon,omitempty"`
-	// HasNegativeBonusPointIcon holds the value of the "has_negative_bonus_point_icon" field.
+	// 負のボーナス点マークがあるか
 	HasNegativeBonusPointIcon bool `json:"has_negative_bonus_point_icon,omitempty"`
-	// HasPanIcon holds the value of the "has_pan_icon" field.
+	// 鍋マークがあるか
 	HasPanIcon bool `json:"has_pan_icon,omitempty"`
-	// HasBreadIcon holds the value of the "has_bread_icon" field.
+	// パンマークがあるか
 	HasBreadIcon bool `json:"has_bread_icon,omitempty"`
 	// HasFarmPlannerIcon holds the value of the "has_farm_planner_icon" field.
 	HasFarmPlannerIcon bool `json:"has_farm_planner_icon,omitempty"`
@@ -96,19 +96,19 @@ type Card struct {
 
 // CardEdges holds the relations/edges for other nodes in the graph.
 type CardEdges struct {
-	// Revision holds the value of the revision edge.
+	// 版
 	Revision *Revision `json:"revision,omitempty"`
-	// Products holds the value of the products edge.
+	// 収録製品
 	Products []*Product `json:"products,omitempty"`
-	// Deck holds the value of the deck edge.
+	// デッキ
 	Deck *Deck `json:"deck,omitempty"`
-	// CardType holds the value of the card_type edge.
+	// カードの種類
 	CardType *CardType `json:"card_type,omitempty"`
-	// CardSpecialColor holds the value of the card_special_color edge.
+	// 特殊な色
 	CardSpecialColor *CardSpecialColor `json:"card_special_color,omitempty"`
-	// Children holds the value of the children edge.
+	// 再録関係の子孫カード
 	Children []*Card `json:"children,omitempty"`
-	// Ancestors holds the value of the ancestors edge.
+	// 再録関係の先祖カード
 	Ancestors []*Card `json:"ancestors,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.

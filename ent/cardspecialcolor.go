@@ -11,16 +11,16 @@ import (
 	"github.com/AgricolaDevJP/agricoladb-server/ent/cardspecialcolor"
 )
 
-// CardSpecialColor is the model entity for the CardSpecialColor schema.
+// カードの特殊な色
 type CardSpecialColor struct {
 	config `json:"-"`
 	// ID of the ent.
 	ID int `json:"id,omitempty"`
 	// Key holds the value of the "key" field.
 	Key string `json:"key,omitempty"`
-	// NameJa holds the value of the "name_ja" field.
+	// 色名（日本語）
 	NameJa string `json:"name_ja,omitempty"`
-	// NameEn holds the value of the "name_en" field.
+	// 色名（英語）
 	NameEn string `json:"name_en,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the CardSpecialColorQuery when eager-loading is set.
@@ -30,7 +30,7 @@ type CardSpecialColor struct {
 
 // CardSpecialColorEdges holds the relations/edges for other nodes in the graph.
 type CardSpecialColorEdges struct {
-	// Cards holds the value of the cards edge.
+	// カード
 	Cards []*Card `json:"cards,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.

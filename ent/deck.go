@@ -12,7 +12,7 @@ import (
 	"github.com/AgricolaDevJP/agricoladb-server/ent/revision"
 )
 
-// Deck is the model entity for the Deck schema.
+// デッキ
 type Deck struct {
 	config `json:"-"`
 	// ID of the ent.
@@ -21,9 +21,9 @@ type Deck struct {
 	Key string `json:"key,omitempty"`
 	// RevisionID holds the value of the "revision_id" field.
 	RevisionID int `json:"revision_id,omitempty"`
-	// NameJa holds the value of the "name_ja" field.
+	// デッキ名（日本語）
 	NameJa string `json:"name_ja,omitempty"`
-	// NameEn holds the value of the "name_en" field.
+	// デッキ名（英語）
 	NameEn string `json:"name_en,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the DeckQuery when eager-loading is set.
@@ -33,9 +33,9 @@ type Deck struct {
 
 // DeckEdges holds the relations/edges for other nodes in the graph.
 type DeckEdges struct {
-	// Cards holds the value of the cards edge.
+	// カード
 	Cards []*Card `json:"cards,omitempty"`
-	// Revision holds the value of the revision edge.
+	// 版
 	Revision *Revision `json:"revision,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.

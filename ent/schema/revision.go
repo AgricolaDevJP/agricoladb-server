@@ -16,21 +16,22 @@ func (Revision) Fields() []ent.Field {
 	return []ent.Field{
 		field.Int("id"),
 		field.String("key").Immutable().NotEmpty().Unique(),
-		field.String("name_ja").Optional(),
-		field.String("name_en").Optional(),
+		field.String("name_ja").Optional().Comment("版名（日本語）"),
+		field.String("name_en").Optional().Comment("版名（英語）"),
 	}
 }
 
 func (Revision) Edges() []ent.Edge {
 	return []ent.Edge{
-		edge.To("cards", Card.Type).Annotations(entgql.RelayConnection()),
-		edge.To("products", Product.Type),
-		edge.To("decks", Deck.Type),
+		edge.To("cards", Card.Type).Annotations(entgql.RelayConnection()).Comment("カード"),
+		edge.To("products", Product.Type).Comment("製品"),
+		edge.To("decks", Deck.Type).Comment("デッキ"),
 	}
 }
 
 func (Revision) Annotations() []schema.Annotation {
 	return []schema.Annotation{
 		entgql.QueryField(),
+		schema.Comment("版"),
 	}
 }

@@ -11,16 +11,16 @@ import (
 	"github.com/AgricolaDevJP/agricoladb-server/ent/revision"
 )
 
-// Revision is the model entity for the Revision schema.
+// 版
 type Revision struct {
 	config `json:"-"`
 	// ID of the ent.
 	ID int `json:"id,omitempty"`
 	// Key holds the value of the "key" field.
 	Key string `json:"key,omitempty"`
-	// NameJa holds the value of the "name_ja" field.
+	// 版名（日本語）
 	NameJa string `json:"name_ja,omitempty"`
-	// NameEn holds the value of the "name_en" field.
+	// 版名（英語）
 	NameEn string `json:"name_en,omitempty"`
 	// Edges holds the relations/edges for other nodes in the graph.
 	// The values are being populated by the RevisionQuery when eager-loading is set.
@@ -30,11 +30,11 @@ type Revision struct {
 
 // RevisionEdges holds the relations/edges for other nodes in the graph.
 type RevisionEdges struct {
-	// Cards holds the value of the cards edge.
+	// カード
 	Cards []*Card `json:"cards,omitempty"`
-	// Products holds the value of the products edge.
+	// 製品
 	Products []*Product `json:"products,omitempty"`
-	// Decks holds the value of the decks edge.
+	// デッキ
 	Decks []*Deck `json:"decks,omitempty"`
 	// loadedTypes holds the information for reporting if a
 	// type was loaded (or requested) in eager-loading or not.
