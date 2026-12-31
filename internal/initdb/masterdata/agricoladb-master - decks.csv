@@ -25,9 +25,10 @@ id,key,name_ja,name_en,revision_id
 20024,AG2_B,Bデッキ,B-Deck,2
 20025,AG2_C,Cデッキ,C-Deck,2
 20026,AG2_D,Dデッキ,D-Deck,2
-20027,AG2_M,Mデッキ,M-Deck,2
-20028,AG2_X,Xデッキ,X-Deck,2
-20029,AG2_LF,🌲デッキ,Forest-Deck,2
+20027,AG2_E,Eデッキ,E-Deck,2
+20028,AG2_M,Mデッキ,M-Deck,2
+20029,AG2_X,Xデッキ,X-Deck,2
+20030,AG2_LF,🌲デッキ,Forest-Deck,2
 29001,AG1_L,Lデッキ,L-Deck,1
 29002,AG2_L,Lデッキ (リバイズドエディション),L-Deck (Revised Edition),2
 29011,AG1_misc,その他,Misc,1
