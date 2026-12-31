@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.7.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.6.0...v2.7.0) - 2026-12-31
+
+- Ephipparius deck PlayAgricola ID by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/278
+
 ## [v2.6.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.5.0...v2.6.0) - 2026-12-31
 
 - add Ephipparius deck by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/276
