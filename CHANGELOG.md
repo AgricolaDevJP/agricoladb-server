@@ -1,5 +1,9 @@
 # Changelog
 
+## [v2.4.1](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.4.0...v2.4.1) - 2026-12-31
+
+- generate SBOM by @Arthur1 in https://github.com/AgricolaDevJP/agricoladb-server/pull/271
+
 ## [v2.4.0](https://github.com/AgricolaDevJP/agricoladb-server/compare/v2.3.1...v2.4.0) - 2026-12-28
 
 - Update Terraform aws to v6 by @renovate[bot] in https://github.com/AgricolaDevJP/agricoladb-server/pull/252
